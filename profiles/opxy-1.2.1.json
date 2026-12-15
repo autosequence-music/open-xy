@@ -199,6 +199,8 @@
   },
   "screen_template_sha256": "d71b110ac905c1bcfcecc9ad94237aa72fe12c531e651f170bb5a1042547fb16",
   "services": {
+    "fxiii": ["fxiii"],
+    "project_state": ["master_filter", "fxiii"],
     "checkpoint": [
       "checkpoint"
     ],
@@ -222,6 +224,7 @@
       "controlNotes"
     ],
     "control_keys": [
+      "fxiii",
       "extension",
       "shiftButtons",
       "controlNotes"
@@ -233,6 +236,7 @@
       "master_filter"
     ],
     "master_bus": [
+      "fxiii",
       "master_filter",
       "sampleStudio"
     ],
@@ -316,6 +320,7 @@
       "drumline_page"
     ],
     "mixer": [
+      "fxiii",
       "padMix",
       "drumline_page",
       "sampleStudio"
@@ -324,6 +329,7 @@
       "trackStage"
     ],
     "track_call": [
+      "fxiii",
       "padMix",
       "drumline_page",
       "trackStage",
@@ -392,6 +398,7 @@
       "deviceIdentity"
     ],
     "parameter_receive": [
+      "fxiii",
       "master_filter",
       "deviceIdentity",
       "sampleStudio"
@@ -1328,7 +1335,19 @@
       "length": 8,
       "before": "00de5a8dbcd50000",
       "symbol": "sdk_effect_turn",
+      "symbols": {"fxiii": "sdk_fxiii_turn"},
       "call": true
+    },
+    {
+      "kind": "hook",
+      "name": "Instrument send popup: route four encoders to Tape, FX I, FX II, FX III",
+      "address": "0x8c090154",
+      "file_offset": "0xc7390",
+      "length": 8,
+      "before": "00de5a8dbcd50000",
+      "symbol": "sdk_fxiii_send",
+      "call": true,
+      "service": "fxiii"
     },
     {
       "kind": "hook",
@@ -2329,6 +2348,7 @@
       "service": "control_keys",
       "symbols": {
         "player_buttons": "sdk_buttons_key_queue",
+        "fxiii": "sdk_extensions_key_queue",
         "extensions": "sdk_extensions_key_queue"
       },
       "events": [
@@ -2927,7 +2947,7 @@
       "before": "ffe3ea5b",
       "symbol": "sdk_master_project",
       "call": true,
-      "service": "master_filter"
+      "service": "project_state"
     },
     {
       "kind": "hook",
@@ -2938,7 +2958,7 @@
       "before": "00e80c15e305666f",
       "symbol": "sdk_project_new",
       "call": false,
-      "service": "master_filter"
+      "service": "project_state"
     },
     {
       "kind": "hook",

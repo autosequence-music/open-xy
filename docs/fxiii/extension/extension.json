@@ -1,0 +1,8 @@
+{
+  "id": "fxiii",
+  "name": "FX III",
+  "description": "Third native send in place of external aux, enabled per project with a second press of Auxiliary 8.",
+  "claims": [],
+  "actions": [],
+  "capabilities": ["fxiii"]
+}

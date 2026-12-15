@@ -1113,6 +1113,13 @@ def sdk_plan(services, headers, linked, shared=False):
     """The SDK's shared objects of a build linking `services`, the header-tied units of `headers`
     and the `linked` extensions, in link order, as plan lists them after the machines'; the master
     bus's shared handler only for a collection with both its users (`shared`, master_shared)."""
+    if 'fxiii' in services:
+        require(not linked and not {'sample_studio', 'master_filter', 'extensions', 'track_stage', 'drum_sends'} & services,
+                'FX III needs exclusive access to the master return and key queue')
+        return [(name, owner, 'fxiii_mixer' if step == 'mixer' else step)
+                for name, owner, step in sdk_plan(services - {'master_bus', 'fxiii'}, headers, linked, shared)] + [
+                    ('sdk/master_filter_hooks.o', None, 'master_filter_hooks'),
+                    ('sdk/fxiii.o', None, 'fxiii'), ('sdk/fxiii_ui.o', None, 'fxiii_ui')]
     return ([(f'sdk/{step}.o', None, step) for step in SDK_UNITS
              if (UNIT_SERVICES.get(step) is None or UNIT_SERVICES[step] in services) and
              (step not in UNIT_HEADERS or UNIT_HEADERS[step] in headers) and
@@ -2413,6 +2420,22 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
     def source(folder, step):
         def cxx(path):
             return 'cxx', str(path), includes(), defines
+        if step == 'mixer_hooks' and 'fxiii' in services:
+            return 'as', TEMPLATES + 'mixer_hooks.s', ('--defsym', 'FXIII_DRY=1')
+        if step == 'project_companion' and 'fxiii' in services:
+            return 'cxx', TEMPLATES + 'project_companion.cpp', includes(), (*defines, '-DOPXY_FXIII')
+        if step in ('fxiii', 'fxiii_ui'):
+            # Only stock send registrations have been checked for scratch ownership.
+            effects = json.loads(read(STOCK_CONTENT / 'op1_factory.json'))['fx_types']
+            rows = []
+            for entry in effects:
+                words = ','.join(str(x * 65536) for x in entry['default_params'])
+                rows.append('{' + json.dumps(entry['type']) + ',' + str(entry['id']) + ',{' + words + '}}')
+            path = Path(folder) / (step + '_catalog.cpp')
+            path.write_text('struct NativeSend { const char* name; unsigned id; int defaults[8]; };\n'
+                            'static const NativeSend sends_catalog[] = {' + ','.join(rows) + '};\n'
+                            '#include "' + step + '.cpp"\n', encoding='utf-8')
+            return cxx(path)
         if split and step in SPLIT_UNITS:
             return 'cxx', str(SPLIT_UNITS[step]), includes(), (*defines, '-ffunction-sections')
         def extension_cxx(path, extra=()):
@@ -3140,6 +3163,11 @@ def prepare_assets(catalog, profile, machines):
             require(SAMPLE_STUDIO_ASSET not in outputs, 'Display asset collision: ' + SAMPLE_STUDIO_ASSET)
             outputs[SAMPLE_STUDIO_ASSET] = read(e.root / extensions.SAMPLE_STUDIO_ARTWORK)
             owners[SAMPLE_STUDIO_ASSET] = 'Extension ' + e.id
+    if 'fxiii' in service_users(machines):
+        name = 'content/display/fxiii.svg'
+        require(name not in outputs, 'FX III display asset collision')
+        outputs[name] = read(ROOT / TEMPLATES / 'fxiii.svg')
+        owners[name] = 'FX III'
     # Stock's own content is never replaced (tooling.stock_content). The menu file is the
     # one stock file a build writes: stock's, extended.
     for path, owner in owners.items():

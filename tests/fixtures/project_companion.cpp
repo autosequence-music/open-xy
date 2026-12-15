@@ -189,3 +189,9 @@ int main(int argc, char** argv) {
 // The machine tables are this fixture's own (above); startup would build them on the device.
 extern "C" void sdk_machine_tables() __asm__("sdk_machine_tables");
 void sdk_machine_tables() {}
+
+#ifdef OPXY_FXIII
+fxiii::State fxiii::snapshot() {
+    return {"reverb", true, {0, 1, 123456789, 2147483647}};
+}
+#endif

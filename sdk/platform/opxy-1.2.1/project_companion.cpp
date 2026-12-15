@@ -28,6 +28,13 @@
 // section's pool into a staged pool, and the locks service then clears every handle the
 // loaded project holds that a valid, matching section did not give values for.
 #include "project_companion.hpp"
+#ifdef OPXY_FXIII
+#include "fxiii_project.hpp"
+namespace fxiii {
+void* pendingProject;
+State pendingState;
+}
+#endif
 #include "machine_record.hpp"
 #include "stock.hpp"
 #include "master_processor.hpp"
@@ -371,6 +378,24 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     // Track control's section goes here, before open-xy.machines, written to the file directly.
     w.flush();
     sdk_project_kept(file);
+#ifdef OPXY_FXIII
+    // The FX III section fits inside
+    // the existing 2048 byte fixed envelope allowance.
+    const auto send = fxiii::snapshot();
+    if (send.effect) {
+        w.put("    \"open-xy.fxiii\": {\n      \"effect\": \"");
+        w.put(send.effect);
+        w.put("\",\n      \"enabled\": ");
+        w.put(send.enabled ? "true" : "false");
+        w.put(",\n      \"parameters\": [");
+        for (u32 i = 0; i < 4; ++i) {
+            w.put(i ? ",\n        " : "\n        ");
+            w.number(send.values[i]);
+        }
+        w.put("\n      ],\n      \"version\": 1\n    },\n");
+        w.flush();
+    }
+#endif
     if (locks) sdk_project_locks_write(file);
     sdk_companion_reserved = 0;
     w.put("    \"open-xy.machines\": {\n      \"machines\": {");
@@ -671,6 +696,28 @@ public:
         return read;
     }
 
+#ifdef OPXY_FXIII
+    bool controls(u32* values, bool& ok) {
+        ok = false;
+        if (peek() != '[') return skip();
+        source_.next();
+        if (peek() == ']') { source_.next(); return true; }
+        u32 count = 0;
+        bool good = true;
+        for (;;) {
+            u32 value = 0;
+            bool natural_value;
+            if (!natural(value, natural_value)) return false;
+            if (!natural_value || value > 0x7fffffff) good = false;
+            if (count < 4) values[count] = value;
+            ++count;
+            const int separator = peek();
+            source_.next();
+            if (separator == ']') { ok = good && count == 4; return true; }
+            if (separator != ',') return false;
+        }
+    }
+#endif
     // Any value, checked and discarded.
     bool skip(u32 depth = kDepth) {
         const int c = peek();
@@ -986,6 +1033,43 @@ bool parts_section(Parser& p, bool& ok, u32& bytes, u32& crc, bool& named) {
     return read;
 }
 
+#ifdef OPXY_FXIII
+char sendName[16];
+fxiii::State parsedSend;
+bool send_section(Parser& p, bool& valid) {
+    parsedSend = {};
+    valid = false;
+    if (p.peek() != '{') return p.skip();
+    u32 version = 0;
+    bool versionOk = false, enabledOk = false, paramsOk = false, nameOk = false;
+    const bool read = p.object([&](const Text& key) {
+        if (key.is("version")) return p.natural(version, versionOk);
+        if (key.is("enabled")) {
+            parsedSend.enabled = p.peek() == 't';
+            enabledOk = parsedSend.enabled || p.peek() == 'f';
+            return p.skip();
+        }
+        if (key.is("parameters")) return p.controls(parsedSend.values, paramsOk);
+        if (!key.is("effect")) return p.skip();
+        nameOk = false;
+        if (p.peek() != '"') return p.skip();
+        Text text;
+        if (!p.string(text)) return false;
+        if (!text.length || text.length >= sizeof sendName) return true;
+        for (u32 i = 0; i < text.length; ++i) {
+            if (!text.bytes[i]) return true;
+            sendName[i] = text.bytes[i];
+        }
+        sendName[text.length] = 0;
+        nameOk = true;
+        return true;
+    });
+    valid = read && versionOk && version > 0;
+    if (valid && version == 1 && enabledOk && paramsOk && nameOk)
+        parsedSend.effect = sendName;
+    return read;
+}
+#endif
 master_processor::State master_state;
 bool master_applies;
 master_processor::State parsed_master[master_processor::max_processors+1];
@@ -1194,6 +1278,9 @@ bool read_document(File* file, u32& bytes, u32& crc, bool& applies) {
         if (!key.is("sections")) return p.skip();
         // Only the last sections object counts.
         applies = false;
+#ifdef OPXY_FXIII
+        parsedSend = {};
+#endif
         master_applies=false;master_defaults();
         locks_ok = false;
         players_ok = false;
@@ -1228,6 +1315,13 @@ bool read_document(File* file, u32& bytes, u32& crc, bool& applies) {
                 if (!note_section(name, ok)) valid = false;
                 return true;
             }
+#ifdef OPXY_FXIII
+            if (name.is("open-xy.fxiii")) {
+                if (!send_section(p, ok)) return false;
+                if (!note_section(name, ok)) valid = false;
+                return true;
+            }
+#endif
             if(name.is("open-xy.master-filter") && master_processor::processor_count()) {
                 if(!master_section(p,ok))return false;
                 if(!note_section(name,ok))valid=false;
@@ -1318,6 +1412,12 @@ bool apply_companion(void* project, const char* path) {
     if (!applies || !measure(path, read_chunk, measured_bytes, measured_crc) || measured_bytes != bytes ||
         measured_crc != crc)
         return false;
+#ifdef OPXY_FXIII
+    if (parsedSend.effect) {
+        fxiii::pendingState = parsedSend;
+        fxiii::pendingProject = project;
+    }
+#endif
     if(machines_apply)remap(static_cast<unsigned char*>(project));
     if(master_applies)master_processor::loaded_state(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)),master_state);
     // Its players in its part: they load only from the part this companion names (its size and
@@ -1377,6 +1477,9 @@ u32 sdk_project_load(void* project, const char* path) {
     // A project may load before startup has built the machine tables; stock's deserialize
     // already asks for this selection's players, so they are built first.
     sdk_machine_tables();
+#ifdef OPXY_FXIII
+    fxiii::pendingProject = nullptr;
+#endif
     master_processor::clear_pending();
     sdk_project_locks_begin();
     sdk_project_players_begin();

@@ -1,5 +1,7 @@
 # OP-XY SDK
 
+**FX III branch** · [Controls and build instructions](docs/fxiii/README.md) for the experimental third native send. Tested in the emulator only.
+
 Write an instrument in C++, audition it in a browser, and build it into
 firmware for an OP-XY running OS 1.2.1. The same sound and display code
 compiles to WebAssembly for previews and to Blackfin for the device.

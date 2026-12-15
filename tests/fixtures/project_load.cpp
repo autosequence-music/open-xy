@@ -115,6 +115,14 @@ int main(int argc, char** argv) {
     if (!allocation) return 2;
     project = allocation + (static_cast<opxy::u32>(reinterpret_cast<Address>(allocation)) ? 0 : 16);
     if (sdk_project_load(project, argv[1]) != deserialize_result) return 1;
+#ifdef OPXY_FXIII
+    if (fxiii::pendingProject == project) {
+        const auto& state = fxiii::pendingState;
+        std::printf("%s %u", state.effect, unsigned(state.enabled));
+        for (auto v : state.values) std::printf(" %u", v);
+        std::printf("\n");
+    }
+#endif
     for (int i = 0; i < tracks; ++i) {
         const unsigned track = static_cast<unsigned>(std::strtoul(specs[i], nullptr, 10));
         std::printf("%u:", track);
@@ -143,3 +151,7 @@ int main(int argc, char** argv) {
 // The machine tables are this fixture's own (above); startup would build them on the device.
 extern "C" void sdk_machine_tables() __asm__("sdk_machine_tables");
 void sdk_machine_tables() {}
+
+#ifdef OPXY_FXIII
+fxiii::State fxiii::snapshot() { return {}; }
+#endif
