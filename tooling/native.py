@@ -3166,7 +3166,7 @@ def prepare_assets(catalog, profile, machines):
             require(SAMPLE_STUDIO_ASSET not in outputs, 'Display asset collision: ' + SAMPLE_STUDIO_ASSET)
             outputs[SAMPLE_STUDIO_ASSET] = read(e.root / extensions.SAMPLE_STUDIO_ARTWORK)
             owners[SAMPLE_STUDIO_ASSET] = 'Extension ' + e.id
-    if 'fxiii' in service_users(machines):
+    if any('fxiii' in extensions.active_capabilities(e) for e in extensions_of(machines)):
         name = 'content/display/fxiii.svg'
         require(name not in outputs, 'FX III display asset collision')
         outputs[name] = read(ROOT / TEMPLATES / 'fxiii.svg')
