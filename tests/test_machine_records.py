@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -154,7 +155,9 @@ def stubs(sources):
     """Every machine symbol the records name (their own objects define them), as host data."""
     # Asm-labelled names, and a padMix kit's method table, which keeps its C name.
     pattern = r'__asm__\("([A-Za-z0-9_]+)"\)|extern const void\* const ([A-Za-z0-9_]+)\[\];'
-    names = sorted({a or b for source in sources for a, b in re.findall(pattern, source)
+    # Darwin prefixes C symbols, while explicit assembler names stay literal.
+    prefix = '_' if sys.platform == 'darwin' else ''
+    names = sorted({a or prefix + b for source in sources for a, b in re.findall(pattern, source)
                     if not (a or b).endswith('_record') and not (a or b).startswith('sdk_')})
     return ''.join(f'__asm__(".globl {n}\\n.data\\n.balign 4\\n{n}:\\n.long 0\\n");\n' for n in names) + '''
 #include "synth_controls.hpp"

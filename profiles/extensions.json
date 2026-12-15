@@ -11,9 +11,9 @@
     "checkpoint": {}
   },
   "capabilities": {
-    "fxiii": {"build": true},
     "long_samples": {},
     "release_floor": {"setting": {"label": "Idle threshold", "unit": "dB", "minimum": -66, "maximum": -20, "default": -48}},
+    "fxiii": {"build": true},
     "load_governor": {"build": true},
     "idle": {"build": true, "adapters": true},
     "block_trims": {"build": true},

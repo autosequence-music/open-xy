@@ -2471,7 +2471,10 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
             return extension_cxx(extensions.generate_collection(folder, members, control='control' in services,
                                                                  samples='samples' in services, input_features=input_features))
         if step == 'screen_order':
-            return cxx(generate_screen_order(folder, input_overlay=overlay))
+            path = generate_screen_order(folder, input_overlay=overlay)
+            if 'fxiii' in services:
+                return 'cxx', str(path), includes(), (*defines, '-DOPXY_FXIII')
+            return cxx(path)
         if step == 'registration_stock':
             return cxx(generate_registration_stock(folder))
         if step in PLAIN_SOURCES:  # divide, memory: a unit capability may choose their source

@@ -251,7 +251,7 @@ class DrumSend(unittest.TestCase):
         services = PROFILE['services']
         # The mixer's four sites are shared with Sample Studio, which silences its track's voices
         # there; the send buses' sources are the sends' alone.
-        self.assertEqual(services['mixer'], ['padMix', 'drumline_page', 'sampleStudio'])
+        self.assertEqual(services['mixer'], ['fxiii', 'padMix', 'drumline_page', 'sampleStudio'])
         self.assertEqual(services['drum_sends'], ['padMix', 'drumline_page'])
         with_sends, without = kit(1), kit()
         self.assertIn('padMix', native.service_users([with_sends]))

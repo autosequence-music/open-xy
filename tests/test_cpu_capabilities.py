@@ -91,7 +91,7 @@ class Registry(unittest.TestCase):
                 extra['build'] = True
             profile['patches'].append(extra)
             with mock.patch.object(extensions, 'document',
-                                   lambda path: profile if 'opxy-' in str(path) else document(path)):
+                                   lambda path: profile if Path(path).name.startswith('opxy-') else document(path)):
                 if marked:
                     extensions.capabilities()
                 else:
@@ -136,7 +136,7 @@ class UnitCapability(unittest.TestCase):
                                   and 'choices' not in p))
         edit.update(service='fast_helpers', address='0x8d51e4f2')
         profile['patches'].append(edit)
-        with mock.patch.object(extensions, 'document', lambda path: profile if 'opxy-' in str(path) else document(path)):
+        with mock.patch.object(extensions, 'document', lambda path: profile if Path(path).name.startswith('opxy-') else document(path)):
             with self.assertRaisesRegex(ValueError, 'Invalid build capability: fast_helpers'):
                 extensions.capabilities()
 
@@ -357,7 +357,7 @@ class Switches(unittest.TestCase):
             if p.get('service') == 'long_samples':
                 p['kind'] = 'hook'
                 break
-        with mock.patch.object(extensions, 'document', lambda path: profile if 'opxy-' in str(path) else document(path)):
+        with mock.patch.object(extensions, 'document', lambda path: profile if Path(path).name.startswith('opxy-') else document(path)):
             with self.assertRaisesRegex(ValueError, 'Invalid capability: long_samples'):
                 extensions.capabilities()
 

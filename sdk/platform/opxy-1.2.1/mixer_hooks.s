@@ -83,15 +83,13 @@ sdk_drum_send_own:
     R0 = [P0 + 8];
     R1 = [P0 + -0x68];
     R2 = P0;
+    CALL sdk_mixer_own;
     .ifdef FXIII_DRY
     /* Stock's dry loop consumes the saved R3 at 8d51112a.
        Return the additional dry reduction, leaving its smoother intact. */
-    CALL sdk_mixer_own;
     R1 = [SP + 24];
     R0 = R1 - R0 (S);
     HOOK_RESULT_R3 R0
-    .else
-    CALL sdk_mixer_own;
     .endif
     HOOK_RESTORE
     P0 = [SP + 0x48];
