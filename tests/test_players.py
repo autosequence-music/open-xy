@@ -2018,13 +2018,14 @@ class PlayerShiftButtons(unittest.TestCase):
         # extension or a track control taking input notes, entering the buttons' entry whenever the build has the service.
         patch = next(p for p in profile['patches'] if p.get('symbol') == KEY_HOOK)
         self.assertEqual(patch['service'], 'control_keys')
-        self.assertEqual(patch['symbols'], {'player_buttons': 'sdk_buttons_key_queue', 'extensions': KEY_HOOK})
-        self.assertEqual(profile['services']['control_keys'], ['extension', 'shiftButtons', 'controlNotes'])
+        self.assertEqual(patch['symbols'], {'player_buttons': 'sdk_buttons_key_queue', 'fxiii': KEY_HOOK, 'extensions': KEY_HOOK})
+        self.assertEqual(profile['services']['control_keys'], ['fxiii', 'extension', 'shiftButtons', 'controlNotes'])
         self.assertEqual(profile['services']['player_buttons'], ['shiftButtons'])
         self.assertFalse(patch_active(patch, plain_services))
         self.assertTrue(patch_active(patch, services))
         self.assertEqual(hook_symbol(patch, services), 'sdk_buttons_key_queue')
         self.assertEqual(hook_symbol(patch, {'control_keys', 'extensions'}), KEY_HOOK)
+        self.assertEqual(hook_symbol(patch, {'control_keys', 'fxiii'}), KEY_HOOK)
         self.assertEqual(hook_symbol(patch, {'control_keys', 'extensions', 'player_buttons'}), 'sdk_buttons_key_queue')
         # Its next step: the extensions' router, or kit_absent (stock's dispatcher) without them.
         self.assertEqual(native.service_fallbacks(services)['extensions'], {'sdk_extensions_key': 'kit_absent'})
