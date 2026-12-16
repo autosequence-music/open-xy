@@ -57,3 +57,24 @@ sdk_fx_value:
     UNLINK;
     RTS;
 .size sdk_fx_value, .-sdk_fx_value
+
+/* Replay complete OS 1.2.1 prologues before resuming stock dispatch. */
+.global west_stock_key
+.type west_stock_key, STT_FUNC
+west_stock_key:
+    LINK 0;
+    [--SP] = (R7:7, P5:5);
+    P5 = R0;
+    P0.H = 0x8c0b; P0.L = 0x5d60;
+    JUMP (P0);
+.size west_stock_key, .-west_stock_key
+
+.global west_stock_turn
+.type west_stock_turn, STT_FUNC
+west_stock_turn:
+    LINK 0;
+    [--SP] = (R7:5);
+    SP += -12;
+    P0.H = 0x8c0b; P0.L = 0x5c14;
+    JUMP (P0);
+.size west_stock_turn, .-west_stock_turn

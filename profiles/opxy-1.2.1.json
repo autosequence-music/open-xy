@@ -199,6 +199,7 @@
   },
   "screen_template_sha256": "d71b110ac905c1bcfcecc9ad94237aa72fe12c531e651f170bb5a1042547fb16",
   "services": {
+    "west_ui": ["westUI"],
     "checkpoint": [
       "checkpoint"
     ],
@@ -2317,6 +2318,28 @@
         "context",
         "motion"
       ]
+    },
+    {
+      "kind": "hook",
+      "name": "West keyboard and queued controls",
+      "address": "0x8c0b5d58",
+      "file_offset": "0xecf94",
+      "length": 8,
+      "before": "00e80000fd052832",
+      "symbol": "west_key",
+      "service": "west_ui",
+      "call": false
+    },
+    {
+      "kind": "hook",
+      "name": "West physical turns",
+      "address": "0x8c0b5c0c",
+      "file_offset": "0xece48",
+      "length": 8,
+      "before": "00e800006805a66f",
+      "symbol": "west_turn",
+      "service": "west_ui",
+      "call": false
     },
     {
       "kind": "hook",

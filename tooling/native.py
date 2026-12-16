@@ -1339,6 +1339,7 @@ def service_users(machines):
             (['motion'] if any(e.motion for e in extensions_of(machines)) else []) +
             (['inputMonitor'] if any('monitor_input' in e.actions for e in extensions_of(machines)) else []) +
             (['live_input'] if any(e.live_input for e in extensions_of(machines)) else []) +
+            ['westUI' for m in machines if m.kind == 'synth' and m.id == 'west'] +
             ['synthShift' for m in machines if m.kind == 'synth' and synth_shift(m.definition)] +
             ['playedPad' for m in machines if m.kind == 'drum' and played_pad(m)] +
             ['trackStage' for m in machines if track_stage.track_stage(m) is not None] +
@@ -2448,7 +2449,10 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
             return extension_cxx(extensions.generate_collection(folder, members, control='control' in services,
                                                                  samples='samples' in services, input_features=input_features))
         if step == 'screen_order':
-            return cxx(generate_screen_order(folder, input_overlay=overlay))
+            path = generate_screen_order(folder, input_overlay=overlay)
+            if 'west_ui' in services:
+                return 'cxx', str(path), includes(), (*defines, '-DOPXY_WEST_UI')
+            return cxx(path)
         if step == 'registration_stock':
             return cxx(generate_registration_stock(folder))
         if step in PLAIN_SOURCES:  # divide, memory: a unit capability may choose their source
@@ -3140,6 +3144,13 @@ def prepare_assets(catalog, profile, machines):
             require(SAMPLE_STUDIO_ASSET not in outputs, 'Display asset collision: ' + SAMPLE_STUDIO_ASSET)
             outputs[SAMPLE_STUDIO_ASSET] = read(e.root / extensions.SAMPLE_STUDIO_ARTWORK)
             owners[SAMPLE_STUDIO_ASSET] = 'Extension ' + e.id
+    if any(m.kind == 'synth' and m.id == 'west' for m in machines):
+        require([m.id for m in machines] == ["west"], "West navigation requires its dedicated collection")
+        for asset in ("westlist.svg", "westpage.svg"):
+            name = "content/display/" + asset
+            require(name not in outputs, "West display asset collision")
+            outputs[name] = read(ROOT / TEMPLATES / asset)
+            owners[name] = "West"
     # Stock's own content is never replaced (tooling.stock_content). The menu file is the
     # one stock file a build writes: stock's, extended.
     for path, owner in owners.items():

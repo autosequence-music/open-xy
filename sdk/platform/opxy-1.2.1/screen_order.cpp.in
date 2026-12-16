@@ -2,6 +2,9 @@
 // screen slots (tooling/stock_tables.py). sdk_screen_owned is in the
 // collection's startup glue.
 #include "screen_order.hpp"
+#ifdef OPXY_WEST_UI
+#include "west_ui.hpp"
+#endif
 #include "stock.hpp"
 
 extern "C" {
@@ -27,6 +30,9 @@ opxy::u32 sdk_screen_next(opxy::platform::ScreenCursor* cursor, opxy::u32 select
     const opxy::u32 substitute = first && sdk_screen_substitute ? sdk_screen_substitute(selected) : 0;
     const opxy::u32 more = order.advance(*cursor, selected, substitute, sdk_screen_owned, sdk_sample_screen);
     if (first) activation.select(order.to ? order.to : order.promoted);
+#ifdef OPXY_WEST_UI
+    if (!more) west_ui::frame();
+#endif
     return more;
 }
 

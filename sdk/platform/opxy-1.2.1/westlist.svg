@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
+<rect x="0" y="0" width="480" height="220" fill="#000000"/>
+<text id="heading" transform="matrix(1 0 0 1 15 26)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="21px">west</text>
+<rect x="15" y="38" width="450" height="1" fill="#555555"/>
+<text id="hint" transform="matrix(1 0 0 1 315 26)" fill="#aaaaaa" font-family="UniversNextPro-Light" font-size="18px">select a module</text>
+<text id="item0" transform="matrix(1 0 0 1 15 70)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">1.  function A</text>
+<text id="item1" transform="matrix(1 0 0 1 15 103)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">2.  function B</text>
+<text id="item2" transform="matrix(1 0 0 1 15 136)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">3.  function C</text>
+<text id="item3" transform="matrix(1 0 0 1 15 169)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">4.  function D</text>
+<text id="item4" transform="matrix(1 0 0 1 15 202)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">5.  complex oscillator</text>
+<text id="item5" transform="matrix(1 0 0 1 260 70)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">6.  timbre</text>
+<text id="item6" transform="matrix(1 0 0 1 260 103)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">7.  low pass gate</text>
+<text id="item7" transform="matrix(1 0 0 1 260 136)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">8.  uncertainty</text>
+<text id="item8" transform="matrix(1 0 0 1 260 169)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">9.  processor</text>
+<text id="item9" transform="matrix(1 0 0 1 260 202)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">0.  shifter</text>
+</svg>

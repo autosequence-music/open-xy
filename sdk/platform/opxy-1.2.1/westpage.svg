@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
+<rect x="0" y="0" width="480" height="220" fill="#000000"/>
+<text id="heading" transform="matrix(1 0 0 1 15 26)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="21px">west</text>
+<rect x="15" y="38" width="450" height="1" fill="#555555"/>
+<text id="slot" transform="matrix(1 0 0 1 408 26)" fill="#aaaaaa" font-family="UniversNextPro-Light" font-size="19px">slot 1</text>
+<text id="name" transform="matrix(1 0 0 1 15 121)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="36px">function A</text>
+<text id="page" transform="matrix(1 0 0 1 380 121)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="40px">M1</text>
+<text id="hint" transform="matrix(1 0 0 1 15 201)" fill="#999999" font-family="UniversNextPro-Light" font-size="18px">M1 - M4    pages                  shift    modules</text>
+</svg>
