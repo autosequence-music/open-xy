@@ -121,7 +121,7 @@ class Services(unittest.TestCase):
         self.assertEqual(active_services(profile, ['synth', 'audioTransport']), {'telemetry', 'audio_tick'})
         self.assertEqual(active_services(profile, ['drum', 'padMix']), {'samples', 'octaves', 'drums', 'mixer', 'drum_sends', 'track_call', 'drum_locks', 'step_pass'})
         self.assertEqual(active_services(profile, ['drum', 'hidePages', 'padMix']),
-                         {'samples', 'octaves', 'drums', 'mixer', 'drum_sends', 'track_call', 'drum_locks', 'control', 'step_pass'})
+                         {'samples', 'octaves', 'drums', 'mixer', 'drum_sends', 'track_call', 'drum_locks', 'control', 'project_reset', 'step_pass'})
         # The master processor shares the global parameter receiver's call with the device identity
         # and Sample Studio, and the master EQ call with Sample Studio.
         self.assertEqual(active_services(profile, ['master_filter']), {'master_filter', 'master_bus', 'parameter_receive'})

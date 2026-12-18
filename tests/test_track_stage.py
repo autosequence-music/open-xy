@@ -156,7 +156,11 @@ class TrackCall(unittest.TestCase):
         for p in profile['patches']:
             # The sequencer's lock pass, which players' pattern loops share with the step-lock handles.
             if p['kind'] == 'hook' and p['address'] not in (SITE, '0x8d5b145e', '0x8c0ba4f4', '0x8d5939aa'):
-                if p['symbol'] != 'sdk_screen_advance' and p['symbol'] not in lifecycle:
+                if p.get('service') == 'project_reset':
+                    self.assertIn(p['symbol'], ('sdk_project_clear', 'sdk_project_clear_random'))
+                    self.assertEqual(hook_symbol(p, {'project_reset', 'west_ui'}),
+                                     p['symbol'].replace('sdk_project_', 'west_'))
+                elif p['symbol'] != 'sdk_screen_advance' and p['symbol'] not in lifecycle:
                     self.assertTrue(all(symbol == p['symbol'] for symbol in p.get('symbols', {}).values()))
                 self.assertEqual(hook_symbol(p, everything), p['symbol'])
 
@@ -219,8 +223,8 @@ class TrackCall(unittest.TestCase):
         # The track call, the compositor's loop advance, the global parameter receiver's call, the background
         # service's tick, the two shared aux menu hooks, the player factory and turn hooks and the queued key
         # dispatch (extensions and players' Shift buttons), and the sequencer's lock pass (step-lock
-        # handles and players' pattern loops).
-        self.assertEqual(len(edits), 10)
+        # handles and players' pattern loops), plus both project reset calls.
+        self.assertEqual(len(edits), 12)
 
     def test_the_browser_enters_the_same_handler(self):
         profile = config()

@@ -255,7 +255,7 @@ class TrackControl(unittest.TestCase):
         steering.definition['resources']['trackControl'] = {'stateBytes': 8, 'stateAlignment': 4}
         aux = copy.deepcopy(steering)
         aux.definition['resources']['trackControl'].update(unique=True, aux=[12])
-        hooks = [p for p in config()['patches'] if p.get('service') == 'control' and p['kind'] == 'hook']
+        hooks = [p for p in config()['patches'] if p.get('service') in ('control', 'project_reset') and p['kind'] == 'hook']
         self.assertEqual(sorted(p['symbol'] for p in hooks),
                          ['sdk_gui_tick', 'sdk_param_edit_set', 'sdk_param_shown_hook'] + ['sdk_param_step_set'] * 3 +
                          ['sdk_project_clear',
