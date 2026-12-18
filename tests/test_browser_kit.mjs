@@ -927,10 +927,24 @@ test('checkpoint storage and control support follow the selected extension and m
   assert.equal(linkKit(k, ['a'], null, ['checkpoint']).services.has('checkpoint_control'), true);
   assert.equal(linkKit(k, ['a']).services.has('checkpoint_control'), false);
 });
+test('project reset delegates both stock actions to the active rack or combined controller', () => {
+  const {profile} = fixture();
+  const hooks = profile.patches.filter(p => p.service === 'project_reset');
+  assert.equal(hooks.length, 2);
+  const rack = {kind:'synth', features:['westUI']};
+  const alone = activeServices(profile, [rack]);
+  assert.deepEqual([...alone], ['west_ui', 'project_reset']);
+  assert.deepEqual(hooks.map(h => hookSymbol(h, alone)), ['west_clear', 'west_clear_random']);
+  for (const feature of ['trackControl', 'hidePages']) {
+    const combined = activeServices(profile, [rack, {kind:'synth', features:[feature]}]);
+    assert.deepEqual(hooks.map(h => hookSymbol(h, combined)), ['sdk_project_clear', 'sdk_project_clear_random']);
+  }
+});
+
 test('track control and hidden pages use the control service, whose entry points fall back while unused', () => {
   const k=fixture(), o=k.objects[0];
-  assert.deepEqual([...activeServices(k.profile,[{kind:'synth',features:['trackControl']}])],['control']);
-  assert.deepEqual([...activeServices(k.profile,[{kind:'synth',features:['hidePages']}])],['control']);
+  assert.deepEqual([...activeServices(k.profile,[{kind:'synth',features:['trackControl']}])],['project_reset','control']);
+  assert.deepEqual([...activeServices(k.profile,[{kind:'synth',features:['hidePages']}])],['project_reset','control']);
   assert.deepEqual([...activeServices(k.profile,[{kind:'synth'}])],[]);
   // Shared startup calls the control service's saved data, which only a control build links.
   k.definitions.fallback=k.profile.module_base;
