@@ -4,6 +4,7 @@
 <rect x="15" y="38" width="450" height="1" fill="#555555"/>
 <text id="hint" transform="matrix(1 0 0 1 315 26)" fill="#aaaaaa" font-family="UniversNextPro-Light" font-size="18px">select a module</text>
 <path id="selected" d="M0 0H224V31H0Z" fill="#484848"/>
+<path id="rowbar" d="M0 0H467V31H0Z" fill="#353535"/>
 <text id="item0" transform="matrix(1 0 0 1 15 70)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">1.  multi-envelope</text>
 <text id="item1" transform="matrix(1 0 0 1 15 103)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">2.  function B</text>
 <text id="item2" transform="matrix(1 0 0 1 15 136)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">3.  sequence</text>
@@ -14,4 +15,24 @@
 <text id="item7" transform="matrix(1 0 0 1 260 136)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">8.  uncertainty</text>
 <text id="item8" transform="matrix(1 0 0 1 260 169)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">9.  processor</text>
 <text id="item9" transform="matrix(1 0 0 1 260 202)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">0.  output</text>
+<text id="from0" transform="matrix(1 0 0 1 15 70)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="arrow0" transform="matrix(1 0 0 1 204 70)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="to0" transform="matrix(1 0 0 1 254 70)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="depth0" transform="matrix(1 0 0 1 407 70)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="from1" transform="matrix(1 0 0 1 15 103)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="arrow1" transform="matrix(1 0 0 1 204 103)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="to1" transform="matrix(1 0 0 1 254 103)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="depth1" transform="matrix(1 0 0 1 407 103)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="from2" transform="matrix(1 0 0 1 15 136)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="arrow2" transform="matrix(1 0 0 1 204 136)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="to2" transform="matrix(1 0 0 1 254 136)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="depth2" transform="matrix(1 0 0 1 407 136)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="from3" transform="matrix(1 0 0 1 15 169)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="arrow3" transform="matrix(1 0 0 1 204 169)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="to3" transform="matrix(1 0 0 1 254 169)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="depth3" transform="matrix(1 0 0 1 407 169)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="from4" transform="matrix(1 0 0 1 15 202)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="arrow4" transform="matrix(1 0 0 1 204 202)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="to4" transform="matrix(1 0 0 1 254 202)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="depth4" transform="matrix(1 0 0 1 407 202)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="18px">.</text>
 </svg>

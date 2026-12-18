@@ -161,7 +161,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
         name = west::caption(b, id);
         West::format(value, id, id == west::Factory ? nav.preset * 16 : b.value[id]);
     } else if (id) {
-        name = West::jack(id).name;
+        name = west::portName(b, id);
         for (unsigned i = 0; i < b.count; ++i) {
             auto& c = b.cables[i];
             if (c.from == id || c.to == id) {
@@ -170,7 +170,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
             }
         }
         if (count == 1)
-            value.add(West::jack(peer).name);
+            value.add(west::portName(b, peer));
         else if (count) {
             value.number(count);
             value.add(" sources");
@@ -233,7 +233,8 @@ void graph(const Bank& b) {
         Label id = {};
         id.add("line");
         id.number(j);
-        bool show = nav.pos.slot == 1 && nav.pos.page && nav.mode != Navigation::Routes;
+        bool show =
+            nav.pos.slot == 1 && (nav.pos.page == 1 || nav.pos.page == 2) && nav.mode != Navigation::Routes;
         int nx = px, ny = py;
         if (j < 3) {
             nx += width * length[j] / total;
@@ -274,7 +275,7 @@ __attribute__((noinline)) void popup(const Bank& b) {
         head[0] = add[0] = side ? 'r' : 'l';
         Label title = {};
         if (visible) {
-            title.add(West::jack(nav.jack).name);
+            title.add(west::portName(b, nav.jack));
             title.add("  /  ");
             title.number(n);
             title.add(nav.pos.row == 1 ? " in" : " out");
@@ -292,7 +293,7 @@ __attribute__((noinline)) void popup(const Bank& b) {
                 unsigned peer = nav.peer(c);
                 dest.number(nav.locate(peer).slot % 10);
                 dest.add(" ");
-                dest.add(West::jack(peer).name);
+                dest.add(west::portName(b, peer));
                 if (c.amount >= 0) level.add("+");
                 level.number(c.amount);
                 level.add("%");
@@ -339,8 +340,9 @@ void overlays(const Bank& b) {
     detail.text("load", !factory    ? ""
                         : nav.armed ? "press again to replace this rack"
                                     : "turn to browse  /  click to load");
-    detail.move("assignbg", nav.assigning ? 6 : 600, 114);
+    detail.move("assignbg", nav.assigning || nav.loading ? 6 : 600, 114);
     Label prompt = {};
+    if (nav.loading) prompt.add("load module  /  press an encoder");
     if (nav.assigning) {
         prompt.add("assign ");
         prompt.add(west::caption(b, nav.assigning));
@@ -351,6 +353,10 @@ void overlays(const Bank& b) {
         char id[] = "dest0";
         id[4] += i;
         Label dest = {};
+        if (nav.loading) {
+            const char* options[] = {"cycle", "quadrature", "selector", "steps"};
+            dest.add(options[i]);
+        }
         if (nav.assigning) {
             dest.number(1 + i);
             dest.add("  ");
@@ -372,7 +378,7 @@ __attribute__((noinline)) void animate(bool force) {
     else if (quiet < 9)
         ++quiet;
     if (!force && !changed && quiet != 8) return;
-    bool active = serial && quiet < 8 && !nav.assigning && nav.mode == Navigation::Edit;
+    bool active = serial && quiet < 8 && !nav.assigning && !nav.loading && nav.mode == Navigation::Edit;
     auto cv = [&](unsigned id) {
         return active && id ? modular::clamp(int(values[id]) - 100, -100, 100) : 0;
     };
@@ -414,9 +420,9 @@ __attribute__((noinline)) void refresh(const Bank& b) {
     Label title = {}, pg = {};
     title.number(nav.pos.slot % 10);
     title.add("  ");
-    title.add(West::name(nav.pos.slot));
+    title.add(west::module(b, nav.pos.slot));
     title.add(" / ");
-    title.add(!nav.pos.page && west::stepped(b, nav.pos.slot) ? "steps" : nav.page()->title);
+    title.add(!nav.pos.page && west::stepped(b, nav.pos.slot) ? "voltages" : nav.page()->title);
     pg.add("M");
     pg.number(1 + nav.pos.page);
     detail.text("title", title.str);
@@ -448,32 +454,91 @@ __attribute__((noinline)) void refresh(const Bank& b) {
     popup(b);
     overlays(b);
 }
+__attribute__((noinline)) void cables(const Bank& b, bool show) {
+    unsigned focus = b.count ? modular::clamp(nav.cursor, 0, b.count - 1) : 0,
+             first = focus > 4 ? focus - 4 : 0;
+    list.move("rowbar", show && b.count ? 6 : 600, 47 + 33 * (focus - first));
+    if (show) {
+        list.move("selected", 600, 0);
+        Label title = {};
+        title.add("M4   cables     ");
+        title.number(b.count ? focus + 1 : 0);
+        title.add(" / ");
+        title.number(b.count);
+        list.text("heading", title.str);
+        list.text("hint", "1 source   2 dest");
+        for (unsigned i = 0; i < 10; ++i) {
+            char id[] = "item0";
+            id[4] += i;
+            list.text(id, "");
+        }
+    }
+    for (unsigned j = 0; j < 5; ++j) {
+        Label a = {}, d = {}, amount = {};
+        bool visible = show && first + j < b.count;
+        if (visible) {
+            const auto& c = b.cables[first + j];
+            a.number(nav.locate(c.from).slot % 10);
+            a.add("   ");
+            a.add(west::portName(b, c.from));
+            d.number(nav.locate(c.to).slot % 10);
+            d.add("   ");
+            d.add(west::portName(b, c.to));
+            if (c.amount > 0) amount.add("+");
+            amount.number(c.amount);
+            amount.add("%");
+        }
+        auto cell = [&](const char* name, const char* value) {
+            Label id = {};
+            id.add(name);
+            id.number(j);
+            list.text(id.str, value);
+        };
+        cell("from", a.str);
+        cell("to", d.str);
+        cell("depth", amount.str);
+        cell("arrow", visible ? "->" : "");
+    }
+}
 } // namespace
 void frame() {
     west_store::sync();
     if (!selected()) return;
     bool shift = shift_held();
     if (!shift) nav.chosen = false;
-    if (nav.menu(shift)) {
+    static u32 prior = 0xffffffffu;
+    static bool showing;
+    if (nav.overview() && !nav.menu(shift)) {
         if (!list.load("westlist.svg")) return;
-        static bool initialized;
-        if (!initialized) {
+        if (redraw || !showing) cables(track_state().read(), true);
+        showing = true;
+        redraw = false;
+        prior = 0xffffffffu;
+        screen::draw(&list.base);
+    } else if (nav.menu(shift)) {
+        if (!list.load("westlist.svg")) return;
+        if (showing || prior == 0xffffffffu) cables(track_state().read(), false);
+        showing = false;
+        const Bank& currentBank = track_state().read();
+        u32 types = currentBank.value[west::TypeB] * 256 + currentBank.value[west::TypeD];
+        if (prior != types) {
             for (unsigned i = 0; i < 10; ++i) {
                 char id[] = "item0";
                 id[4] = char('0' + i);
                 Label label = {};
                 label.number((i + 1) % 10);
                 label.add(".  ");
-                label.add(West::name(i + 1));
+                label.add(west::module(currentBank, i + 1));
+                if (i == 1 || i == 3) label.add(i == 1 ? " B" : " D");
                 list.text(id, label.str);
             }
-            initialized = true;
+            prior = types;
         }
         Label heading = {};
         heading.add("west");
         if (nav.mode == Navigation::Choose) {
             heading.add("  /  ");
-            heading.add(West::jack(nav.jack).name);
+            heading.add(west::portName(track_state().read(), nav.jack));
             heading.add("     M");
             heading.number(nav.pos.page + 1);
             heading.add(" back");

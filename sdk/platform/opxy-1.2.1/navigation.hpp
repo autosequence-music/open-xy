@@ -3,11 +3,17 @@
 
 namespace west_ui {
 struct Navigation : west::PanelState {
-    bool chosen, armed;
-    unsigned preset;
+    bool chosen, armed, loading;
+    unsigned preset, cursor;
+    bool overview() const { return pos.slot == 10 && pos.page == 3 && mode == Edit; }
     bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
     bool turn(west::Bank& b, unsigned k, int d) {
-        if (assigning || audition) return false;
+        if (assigning || audition || loading) return false;
+        if (overview()) {
+            if (!k && d && b.count)
+                cursor = modular::clamp(int(cursor) + (d > 0 ? 1 : -1), 0, int(b.count) - 1);
+            return false;
+        }
         if (factory()) {
             if (!k && d) preset = modular::clamp(int(preset) + (d > 0 ? 1 : -1), 0, 5);
             message = nullptr;
@@ -17,6 +23,20 @@ struct Navigation : west::PanelState {
         return west::PanelState::turn(b, k, d);
     }
     bool click(west::Bank& b, unsigned k) {
+        if (overview()) {
+            if (k < 2 && cursor < b.count) {
+                auto& c = b.cables[cursor];
+                pos = locate(k ? c.to : c.from);
+            }
+            return false;
+        }
+        if (loading) {
+            loading = false;
+            unsigned id = pos.slot == 2 ? west::TypeB : west::TypeD;
+            b.value[id] = modular::Byte(k * 100 / 3);
+            message = "loaded";
+            return true;
+        }
         if (assigning) {
             assign(b, west::Map1, k);
             message = "assigned";
@@ -48,6 +68,11 @@ struct Navigation : west::PanelState {
         }
         if (mode == Edit && !pos.row) {
             unsigned id = page()->cell[0][k];
+            if (id == west::TypeB || id == west::TypeD) {
+                loading = true;
+                message = "load";
+                return false;
+            }
             if (west::assignable(id) && west::West::adjust(id, b.value[id], 0) == b.value[id]) {
                 assigning = id;
                 message = "assign";
@@ -59,7 +84,7 @@ struct Navigation : west::PanelState {
     bool swallowed[50];
     void leave() {
         west::PanelState::leave();
-        chosen = armed = false;
+        chosen = armed = loading = false;
     }
     bool ownsPage(unsigned stockPage) const { return pos.slot != 0 || stockPage == 0; }
     bool menu(bool shift) const { return mode == Choose || (shift && !chosen); }
@@ -86,11 +111,17 @@ struct Navigation : west::PanelState {
         unsigned number = slot(key);
         if ((shift || mode == Choose) && number) {
             armed = false;
+            loading = false;
             select(number);
             chosen = shift;
         } else if (pos.slot && !shift && key >= 6 && key <= 9) {
             armed = false;
-            mkey(key - 6);
+            if (loading) {
+                loading = false;
+                message = nullptr;
+            } else
+                mkey(key - 6);
+            if (overview()) cursor = 0;
             if (factory()) preset = modular::clamp(b->value[west::Factory] / 16, 0, 5);
         } else if (pos.slot && !shift && key >= 10 && key <= 13) {
             dirty = click(*b, key - 10);
