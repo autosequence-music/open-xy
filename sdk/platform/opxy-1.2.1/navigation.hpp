@@ -4,11 +4,28 @@
 namespace west_ui {
 struct Navigation : west::PanelState {
     bool chosen, armed, loading;
-    unsigned preset, cursor;
+    unsigned preset, cursor, highlight, mapping;
+    unsigned selection() const { return highlight ? highlight : pos.slot ? pos.slot : 1; }
+    void scroll(int d) {
+        highlight = modular::clamp(int(selection()) + d, 1, 10);
+        message = nullptr;
+    }
+    bool mappingList() const { return mapping && !pos.slot; }
+    bool mappedClick(west::Bank& b, unsigned k) {
+        unsigned id = page()->cell[0][k];
+        if (!west::continuous(id)) {
+            message = "unavailable";
+            return false;
+        }
+        assigning = id;
+        assign(b, west::Map1, mapping - 1);
+        leave();
+        return true;
+    }
     bool overview() const { return pos.slot == 10 && pos.page == 3 && mode == Edit; }
     bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
     bool turn(west::Bank& b, unsigned k, int d) {
-        if (assigning || audition || loading) return false;
+        if (mapping || audition || loading) return false;
         if (overview()) {
             if (!k && d && b.count)
                 cursor = modular::clamp(int(cursor) + (d > 0 ? 1 : -1), 0, int(b.count) - 1);
@@ -23,6 +40,7 @@ struct Navigation : west::PanelState {
         return west::PanelState::turn(b, k, d);
     }
     bool click(west::Bank& b, unsigned k) {
+        if (mapping) return mappedClick(b, k);
         if (overview()) {
             if (k < 2 && cursor < b.count) {
                 auto& c = b.cables[cursor];
@@ -35,11 +53,6 @@ struct Navigation : west::PanelState {
             unsigned id = pos.slot == 2 ? west::TypeB : west::TypeD;
             b.value[id] = modular::Byte(k * 100 / 3);
             message = "loaded";
-            return true;
-        }
-        if (assigning) {
-            assign(b, west::Map1, k);
-            message = "assigned";
             return true;
         }
         if (factory()) {
@@ -66,18 +79,11 @@ struct Navigation : west::PanelState {
             }
             return false;
         }
-        if (mode == Edit && !pos.row) {
-            unsigned id = page()->cell[0][k];
-            if (id == west::TypeB || id == west::TypeD) {
-                loading = true;
-                message = "load";
-                return false;
-            }
-            if (west::assignable(id) && west::West::adjust(id, b.value[id], 0) == b.value[id]) {
-                assigning = id;
-                message = "assign";
-                return false;
-            }
+        if (mode == Edit && page()->cell[0][k] == (pos.slot == 2 ? west::TypeB : west::TypeD)
+            && !page()->cell[pos.row][k]) {
+            loading = true;
+            message = "load";
+            return false;
         }
         return press(b, k);
     }
@@ -85,10 +91,21 @@ struct Navigation : west::PanelState {
     void leave() {
         west::PanelState::leave();
         chosen = armed = loading = false;
+        mapping = highlight = 0;
     }
     bool ownsPage(unsigned stockPage) const { return pos.slot != 0 || stockPage == 0; }
-    bool menu(bool shift) const { return mode == Choose || (shift && !chosen); }
+    bool menu(bool shift) const { return mappingList() || mode == Choose || (shift && !chosen); }
 
+    static unsigned locateControl(unsigned id) {
+        for (unsigned s = 1; s <= 10; ++s)
+            for (unsigned p = 0; p < 4; ++p) {
+                auto pg = west::West::page(s, p);
+                if (!pg) break;
+                for (unsigned k = 0; k < 4; ++k)
+                    if (pg->cell[0][k] == id) return s;
+            }
+        return 1;
+    }
     static unsigned slot(unsigned key) {
         const unsigned char black[] = {27, 29, 31, 34, 36, 39, 41, 43, 46, 48};
         for (unsigned i = 0; i < 10; ++i)
@@ -100,6 +117,7 @@ struct Navigation : west::PanelState {
     bool consume(unsigned key, bool down, bool shift, west::Bank* b, bool& dirty) {
         dirty = false;
         if (!shift || (key == 55 && !down)) chosen = false;
+        if (key == 55 && !down && mode != Choose && !mappingList()) highlight = 0;
         if ((key == 11 && !down) || (audition && down && key >= 6 && key <= 13 && key != 11)) {
             if (audition) cancelOverlay();
         }
@@ -109,11 +127,21 @@ struct Navigation : west::PanelState {
         }
         if (!b || !down) return false;
         unsigned number = slot(key);
-        if ((shift || mode == Choose) && number) {
+        if (menu(shift) && key == 10) number = selection();
+        if ((shift || mode == Choose || mappingList()) && number) {
+            highlight = 0;
             armed = false;
             loading = false;
             select(number);
             chosen = shift;
+        } else if (!shift && mapping && key >= 6 && key <= 9 &&
+                   (!pos.slot || pos.page == key - 6)) {
+            leave();
+        } else if (!shift && !pos.slot && !mapping && key >= 10 && key <= 13) {
+            mapping = key - 9;
+            highlight = locateControl(b->value[west::Map1 + key - 10]);
+        } else if (mappingList() && key >= 11 && key <= 13) {
+            message = "use knob 1";
         } else if (pos.slot && !shift && key >= 6 && key <= 9) {
             armed = false;
             if (loading) {

@@ -261,7 +261,7 @@ u32 locks_budget() {
     const u32 kFixedBytes = 2048, kEntryBytes = 128, kLimit = 64 * 1024;
     u32 rest = kFixedBytes;
 #ifdef OPXY_WEST_UI
-    rest += 2560;
+    rest += 2624;
 #endif
     for (const CompanionMachine* m = sdk_companion_machines; m->id; ++m) rest += kEntryBytes;
     return rest < kLimit ? kLimit - rest : 0;
@@ -418,7 +418,7 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     // Stock can pass its normalized save copy rather than the live project.
     auto* source=west_store::find(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
     auto& rack=source?*source:west_store::get(west_store::current());
-    w.put(",\n    \"open-xy.west\": {\"version\": 3, \"tracks\": \"");
+    w.put(",\n    \"open-xy.west\": {\"version\": 4, \"tracks\": \"");
     const char digits[]="0123456789abcdef";
     for (const auto& track:rack.tracks) {
         const auto& bank=track.read();
@@ -1054,9 +1054,9 @@ bool west_section(Parser& p) {
             ++digits;
         });
     });
-    const u32 stride=version==1?127:version==2?141:Bank::bytes;
-    ready=read && known && (version>=1&&version<=3) && valid && digits==16*stride;
-    for (u32 i=0;ready && i<8;++i) ready=decoded[i].decode(staged+i*stride,version==1?54:version==2?68:west::Params);
+    const u32 stride=version==1?127:version==2?141:version==3?152:Bank::bytes;
+    ready=read && known && (version>=1&&version<=4) && valid && digits==16*stride;
+    for (u32 i=0;ready && i<8;++i) ready=decoded[i].decode(staged+i*stride,stride - 1 - 3 * modular::capacity);
     return read;
 }
 #endif

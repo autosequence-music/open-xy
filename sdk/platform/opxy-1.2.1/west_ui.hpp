@@ -67,12 +67,30 @@ void key(const u32* event) {
         redraw = true;
     }
 }
+int motion(int value, const i32* event, unsigned range) {
+    const unsigned unit = range == 100 ? 21474836u : 10737418u;
+    const int next = stock<i32(i32, const i32*, i32, i32)>(0x8d4d6cc8)(value * unit, event, 3, -1);
+    return int(((unsigned(next) >> 8) * range + (1u << 22)) >> 23) - value;
+}
 void turn(u32 knob, const i32* event) {
     if (knob < 4 && selected() && (nav.pos.slot || nav.menu(shift_held()))) {
-        if (!nav.menu(shift_held())) {
+        if (nav.menu(shift_held())) {
+            if (!knob && event[1]) nav.scroll(modular::clamp(event[1], -10, 10));
+        } else {
             auto& track = track_state();
             Bank edit = track.read();
-            if (nav.turn(edit, knob, modular::clamp(event[1], -100, 100))) commit(track, edit);
+            int d = modular::clamp(event[1], -100, 100);
+            // Use the stock continuous editor with the same speed profile as
+            // instrument controls. Lists and switches still use plain detents.
+            if (nav.mode == Navigation::Edit && !nav.factory() && !nav.overview()) {
+                unsigned id = nav.page()->cell[0][knob];
+                if (west::continuous(id))
+                    d = motion(edit.value[id], event, 100);
+            } else if (nav.mode == Navigation::Routes && knob == 1) {
+                unsigned i = nav.link(edit, nav.index);
+                if (i < edit.count) d = motion(100 + edit.cables[i].amount, event, 200);
+            }
+            if (nav.turn(edit, knob, d)) commit(track, edit);
             redraw = true;
         }
         return;
@@ -149,7 +167,7 @@ int wave(unsigned id) {
 }
 __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     unsigned id = nav.page()->cell[r][k];
-    bool on = id && r == nav.pos.row;
+    bool on = id && (nav.mapping ? !r && west::continuous(id) : r == nav.pos.row || (!r && nav.mode == Navigation::Edit));
     if (nav.mode == Navigation::Pick) on = on && nav.fits(id);
     if (nav.mode == Navigation::Routes) on = on && nav.jack == id;
     int x = 6 + 118 * k, y = r == 0 ? 34 : r == 1 ? 114 : 170;
@@ -178,7 +196,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
         } else
             value.add("open");
     }
-    bool dim = !on && nav.mode != Navigation::Edit;
+    bool dim = !on && (nav.mapping || nav.mode != Navigation::Edit);
     for (unsigned bright = 0; bright < 3; ++bright) {
         bool visible = id && (dim ? 2u : unsigned(on)) == bright;
         auto node = [&](const char* part) {
@@ -196,7 +214,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
                                             {-9, -6}, {-7, -8}, {-5, -10}, {-3, -11}, {0, -11},  {3, -11},
                                             {5, -10}, {7, -8},  {9, -6},   {10, -4},  {11, -2},  {11, 1},
                                             {11, 3},  {10, 6},  {8, 8}};
-            unsigned v = id == west::Factory ? nav.preset * 20 : b.value[id], step = (v + 2) / 5;
+            unsigned v = id == west::Factory ? nav.preset * 20 : id == west::Length ? modular::clamp(b.value[id], 0, 7) * 100 / 7 : b.value[id], step = (v + 2) / 5;
             bool slider = nav.pos.slot == 1 && !nav.pos.page;
             detail.move(node("dial").str, visible && !slider ? x + 27 : 600, y + 49);
             detail.move(node("dot").str, visible && !slider ? x + 27 + dot[step][0] : 600,
@@ -328,7 +346,7 @@ __attribute__((noinline)) void caps(const Bank& b) {
             char suffix[] = {char('a' + k), 0};
             face.add(suffix);
             cap.add(suffix);
-            bool show = id && nav.mode == Navigation::Edit && active == (!nav.pos.row);
+            bool show = id && nav.mode == Navigation::Edit && active == (!nav.mapping || (west::continuous(id)));
             detail.move(face.str, show && !slide ? x + 27 : 600, 83);
             detail.move(cap.str, show && slide ? x + 14 : 600, 102 - b.value[id] * 39 / 100);
         }
@@ -336,19 +354,14 @@ __attribute__((noinline)) void caps(const Bank& b) {
 }
 void overlays(const Bank& b) {
     caps(b);
-    bool factory = nav.factory();
+    bool factory = !nav.mapping && nav.factory();
     detail.text("preset", factory ? west::sounds[nav.preset] : "");
     detail.text("load", !factory    ? ""
                         : nav.armed ? "press again to replace this rack"
                                     : "turn to browse  /  click to load");
-    detail.move("assignbg", nav.assigning || nav.loading ? 6 : 600, 114);
+    detail.move("assignbg", nav.loading ? 6 : 600, 114);
     Label prompt = {};
     if (nav.loading) prompt.add("load module  /  press an encoder");
-    if (nav.assigning) {
-        prompt.add("assign ");
-        prompt.add(west::caption(b, nav.assigning));
-        prompt.add(" to M1  /  press an encoder");
-    }
     detail.text("prompt", prompt.str);
     for (int i = 0; i < 4; ++i) {
         char id[] = "dest0";
@@ -357,11 +370,6 @@ void overlays(const Bank& b) {
         if (nav.loading) {
             const char* options[] = {"cycle", "quadrature", "selector", "steps"};
             dest.add(options[i]);
-        }
-        if (nav.assigning) {
-            dest.number(1 + i);
-            dest.add("  ");
-            dest.add(west::caption(b, b.value[west::Map1 + i]));
         }
         detail.text(id, dest.str);
     }
@@ -379,7 +387,7 @@ __attribute__((noinline)) void animate(bool force) {
     else if (quiet < 9)
         ++quiet;
     if (!force && !changed && quiet != 8) return;
-    bool active = serial && quiet < 8 && !nav.assigning && !nav.loading && nav.mode == Navigation::Edit;
+    bool active = serial && quiet < 8 && !nav.mapping && !nav.loading && nav.mode == Navigation::Edit;
     auto cv = [&](unsigned id) {
         return active && id ? modular::clamp(int(values[id]) - 100, -100, 100) : 0;
     };
@@ -428,13 +436,17 @@ __attribute__((noinline)) void refresh(const Bank& b) {
     pg.number(1 + nav.pos.page);
     detail.text("title", title.str);
     detail.text("page", pg.str);
+    Label pick = {};
+    pick.add("map ");
+    pick.number(nav.mapping);
     detail.text("mode", nav.message                      ? nav.message
+                        : nav.mapping ? pick.str
                         : nav.mode == Navigation::Pick   ? (nav.pos.row == 1 ? "pick input" : "pick output")
                         : nav.mode == Navigation::Routes ? "routes"
                         : nav.pos.row == 1               ? "inputs"
                         : nav.pos.row == 2               ? "outputs"
                                                          : "controls");
-    detail.move("row", 403, 8 + 7 * nav.pos.row);
+    detail.move("row", 403, 8 + 7 * (nav.mapping ? 0 : nav.pos.row));
     for (int i = 0; i < 9; i++) {
         Label a = {}, d = {};
         a.add("onwave");
@@ -509,7 +521,7 @@ void frame() {
     if (!shift) nav.chosen = false;
     static u32 prior = 0xffffffffu;
     static bool showing;
-    if (nav.overview() && !nav.menu(shift)) {
+    if (!nav.mapping && nav.overview() && !nav.menu(shift)) {
         if (!list.load("westlist.svg")) return;
         if (redraw || !showing) cables(track_state().read(), true);
         showing = true;
@@ -537,17 +549,21 @@ void frame() {
         }
         Label heading = {};
         heading.add("west");
-        if (nav.mode == Navigation::Choose) {
+        if (nav.mapping) {
+            heading.add("  /  map M1 knob ");
+            heading.number(nav.mapping);
+        } else if (nav.mode == Navigation::Choose) {
             heading.add("  /  ");
             heading.add(west::portName(track_state().read(), nav.jack));
             heading.add("     M");
             heading.number(nav.pos.page + 1);
             heading.add(" back");
         }
-        unsigned current = nav.pos.slot ? nav.pos.slot - 1 : 10;
-        list.move("selected", current == 10 ? 600 : current < 5 ? 6 : 250, 47 + 33 * (current % 5));
+        unsigned current = nav.selection() - 1;
+        list.move("selected", current < 5 ? 6 : 250, 47 + 33 * (current % 5));
         list.text("heading", heading.str);
         list.text("hint", nav.message ? nav.message
+                          : nav.mapping ? "M1 cancel"
                           : nav.mode == Navigation::Choose
                               ? (nav.target() == 2 ? "select source" : "destination")
                           : nav.pos.slot ? "same key to exit"
