@@ -3,12 +3,65 @@
 
 namespace west_ui {
 struct Navigation : west::PanelState {
-    bool chosen;
+    bool chosen, armed;
+    unsigned preset;
+    bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
+    bool turn(west::Bank& b, unsigned k, int d) {
+        if (assigning || audition) return false;
+        if (factory()) {
+            if (!k && d) preset = modular::clamp(int(preset) + (d > 0 ? 1 : -1), 0, 5);
+            message = nullptr;
+            armed = false;
+            return false;
+        }
+        return west::PanelState::turn(b, k, d);
+    }
+    bool click(west::Bank& b, unsigned k) {
+        if (assigning) {
+            assign(b, west::Map1, k);
+            message = "assigned";
+            return true;
+        }
+        if (factory()) {
+            if (k) {
+                armed = false;
+                message = nullptr;
+                return false;
+            }
+            if (!armed) {
+                armed = true;
+                message = "confirm";
+                return false;
+            }
+            armed = false;
+            west::load_sound(b, preset);
+            message = "loaded";
+            return true;
+        }
+        if (mode == Routes && k == 1) {
+            unsigned i = link(b, index);
+            if (i < b.count) {
+                audition = i + 1;
+                message = "muted";
+            }
+            return false;
+        }
+        if (mode == Edit && !pos.row) {
+            unsigned id = page()->cell[0][k];
+            if (west::assignable(id) && west::West::adjust(id, b.value[id], 0) == b.value[id]) {
+                assigning = id;
+                message = "assign";
+                return false;
+            }
+        }
+        return press(b, k);
+    }
     bool swallowed[50];
     void leave() {
         west::PanelState::leave();
-        chosen = false;
+        chosen = armed = false;
     }
+    bool ownsPage(unsigned stockPage) const { return pos.slot != 0 || stockPage == 0; }
     bool menu(bool shift) const { return mode == Choose || (shift && !chosen); }
 
     static unsigned slot(unsigned key) {
@@ -22,6 +75,9 @@ struct Navigation : west::PanelState {
     bool consume(unsigned key, bool down, bool shift, west::Bank* b, bool& dirty) {
         dirty = false;
         if (!shift || (key == 55 && !down)) chosen = false;
+        if ((key == 11 && !down) || (audition && down && key >= 6 && key <= 13 && key != 11)) {
+            if (audition) cancelOverlay();
+        }
         if (key < 50 && swallowed[key]) {
             if (!down) swallowed[key] = false;
             return true;
@@ -29,12 +85,15 @@ struct Navigation : west::PanelState {
         if (!b || !down) return false;
         unsigned number = slot(key);
         if ((shift || mode == Choose) && number) {
+            armed = false;
             select(number);
             chosen = shift;
         } else if (pos.slot && !shift && key >= 6 && key <= 9) {
+            armed = false;
             mkey(key - 6);
+            if (factory()) preset = modular::clamp(b->value[west::Factory] / 16, 0, 5);
         } else if (pos.slot && !shift && key >= 10 && key <= 13) {
-            dirty = press(*b, key - 10);
+            dirty = click(*b, key - 10);
         } else
             return false;
         swallowed[key] = true;

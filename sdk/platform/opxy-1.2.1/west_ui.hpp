@@ -16,6 +16,11 @@ void turn(u32, const i32*) __asm__("west_turn");
 
 Navigation nav;
 u32 owner;
+extern "C" const char* west_label(unsigned track, unsigned i) {
+    if (track >= 8 || i >= 4 || !west_store::current()) return "";
+    const west::Bank& b = west_store::get(west_store::current()).tracks[track].read();
+    return west::caption(b, b.value[west::Map1 + i]);
+}
 bool selected() {
     const u32 track = byte(kSelectedTrack);
     const u32 screen_id = word(kScreen);
@@ -24,12 +29,17 @@ bool selected() {
         (screen_id == 0 || ((screen_id == 2 || screen_id == 3) && shift_held()))) {
         const u32 pattern = stock<u32(u32)>(0x8d587708)(track);
         if (pattern && word(pattern + 0x18) == reinterpret_cast<u32>(west_engine_id)) {
-            if (owner != pattern) nav.leave();
+            if (owner != pattern) {
+                nav.leave();
+                west_store::muteCable = 0;
+            }
             owner = pattern;
-            return true;
+            // Leave stock Shift views and numbered keys untouched on M2 through M4.
+            return nav.ownsPage(word(0x080238bc));
         }
     }
     nav.leave();
+    west_store::muteCable = 0;
     owner = 0;
     return false;
 }
@@ -51,6 +61,8 @@ void key(const u32* event) {
     if (!nav.consume(event[0], event[1] != 0, shift_held(), active ? &edit : nullptr, dirty))
         stock_key(event);
     else {
+        west_store::muteCable = nav.audition;
+        west_store::muteTrack = byte(kSelectedTrack);
         if (dirty) commit(track_state(), edit);
         redraw = true;
     }
@@ -135,7 +147,7 @@ int wave(unsigned id) {
         return -1;
     }
 }
-void tile(const Bank& b, unsigned r, unsigned k) {
+__attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     unsigned id = nav.page()->cell[r][k];
     bool on = id && r == nav.pos.row;
     if (nav.mode == Navigation::Pick) on = on && nav.fits(id);
@@ -146,8 +158,8 @@ void tile(const Bank& b, unsigned r, unsigned k) {
     Label value = {};
     unsigned count = 0, peer = 0;
     if (id && !r) {
-        name = West::param(id).name;
-        West::format(value, id, b.value[id]);
+        name = west::caption(b, id);
+        West::format(value, id, id == west::Factory ? nav.preset * 16 : b.value[id]);
     } else if (id) {
         name = West::jack(id).name;
         for (unsigned i = 0; i < b.count; ++i) {
@@ -183,7 +195,7 @@ void tile(const Bank& b, unsigned r, unsigned k) {
                                             {-9, -6}, {-7, -8}, {-5, -10}, {-3, -11}, {0, -11},  {3, -11},
                                             {5, -10}, {7, -8},  {9, -6},   {10, -4},  {11, -2},  {11, 1},
                                             {11, 3},  {10, 6},  {8, 8}};
-            unsigned v = b.value[id], step = (v + 2) / 5;
+            unsigned v = id == west::Factory ? nav.preset * 20 : b.value[id], step = (v + 2) / 5;
             bool slider = nav.pos.slot == 1 && !nav.pos.page;
             detail.move(node("dial").str, visible && !slider ? x + 27 : 600, y + 49);
             detail.move(node("dot").str, visible && !slider ? x + 27 + dot[step][0] : 600,
@@ -243,7 +255,7 @@ void graph(const Bank& b) {
         py = ny;
     }
 }
-void popup(const Bank& b) {
+__attribute__((noinline)) void popup(const Bank& b) {
     bool show = nav.mode == Navigation::Routes;
     unsigned col = 0;
     if (show)
@@ -301,13 +313,110 @@ void popup(const Bank& b) {
         }
     }
 }
-void refresh(const Bank& b) {
+// Keep decorative cap paths independent of row selection and patch focus.
+__attribute__((noinline)) void caps(const Bank& b) {
+    bool slide = nav.pos.slot == 1 && !nav.pos.page;
+    for (int k = 0; k < 4; ++k) {
+        int x = 6 + 118 * k;
+        unsigned id = nav.page()->cell[0][k];
+        for (int active = 0; active < 2; ++active) {
+            Label face = {}, cap = {};
+            face.add(active ? "onface" : "offface");
+            cap.add(active ? "oncap" : "offcap");
+            char suffix[] = {char('a' + k), 0};
+            face.add(suffix);
+            cap.add(suffix);
+            bool show = id && nav.mode == Navigation::Edit && active == (!nav.pos.row);
+            detail.move(face.str, show && !slide ? x + 27 : 600, 83);
+            detail.move(cap.str, show && slide ? x + 14 : 600, 102 - b.value[id] * 39 / 100);
+        }
+    }
+}
+void overlays(const Bank& b) {
+    caps(b);
+    bool factory = nav.factory();
+    detail.text("preset", factory ? west::sounds[nav.preset] : "");
+    detail.text("load", !factory    ? ""
+                        : nav.armed ? "press again to replace this rack"
+                                    : "turn to browse  /  click to load");
+    detail.move("assignbg", nav.assigning ? 6 : 600, 114);
+    Label prompt = {};
+    if (nav.assigning) {
+        prompt.add("assign ");
+        prompt.add(west::caption(b, nav.assigning));
+        prompt.add(" to M1  /  press an encoder");
+    }
+    detail.text("prompt", prompt.str);
+    for (int i = 0; i < 4; ++i) {
+        char id[] = "dest0";
+        id[4] += i;
+        Label dest = {};
+        if (nav.assigning) {
+            dest.number(1 + i);
+            dest.add("  ");
+            dest.add(west::caption(b, b.value[west::Map1 + i]));
+        }
+        detail.text(id, dest.str);
+    }
+}
+__attribute__((noinline)) void animate(bool force) {
+    using namespace west;
+    static unsigned last, quiet;
+    unsigned track = byte(kSelectedTrack);
+    volatile u8* values = west_store::display[track];
+    unsigned serial = values[63];
+    bool changed = serial != last;
+    last = serial;
+    if (changed)
+        quiet = 0;
+    else if (quiet < 9)
+        ++quiet;
+    if (!force && !changed && quiet != 8) return;
+    bool active = serial && quiet < 8 && !nav.assigning && nav.mode == Navigation::Edit;
+    auto cv = [&](unsigned id) {
+        return active && id ? modular::clamp(int(values[id]) - 100, -100, 100) : 0;
+    };
+    for (unsigned k = 0; k < 4; ++k) {
+        char id[] = "motion0";
+        id[6] += k;
+        unsigned in = nav.page()->cell[1][k], out = nav.page()->cell[2][k];
+        int m = cv(in);
+        int x = 6 + 118 * k;
+        int span = m * 50 / 100;
+        bool linked = in && West::jack(in).kind == modular::CV && nav.page()->cell[0][k];
+        detail.move(id, linked && span ? x + 57 + (span < 0 ? span : 0) : 600, 105, span < 0 ? -span : span);
+        for (unsigned r = 0; r < 2; ++r) {
+            char bar[] = "vol0";
+            bar[3] += k + 4 * r;
+            unsigned port = r ? out : in;
+            int n = cv(port);
+            int len = (n < 0 ? -n : n) * 63 / 100;
+            detail.move(bar, len && West::jack(port).kind != modular::Audio ? x + 43 : 600, r ? 216 : 162,
+                        len);
+        }
+        char pos[] = "phase0";
+        pos[5] += k;
+        detail.move(pos, nav.pos.slot == 1 && nav.pos.page == 2 && cv(Stage1 + k) ? x + 4 : 600, 166);
+    }
+    bool scope =
+        active && ((nav.pos.slot == 5 && nav.pos.page >= 2) || (nav.pos.slot == 10 && nav.pos.page != 1));
+    for (int j = 0; j < 31; ++j) {
+        Label id = {};
+        id.add("trace");
+        id.number(j);
+        int y = scope ? 194 - (int(values[64 + j]) - 128) / 8 : 194;
+        int next = scope ? 194 - (int(values[65 + j]) - 128) / 8 : 194;
+        detail.move(id.str, scope ? 7 + 15 * j : 600, y, 15, next - y);
+    }
+}
+
+__attribute__((noinline)) void refresh(const Bank& b) {
     Label title = {}, pg = {};
     title.number(nav.pos.slot % 10);
     title.add("  ");
     title.add(West::name(nav.pos.slot));
     title.add(" / ");
-    title.add(nav.page()->title);
+    title.add(!nav.pos.page && west::stepped(b, nav.pos.slot) ? "steps" : nav.page()->title);
     pg.add("M");
     pg.number(1 + nav.pos.page);
     detail.text("title", title.str);
@@ -337,6 +446,7 @@ void refresh(const Bank& b) {
         for (unsigned k = 0; k < 4; ++k)
             tile(b, r, k);
     popup(b);
+    overlays(b);
 }
 } // namespace
 void frame() {
@@ -378,10 +488,12 @@ void frame() {
                                          : "select module");
         screen::draw(&list.base);
     } else if (nav.pos.slot && detail.load("westpage.svg")) {
+        bool force = redraw;
         if (redraw) {
             refresh(track_state().read());
             redraw = false;
         }
+        animate(force);
         screen::draw(&detail.base);
     }
 }

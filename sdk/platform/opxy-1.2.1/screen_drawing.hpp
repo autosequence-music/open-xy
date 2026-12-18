@@ -5,6 +5,9 @@
 #pragma once
 #include "retained_drawing.hpp"
 #include "screen_header.hpp"
+#ifdef OPXY_WEST_LABELS
+extern "C" const char* west_label(unsigned track,unsigned i);
+#endif
 #include "note_activity.hpp"
 #include "amp_envelope.hpp"
 #include "drum_send.hpp"
@@ -146,6 +149,10 @@ template <class Machine> struct Drawing {
         if (!refresh_controls(&o->base, controls)) return;
         if (Machine::kit_controls) kit_cells(&o->base, controls);
         animate(o, controls);
+#ifdef OPXY_WEST_LABELS
+        if(!controls.choosing)for(unsigned i=0;i<4;++i)
+            if(Leaf* title=text_node(o->base.titles[i]))set_text(title,west_label(controls.track,i));
+#endif
         draw(&o->base);
         // A drum kit's held pad: Drumline's slide-up strip, over the page.
         draw_hold_strip(controls.track, elapsed);

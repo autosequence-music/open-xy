@@ -49,10 +49,15 @@ static inline Project& get(u32 id) {
     return p ? *p : prepare(id);
 }
 extern Track received[8];
+extern volatile u8 capture[8][96], display[8][96];
+inline volatile u8* meters(u32 t) {
+    return t < 8 ? capture[t] : nullptr;
+}
+extern u32 muteTrack, muteCable;
 void sync();
 inline const Bank& audio(u32 track, const Bank& fallback) {
     return track < 8 && received[track].revision ? received[track].read() : fallback;
 }
 enum { bytes = 8 * Bank::bytes };
-static_assert(bytes * 2 + 96 < 2304, "companion reservation");
+static_assert(bytes * 2 + 96 < 2432, "companion reservation");
 } // namespace west_store

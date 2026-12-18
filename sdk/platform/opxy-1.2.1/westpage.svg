@@ -11,86 +11,102 @@
 <text id="offa" transform="matrix(1 0 0 1 14 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="offva" transform="matrix(1 0 0 1 61 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="offdiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
-<path id="offdota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#cccccc"/>
+<path id="offfacea" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#41454a"/>
+<path id="offdota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#ffffff"/>
 <path id="offraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
-<path id="offslidea" d="M0 0 H30 V6 H0 Z" fill="#cccccc"/>
+<path id="offslidea" d="M0 0 H30 V8 H0 Z" fill="#cccccc"/>
+<path id="offcapa" d="M0 0 H26 V4 H0 Z" fill="#41454a"/>
 <path id="onbga" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
 <text id="ona" transform="matrix(1 0 0 1 14 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="onva" transform="matrix(1 0 0 1 61 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="ondiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
-<path id="ondota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#121313"/>
+<path id="onfacea" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#41454a"/>
+<path id="ondota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#ffffff"/>
 <path id="onraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
-<path id="onslidea" d="M0 0 H30 V6 H0 Z" fill="#121313"/>
+<path id="onslidea" d="M0 0 H30 V8 H0 Z" fill="#121313"/>
+<path id="oncapa" d="M0 0 H26 V4 H0 Z" fill="#41454a"/>
 <path id="dimbga" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
 <text id="dima" transform="matrix(1 0 0 1 14 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="dimva" transform="matrix(1 0 0 1 61 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="dimdiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
 <path id="dimdota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
 <path id="dimraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
-<path id="dimslidea" d="M0 0 H30 V6 H0 Z" fill="#646464"/>
+<path id="dimslidea" d="M0 0 H30 V8 H0 Z" fill="#646464"/>
 <path id="offbgb" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
 <text id="offb" transform="matrix(1 0 0 1 132 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="offvb" transform="matrix(1 0 0 1 179 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="offdialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
-<path id="offdotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#cccccc"/>
+<path id="offfaceb" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#797f84"/>
+<path id="offdotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#ffffff"/>
 <path id="offrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
-<path id="offslideb" d="M0 0 H30 V6 H0 Z" fill="#cccccc"/>
+<path id="offslideb" d="M0 0 H30 V8 H0 Z" fill="#cccccc"/>
+<path id="offcapb" d="M0 0 H26 V4 H0 Z" fill="#797f84"/>
 <path id="onbgb" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
 <text id="onb" transform="matrix(1 0 0 1 132 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="onvb" transform="matrix(1 0 0 1 179 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="ondialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
-<path id="ondotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#121313"/>
+<path id="onfaceb" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#797f84"/>
+<path id="ondotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#ffffff"/>
 <path id="onrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
-<path id="onslideb" d="M0 0 H30 V6 H0 Z" fill="#121313"/>
+<path id="onslideb" d="M0 0 H30 V8 H0 Z" fill="#121313"/>
+<path id="oncapb" d="M0 0 H26 V4 H0 Z" fill="#797f84"/>
 <path id="dimbgb" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
 <text id="dimb" transform="matrix(1 0 0 1 132 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="dimvb" transform="matrix(1 0 0 1 179 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="dimdialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
 <path id="dimdotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
 <path id="dimrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
-<path id="dimslideb" d="M0 0 H30 V6 H0 Z" fill="#646464"/>
+<path id="dimslideb" d="M0 0 H30 V8 H0 Z" fill="#646464"/>
 <path id="offbgc" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
 <text id="offc" transform="matrix(1 0 0 1 250 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="offvc" transform="matrix(1 0 0 1 297 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="offdialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
-<path id="offdotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#cccccc"/>
+<path id="offfacec" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#b2b5b7"/>
+<path id="offdotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#101010"/>
 <path id="offrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
-<path id="offslidec" d="M0 0 H30 V6 H0 Z" fill="#cccccc"/>
+<path id="offslidec" d="M0 0 H30 V8 H0 Z" fill="#cccccc"/>
+<path id="offcapc" d="M0 0 H26 V4 H0 Z" fill="#b2b5b7"/>
 <path id="onbgc" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
 <text id="onc" transform="matrix(1 0 0 1 250 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="onvc" transform="matrix(1 0 0 1 297 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="ondialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
-<path id="ondotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#121313"/>
+<path id="onfacec" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#b2b5b7"/>
+<path id="ondotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#101010"/>
 <path id="onrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
-<path id="onslidec" d="M0 0 H30 V6 H0 Z" fill="#121313"/>
+<path id="onslidec" d="M0 0 H30 V8 H0 Z" fill="#121313"/>
+<path id="oncapc" d="M0 0 H26 V4 H0 Z" fill="#b2b5b7"/>
 <path id="dimbgc" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
 <text id="dimc" transform="matrix(1 0 0 1 250 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="dimvc" transform="matrix(1 0 0 1 297 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="dimdialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
 <path id="dimdotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
 <path id="dimrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
-<path id="dimslidec" d="M0 0 H30 V6 H0 Z" fill="#646464"/>
+<path id="dimslidec" d="M0 0 H30 V8 H0 Z" fill="#646464"/>
 <path id="offbgd" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
 <text id="offd" transform="matrix(1 0 0 1 368 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="offvd" transform="matrix(1 0 0 1 415 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="offdiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
-<path id="offdotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#cccccc"/>
+<path id="offfaced" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#f4f4f4"/>
+<path id="offdotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#101010"/>
 <path id="offraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
-<path id="offslided" d="M0 0 H30 V6 H0 Z" fill="#cccccc"/>
+<path id="offslided" d="M0 0 H30 V8 H0 Z" fill="#cccccc"/>
+<path id="offcapd" d="M0 0 H26 V4 H0 Z" fill="#f4f4f4"/>
 <path id="onbgd" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
 <text id="ond" transform="matrix(1 0 0 1 368 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="onvd" transform="matrix(1 0 0 1 415 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="ondiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
-<path id="ondotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#121313"/>
+<path id="onfaced" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#f4f4f4"/>
+<path id="ondotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#101010"/>
 <path id="onraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
-<path id="onslided" d="M0 0 H30 V6 H0 Z" fill="#121313"/>
+<path id="onslided" d="M0 0 H30 V8 H0 Z" fill="#121313"/>
+<path id="oncapd" d="M0 0 H26 V4 H0 Z" fill="#f4f4f4"/>
 <path id="dimbgd" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
 <text id="dimd" transform="matrix(1 0 0 1 368 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="dimvd" transform="matrix(1 0 0 1 415 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <path id="dimdiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
 <path id="dimdotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
 <path id="dimraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
-<path id="dimslided" d="M0 0 H30 V6 H0 Z" fill="#646464"/>
+<path id="dimslided" d="M0 0 H30 V8 H0 Z" fill="#646464"/>
 <path id="offbge" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
 <text id="offe" transform="matrix(1 0 0 1 49 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="offve" transform="matrix(1 0 0 1 49 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
@@ -246,6 +262,61 @@
 <path id="line9" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
 <path id="line10" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
 <path id="line11" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="motion0" d="M0 0 H1 V3 H0 Z" fill="#888888"/>
+<path id="phase0" d="M0 0 H106 V3 H0 Z" fill="#ffffff"/>
+<path id="motion1" d="M0 0 H1 V3 H0 Z" fill="#888888"/>
+<path id="phase1" d="M0 0 H106 V3 H0 Z" fill="#ffffff"/>
+<path id="motion2" d="M0 0 H1 V3 H0 Z" fill="#888888"/>
+<path id="phase2" d="M0 0 H106 V3 H0 Z" fill="#ffffff"/>
+<path id="motion3" d="M0 0 H1 V3 H0 Z" fill="#888888"/>
+<path id="phase3" d="M0 0 H106 V3 H0 Z" fill="#ffffff"/>
+<path id="vol0" d="M0 0 H1 V2 H0 Z" fill="#888888"/>
+<path id="vol1" d="M0 0 H1 V2 H0 Z" fill="#888888"/>
+<path id="vol2" d="M0 0 H1 V2 H0 Z" fill="#888888"/>
+<path id="vol3" d="M0 0 H1 V2 H0 Z" fill="#888888"/>
+<path id="vol4" d="M0 0 H1 V2 H0 Z" fill="#888888"/>
+<path id="vol5" d="M0 0 H1 V2 H0 Z" fill="#888888"/>
+<path id="vol6" d="M0 0 H1 V2 H0 Z" fill="#888888"/>
+<path id="vol7" d="M0 0 H1 V2 H0 Z" fill="#888888"/>
+<path id="trace0" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace1" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace2" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace3" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace4" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace5" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace6" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace7" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace8" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace9" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace10" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace11" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace12" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace13" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace14" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace15" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace16" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace17" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace18" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace19" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace20" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace21" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace22" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace23" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace24" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace25" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace26" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace27" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace28" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace29" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="trace30" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<text id="preset" transform="matrix(1 0 0 1 140 65)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="25px">.</text>
+<text id="load" transform="matrix(1 0 0 1 140 94)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="17px">.</text>
+<path id="assignbg" d="M0 0 H468 V106 H0 Z" fill="#292929"/>
+<text id="prompt" transform="matrix(1 0 0 1 16 146)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="18px">.</text>
+<text id="dest0" transform="matrix(1 0 0 1 14 191)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="dest1" transform="matrix(1 0 0 1 132 191)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="dest2" transform="matrix(1 0 0 1 250 191)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="dest3" transform="matrix(1 0 0 1 368 191)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <path id="menu" d="M0 0 H232 V186 H0 Z" fill="#171818"/>
 <path id="cursor" d="M0 0 H58 V28 H0 Z" fill="#cdcfcf"/>
 <path id="action" d="M0 0 H224 V34 H0 Z" fill="#454545"/>

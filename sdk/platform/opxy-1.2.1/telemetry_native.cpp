@@ -121,6 +121,9 @@ void audio_service() {
     }
     wire::XYQueue queue;
     endpoint.service(now, wire::xy_send, &queue);
+#ifdef OPXY_WEST_UI
+    west_store::scope_service(now);
+#endif
 }
 // Returns true for every packet with the full SDK header, including malformed
 // versions; false forwards it to stock with the original registers (telemetry_hooks.s).
@@ -130,6 +133,10 @@ bool receive(const wire::u8* bytes, u32 length) {
     if (!wire::decode(bytes, length, h)) return true;
     const bool gui_side = gui_role();
 #ifdef OPXY_WEST_UI
+    if (h.key.engine==west_store::engine() && h.command==west_store::meterTag) {
+        if(gui_side) west_store::scope_receive(h,bytes);
+        return true;
+    }
     if (west_store::matches(h)) {
         if (gui_side && h.kind==wire::Kind::Ack) west_store::ack[h.key.track]=h.sequence;
         if (!gui_side && h.kind==wire::Kind::Snapshot) current_inbox().push(bytes,length);
