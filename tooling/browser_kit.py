@@ -351,6 +351,16 @@ def export(package, output, tools, preview_cxx='clang++', *, stock_catalog, pers
     mixed_aux = {'aux', 'input_overlay'} <= active
     aux_objects = {'sdk/aux_tracks.o', 'sdk/aux_hooks.o'} if mixed_aux else set()
     plain_objects = native.plain_extension_variants(active)
+    def add_without_west(entry):
+        if 'west_ui' not in active or entry['owner'] is not None or Path(entry['name']).stem not in native.WEST_STEPS:
+            return
+        path = 'without-west/' + entry['name']
+        data = read(child(package / 'analysis', path))
+        target = child(object_dir, path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        entry['withoutWest'] = dict(bytes=base64.b64encode(data).decode('ascii'), sha256=sha(data))
+
     for name, owner in owners.items():
         data = read(child(package / 'analysis', name))
         destination = child(object_dir, name)
@@ -375,9 +385,11 @@ def export(package, output, tools, preview_cxx='clang++', *, stock_catalog, pers
             alternative = {key: value for key, value in entry.items() if key != 'requiresService'}
             alternative.update(name=plain_name, unlessService=service,
                                bytes=base64.b64encode(plain).decode('ascii'), sha256=sha(plain))
+            add_without_west(alternative)
             objects.extend((entry, alternative))
         else:
             objects.append(entry)
+        add_without_west(entry)
         if name == 'sdk/input_monitor_stock.o':
             absent_name = 'sdk/input_monitor_absent.o'
             absent = read(child(package / 'analysis', absent_name))

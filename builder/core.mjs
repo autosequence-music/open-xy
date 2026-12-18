@@ -925,7 +925,17 @@ export async function openKit(kit) {
     names.add(o.name);
     const bytes = decode64(o.bytes);
     check(await sha256(bytes) === o.sha256, 'Curated object hash mismatch: ' + o.name);
-    objects.push({...o, ...readObject(bytes)});
+    const unit = {...o, ...readObject(bytes)};
+    if (o.withoutWest !== undefined) {
+      check(o.owner === null && ids.has('west') &&
+        /^sdk\/((plain\/)?screen_order|project_companion|telemetry_native|track_control_project)\.o$/.test(o.name),
+        'Invalid West selection variant');
+      const alt = decode64(o.withoutWest.bytes);
+      check(await sha256(alt) === o.withoutWest.sha256, 'West selection object hash mismatch: ' + o.name);
+      unit.withoutWest = {name: o.name, owner: null, service: o.service, path: 'without-west/' + o.name,
+        sha256: o.withoutWest.sha256, ...readObject(alt)};
+    }
+    objects.push(unit);
   }
   // Each unit capability's objects off (0) and on (1) (tooling.browser_kit.unit_sources):
   // SDK objects of the kit, by name, each value naming the same ones.
@@ -1618,7 +1628,8 @@ export function linkModule(kit, selection, layout = null, extensionIds = [], set
   check(replaced.size === unitPairs.length + switchPairs.length, 'Two capabilities choose one unit');
   const objects = kit.objects.filter(o => !o.runtime && (o.extension === undefined || extensions.has(o.extension)) &&
     (!o.requiresService || services.has(o.requiresService)) && (!o.unlessService || !services.has(o.unlessService)) &&
-    (o.owner === null ? !o.service || services.has(o.service) : selected.has(o.owner))).map(o => replaced.get(o.name) ?? o);
+    (o.owner === null ? !o.service || services.has(o.service) : selected.has(o.owner))).map(o =>
+      replaced.get(o.name) ?? (!services.has('west_ui') && o.withoutWest ? o.withoutWest : o));
   // The selection's own object, its machines' records, after the kit's (tooling/native.py links it in
   // the same place): the SDK's machine tables and startup read it, so every SDK kit links it.
   if (objects.some(o => o.symbols.some(s => s.binding && !s.section && RECORDS_SYMBOLS.has(s.name)))) {

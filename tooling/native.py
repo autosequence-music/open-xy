@@ -1425,6 +1425,9 @@ def plain_extension_variants(services):
     return variants
 
 
+WEST_STEPS = ('project_companion', 'telemetry_native', 'track_control_project', 'screen_order')
+
+
 def selection_variants(services, selected_services):
     """Object paths for a selection that drops input services the collection compiled."""
     variants = {name: 'sdk/plain/' + Path(name).name
@@ -1432,6 +1435,10 @@ def selection_variants(services, selected_services):
                 if service not in selected_services}
     if {'aux', 'input_overlay'} <= services and 'input_overlay' not in selected_services:
         variants.update({f'sdk/{step}.o': f'sdk/{step}_plain.o' for step in ('aux_tracks', 'aux_hooks')})
+    if 'west_ui' in services and 'west_ui' not in selected_services:
+        for step in WEST_STEPS:
+            name = f'sdk/{step}.o'
+            variants[name] = 'without-west/' + variants.get(name, name)
     return variants
 
 
@@ -2045,6 +2052,23 @@ def compile_collection(directory, toolchain, compiler, profile, machines, defini
         obj = directory / 'sdk/input_monitor_absent.o'
         build_unit(obj, None, 'input_monitor_absent')
         obj.write_bytes(normalize_object(read(obj)))
+    # These four SDK units also serve selections without the rack. Compile those
+    # variants without West's handlers, project data or telemetry dependencies.
+    if 'west_ui' in services:
+        for name, machine, step in units:
+            if machine is not None or step not in WEST_STEPS:
+                continue
+            choices = [(name, input_features)]
+            if step == 'screen_order' and overlay:
+                choices.append(('sdk/plain/screen_order.o', False))
+            for path, features in choices:
+                obj = directory / 'without-west' / path
+                obj.parent.mkdir(parents=True, exist_ok=True)
+                source = sdk_unit_source(machines, defines, shared_headers(machines), services - {'west_ui'},
+                                         version, chosen_sources, input_features=features, mix=mix)
+                build_sdk_unit(gcc, tools, source(obj.parent, step), obj, sdk_asm)
+                obj.write_bytes(normalize_object(read(obj)))
+                no_truncated_relocations(tools, obj, path)
     # Before any link: one that leaves some machines out (linked_machines) can't see their clash.
     one_definition([(owner, read(directory / name)) for name, owner in object_owners(machines, profile).items()],
                    {m.id: m.name for m in machines})
@@ -2414,8 +2438,7 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
     def source(folder, step):
         def cxx(path):
             return 'cxx', str(path), includes(), defines
-        if 'west_ui' in services and step in ('project_companion', 'telemetry_native',
-                                               'track_control_project', 'screen_order'):
+        if 'west_ui' in services and step in WEST_STEPS:
             # These units share the rack definition with West, regardless of picker order.
             west = next(m for m in machines if m.kind == 'synth' and m.id == 'west')
             path = (generate_screen_order(folder, input_overlay=overlay) if step == 'screen_order'

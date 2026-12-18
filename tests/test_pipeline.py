@@ -56,6 +56,19 @@ class Formats(unittest.TestCase):
 
 
 class Services(unittest.TestCase):
+    def test_west_selection_is_independent_of_the_input_overlay(self):
+        from tooling import native
+        services = {'west_ui', 'input_overlay'}
+        for selected, name in ((services, 'sdk/screen_order.o'),
+                               ({'west_ui'}, 'sdk/plain/screen_order.o'),
+                               ({'input_overlay'}, 'without-west/sdk/screen_order.o'),
+                               (set(), 'without-west/sdk/plain/screen_order.o')):
+            paths = native.selection_variants(services, selected)
+            self.assertEqual(paths.get('sdk/screen_order.o', 'sdk/screen_order.o'), name)
+            for step in ('telemetry_native', 'track_control_project', 'project_companion'):
+                self.assertEqual('sdk/' + step + '.o' in paths, 'west_ui' not in selected)
+
+
     def test_profiling_policy_is_strict_and_independent_of_services(self):
         from tooling.firmware import patch_active
         profile = config()
