@@ -2414,6 +2414,16 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
     def source(folder, step):
         def cxx(path):
             return 'cxx', str(path), includes(), defines
+        if 'west_ui' in services and step in ('project_companion', 'telemetry_native',
+                                               'track_control_project', 'screen_order'):
+            # These units share the rack definition with West, regardless of picker order.
+            west = next(m for m in machines if m.kind == 'synth' and m.id == 'west')
+            path = (generate_screen_order(folder, input_overlay=overlay) if step == 'screen_order'
+                    else TEMPLATES + step + '.cpp')
+            flags = (*defines, '-DOPXY_WEST_UI')
+            if split and step in SPLIT_UNITS:
+                flags += ('-ffunction-sections',)
+            return 'cxx', str(path), includes(west), flags
         if split and step in SPLIT_UNITS:
             return 'cxx', str(SPLIT_UNITS[step]), includes(), (*defines, '-ffunction-sections')
         def extension_cxx(path, extra=()):
@@ -2448,12 +2458,8 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
                 members = [e for e in members if supports_plain_extension(e)]
             return extension_cxx(extensions.generate_collection(folder, members, control='control' in services,
                                                                  samples='samples' in services, input_features=input_features))
-        if step in ('project_companion', 'telemetry_native', 'track_control_project') and 'west_ui' in services:
-            return 'cxx', TEMPLATES + step + '.cpp', includes(machines[0]), (*defines, '-DOPXY_WEST_UI')
         if step == 'screen_order':
             path = generate_screen_order(folder, input_overlay=overlay)
-            if 'west_ui' in services:
-                return 'cxx', str(path), includes(machines[0]), (*defines, '-DOPXY_WEST_UI')
             return cxx(path)
         if step == 'registration_stock':
             return cxx(generate_registration_stock(folder))
@@ -3147,7 +3153,6 @@ def prepare_assets(catalog, profile, machines):
             outputs[SAMPLE_STUDIO_ASSET] = read(e.root / extensions.SAMPLE_STUDIO_ARTWORK)
             owners[SAMPLE_STUDIO_ASSET] = 'Extension ' + e.id
     if any(m.kind == 'synth' and m.id == 'west' for m in machines):
-        require([m.id for m in machines] == ["west"], "West navigation requires its dedicated collection")
         for asset in ("westlist.svg", "westpage.svg"):
             name = "content/display/" + asset
             require(name not in outputs, "West display asset collision")
