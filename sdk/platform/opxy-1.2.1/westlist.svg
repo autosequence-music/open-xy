@@ -3,6 +3,7 @@
 <text id="heading" transform="matrix(1 0 0 1 15 26)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="21px">west</text>
 <rect x="15" y="38" width="450" height="1" fill="#555555"/>
 <text id="hint" transform="matrix(1 0 0 1 315 26)" fill="#aaaaaa" font-family="UniversNextPro-Light" font-size="18px">select a module</text>
+<path id="selected" d="M0 0H224V31H0Z" fill="#484848"/>
 <text id="item0" transform="matrix(1 0 0 1 15 70)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">1.  multi-envelope</text>
 <text id="item1" transform="matrix(1 0 0 1 15 103)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">2.  function B</text>
 <text id="item2" transform="matrix(1 0 0 1 15 136)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="20px">3.  sequence</text>

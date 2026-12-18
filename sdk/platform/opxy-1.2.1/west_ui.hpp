@@ -101,80 +101,146 @@ struct Panel {
         auto* node = screen::text_node(screen::find(&base, id));
         if (node) screen::set_text(node, value);
     }
-    void move(const char* id, int x, int y, int width = 1) {
+    void move(const char* id, int x, int y, int width = 1, int dy = 0) {
         auto* path = screen::path_node(screen::find(&base, id));
         if (path) {
-            const i32 matrix[9] = {width * 1024, 0, 0, 0, 1024, 0, x * 1024, y * 1024, 1024};
+            const i32 matrix[9] = {width * 1024, dy * 1024, 0, 0, 1024, 0, x * 1024, y * 1024, 1024};
             screen::set_matrix(&path->leaf, matrix);
         }
     }
 };
 Panel list, detail;
+int wave(unsigned id) {
+    using namespace west;
+    switch (id) {
+    case Triangle:
+    case ModTri:
+        return 0;
+    case Square:
+    case ModSquare:
+    case KeyGate:
+        return 1;
+    case Sine:
+        return 2;
+    case Main:
+        return 3;
+    case Saw:
+        return 4;
+    case Env:
+    case AHDSR:
+    case DAHR:
+    case ADAR:
+        return 5 + id - Env;
+    default:
+        return -1;
+    }
+}
 void tile(const Bank& b, unsigned r, unsigned k) {
     unsigned id = nav.page()->cell[r][k];
     bool on = id && r == nav.pos.row;
     if (nav.mode == Navigation::Pick) on = on && nav.fits(id);
     if (nav.mode == Navigation::Routes) on = on && nav.jack == id;
-    int x = 6 + 118 * k, y = 36 + 61 * r;
-    char suffix[] = {char('a' + r * 4 + k), 0};
-    Label lit = {};
-    lit.add("lit");
-    lit.add(suffix);
-    detail.move(lit.str, on ? x : 600, y);
+    int x = 6 + 118 * k, y = r == 0 ? 34 : r == 1 ? 114 : 170;
+    char suffix[] = {char('a' + 4 * r + k), 0};
     const char* name = "";
     Label value = {};
-    if (!r) {
-        const signed char dot[21][2] = {{-5, 5},  {-6, 4},  {-7, 2},  {-7, 1}, {-7, -1}, {-6, -3}, {-6, -4},
-                                        {-5, -5}, {-3, -6}, {-2, -7}, {0, -7}, {2, -7},  {3, -6},  {5, -5},
-                                        {6, -4},  {6, -3},  {7, -1},  {7, 1},  {7, 2},   {6, 4},   {5, 5}};
-        unsigned step = id ? (b.value[id] + 2) / 5 : 0;
-        Label dial = {}, meter = {};
-        dial.add("dial");
-        dial.add(suffix);
-        meter.add("meter");
-        meter.add(suffix);
-        detail.move(dial.str, id ? x + 16 : 600, y + 37);
-        detail.move(meter.str, id ? x + 16 + dot[step][0] : 600, y + 37 + dot[step][1]);
-        if (id) {
-            name = West::param(id).name;
-            West::format(value, id, b.value[id]);
-        }
-    } else {
-        Label ring = {}, dot = {};
-        ring.add("ring");
-        ring.add(suffix);
-        dot.add("dot");
-        dot.add(suffix);
-        unsigned count = 0, peer = 0;
-        if (id) {
-            name = West::jack(id).name;
-            for (unsigned i = 0; i < b.count; ++i) {
-                const auto& c = b.cables[i];
-                if (c.from == id || c.to == id) {
-                    ++count;
-                    peer = c.from == id ? c.to : c.from;
-                }
+    unsigned count = 0, peer = 0;
+    if (id && !r) {
+        name = West::param(id).name;
+        West::format(value, id, b.value[id]);
+    } else if (id) {
+        name = West::jack(id).name;
+        for (unsigned i = 0; i < b.count; ++i) {
+            auto& c = b.cables[i];
+            if (c.from == id || c.to == id) {
+                ++count;
+                peer = c.from == id ? c.to : c.from;
             }
-            if (count == 1 && r == 1)
-                value.add(West::jack(peer).name);
-            else if (count) {
-                value.number(count);
-                value.add(r == 1 ? " in" : " out");
-            } else
-                value.add("open");
         }
-        detail.move(ring.str, id ? x + 15 : 600, y + 38);
-        detail.move(dot.str, count ? x + 15 : 600, y + 38);
+        if (count == 1)
+            value.add(West::jack(peer).name);
+        else if (count) {
+            value.number(count);
+            value.add(" sources");
+        } else
+            value.add("open");
     }
-    for (unsigned bright = 0; bright < 2; ++bright) {
-        Label a = {}, v = {};
-        a.add(bright ? "on" : "off");
-        v = a;
-        a.add(suffix);
-        v.add("v");
-        v.add(suffix);
-        detail.text(a.str, on == bright ? name : "");
-        detail.text(v.str, on == bright ? value.str : "");
+    bool dim = !on && nav.mode != Navigation::Edit;
+    for (unsigned bright = 0; bright < 3; ++bright) {
+        bool visible = id && (dim ? 2u : unsigned(on)) == bright;
+        auto node = [&](const char* part) {
+            Label a = {};
+            a.add(bright == 2 ? "dim" : bright ? "on" : "off");
+            a.add(part);
+            a.add(suffix);
+            return a;
+        };
+        detail.move(node("bg").str, visible ? x : 600, y);
+        detail.text(node("").str, visible ? name : "");
+        if (r < 2) detail.text(node("v").str, visible ? value.str : "");
+        if (!r) {
+            const signed char dot[21][2] = {{-8, 8},  {-10, 6}, {-11, 3},  {-11, 1},  {-11, -2}, {-10, -4},
+                                            {-9, -6}, {-7, -8}, {-5, -10}, {-3, -11}, {0, -11},  {3, -11},
+                                            {5, -10}, {7, -8},  {9, -6},   {10, -4},  {11, -2},  {11, 1},
+                                            {11, 3},  {10, 6},  {8, 8}};
+            unsigned v = b.value[id], step = (v + 2) / 5;
+            bool slider = nav.pos.slot == 1 && !nav.pos.page;
+            detail.move(node("dial").str, visible && !slider ? x + 27 : 600, y + 49);
+            detail.move(node("dot").str, visible && !slider ? x + 27 + dot[step][0] : 600,
+                        y + 49 + dot[step][1]);
+            detail.move(node("rail").str, visible && slider ? x + 27 : 600, y + 27);
+            detail.move(node("slide").str, visible && slider ? x + 12 : 600, y + 66 - v * 39 / 100);
+        } else {
+            detail.move(node("ring").str, visible ? x + 23 : 600, y + 25);
+            detail.move(node("dot").str, visible && count ? x + 23 : 600, y + 25);
+        }
+    }
+    int w = r == 2 ? wave(id) : -1;
+    if (w >= 0) {
+        Label a = {};
+        a.add(dim ? "dimwave" : on ? "onwave" : "offwave");
+        a.number(w);
+        detail.move(a.str, x + 46, y + 7);
+    }
+}
+void graph(const Bank& b) {
+    using namespace west;
+    bool large = nav.pos.page == 2;
+    int x = 14, y = large ? 147 : 212, h = large ? 90 : 33, width = large ? 450 : 325;
+    int length[] = {12 + b.value[Delay] * 3, 12 + b.value[Attack] * 2, 12 + b.value[Hold] * 3,
+                    20 + b.value[Decay] * 8};
+    int total = length[0] + length[1] + length[2] + length[3] + 40;
+    for (int i = 0; i < 4; ++i) {
+        char pulse[] = "pulse0";
+        pulse[5] = char('0' + i);
+        detail.move(pulse, nav.pos.slot == 1 && large && nav.mode == Navigation::Edit ? 52 + 118 * i : 600,
+                    177);
+    }
+    int px = x, py = y;
+    for (int j = 0; j < 12; ++j) {
+        Label id = {};
+        id.add("line");
+        id.number(j);
+        bool show = nav.pos.slot == 1 && nav.pos.page && nav.mode != Navigation::Routes;
+        int nx = px, ny = py;
+        if (j < 3) {
+            nx += width * length[j] / total;
+            if (j == 1) ny -= h;
+        } else if (j < 11) {
+            int t = (11 - j) * 100 / 8;
+            t = t * (100 - b.value[Curve] + t * b.value[Curve] / 100) / 100;
+            ny = y - h * (b.value[Sustain] + (100 - b.value[Sustain]) * t / 100) / 100;
+            nx = x + width * (total - 40 - length[3] * (10 - j) / 8) / total;
+        } else
+            nx = x + width;
+        if (j < 3 || j == 10) {
+            char guide[] = "guide0";
+            guide[5] = j == 10 ? '3' : char('0' + j);
+            detail.move(guide, show && large ? nx : 600, 42);
+        }
+        detail.move(id.str, show ? px : 600, py, nx - px, ny - py);
+        px = nx;
+        py = ny;
     }
 }
 void popup(const Bank& b) {
@@ -188,7 +254,8 @@ void popup(const Bank& b) {
     unsigned n = show ? nav.count(b) : 0;
     unsigned first = nav.index > 2 ? nav.index - 2 : 0;
     if (n >= 3 && first > n - 3) first = n - 3;
-    detail.move("cursor", show ? x + 4 : 600, nav.index == n ? 176 : 65 + 35 * (nav.index - first));
+    detail.move("cursor", show && nav.index < n ? x + 106 : 600, 66 + 37 * (nav.index - first));
+    detail.move("action", show && nav.index == n ? x + 4 : 600, 180);
     for (unsigned side = 0; side < 2; ++side) {
         bool visible = show && (side == (col < 2));
         char head[] = "ljack", add[] = "ladd";
@@ -203,9 +270,9 @@ void popup(const Bank& b) {
         detail.text(head, title.str);
         detail.text(add, visible ? (nav.pos.row == 1 ? "+ add source" : "+ add destination") : "");
         for (unsigned j = 0; j < 3; ++j) {
-            char to[] = "lto0", amt[] = "lamt0", del[] = "ldel0";
-            to[0] = amt[0] = del[0] = head[0];
-            to[3] = amt[4] = del[4] = char('0' + j);
+            char sel[] = "lsel0", to[] = "lto0", amt[] = "lamt0", del[] = "ldel0";
+            sel[0] = to[0] = amt[0] = del[0] = head[0];
+            sel[4] = to[3] = amt[4] = del[4] = char('0' + j);
             Label dest = {}, level = {};
             bool populated = visible && first + j < n;
             if (populated) {
@@ -219,7 +286,17 @@ void popup(const Bank& b) {
                 level.add("%");
             }
             detail.text(to, dest.str);
-            detail.text(amt, level.str);
+            bool focus = populated && first + j == nav.index;
+            detail.text(amt, focus ? "" : level.str);
+            detail.text(sel, focus ? level.str : "");
+            if (side == (col < 2)) {
+                char base[] = "base0", bar[] = "bar0";
+                base[4] = bar[3] = char('0' + j);
+                int amount = populated ? b.cables[nav.link(b, first + j)].amount : 0;
+                int dx = amount * 27 / 100;
+                detail.move(base, populated ? x + 108 : 600, 96 + 37 * j);
+                detail.move(bar, dx ? x + 135 + (dx < 0 ? dx : 0) : 600, 96 + 37 * j, dx < 0 ? -dx : dx);
+            }
             detail.text(del, populated ? "remove" : "");
         }
     }
@@ -241,6 +318,21 @@ void refresh(const Bank& b) {
                         : nav.pos.row == 1               ? "inputs"
                         : nav.pos.row == 2               ? "outputs"
                                                          : "controls");
+    detail.move("row", 403, 8 + 7 * nav.pos.row);
+    for (int i = 0; i < 9; i++) {
+        Label a = {}, d = {};
+        a.add("onwave");
+        d.add("offwave");
+        a.number(i);
+        d.number(i);
+        detail.move(a.str, 600, 0);
+        detail.move(d.str, 600, 0);
+        Label dim = {};
+        dim.add("dimwave");
+        dim.number(i);
+        detail.move(dim.str, 600, 0);
+    }
+    graph(b);
     for (unsigned r = 0; r < 3; ++r)
         for (unsigned k = 0; k < 4; ++k)
             tile(b, r, k);
@@ -276,6 +368,8 @@ void frame() {
             heading.number(nav.pos.page + 1);
             heading.add(" back");
         }
+        unsigned current = nav.pos.slot ? nav.pos.slot - 1 : 10;
+        list.move("selected", current == 10 ? 600 : current < 5 ? 6 : 250, 47 + 33 * (current % 5));
         list.text("heading", heading.str);
         list.text("hint", nav.message ? nav.message
                           : nav.mode == Navigation::Choose

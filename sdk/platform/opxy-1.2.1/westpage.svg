@@ -1,127 +1,286 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
-<rect x="0" y="0" width="480" height="220" fill="#000000"/>
-<text id="title" transform="matrix(1 0 0 1 8 22)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="18px">.</text>
-<text id="mode" transform="matrix(1 0 0 1 310 22)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<text id="page" transform="matrix(1 0 0 1 444 22)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="18px">.</text>
-<rect x="6" y="30" width="468" height="1" fill="#555555"/>
-<rect x="6" y="36" width="113" height="56" fill="#191919"/>
-<path id="lita" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="ona" transform="matrix(1 0 0 1 13 55)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onva" transform="matrix(1 0 0 1 36 79)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<text id="offa" transform="matrix(1 0 0 1 13 55)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offva" transform="matrix(1 0 0 1 36 79)" fill="#939393" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<path id="diala" d="M0 -11 C15 -11 15 11 0 11 C-15 11 -15 -11 0 -11" fill="#bcbcbc"/>
-<path id="metera" d="M0 -2 C3 -2 3 2 0 2 C-3 2 -3 -2 0 -2" fill="#101010"/>
-<rect x="124" y="36" width="113" height="56" fill="#191919"/>
-<path id="litb" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="onb" transform="matrix(1 0 0 1 131 55)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvb" transform="matrix(1 0 0 1 154 79)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<text id="offb" transform="matrix(1 0 0 1 131 55)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvb" transform="matrix(1 0 0 1 154 79)" fill="#939393" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<path id="dialb" d="M0 -11 C15 -11 15 11 0 11 C-15 11 -15 -11 0 -11" fill="#bcbcbc"/>
-<path id="meterb" d="M0 -2 C3 -2 3 2 0 2 C-3 2 -3 -2 0 -2" fill="#101010"/>
-<rect x="242" y="36" width="113" height="56" fill="#191919"/>
-<path id="litc" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="onc" transform="matrix(1 0 0 1 249 55)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvc" transform="matrix(1 0 0 1 272 79)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<text id="offc" transform="matrix(1 0 0 1 249 55)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvc" transform="matrix(1 0 0 1 272 79)" fill="#939393" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<path id="dialc" d="M0 -11 C15 -11 15 11 0 11 C-15 11 -15 -11 0 -11" fill="#bcbcbc"/>
-<path id="meterc" d="M0 -2 C3 -2 3 2 0 2 C-3 2 -3 -2 0 -2" fill="#101010"/>
-<rect x="360" y="36" width="113" height="56" fill="#191919"/>
-<path id="litd" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="ond" transform="matrix(1 0 0 1 367 55)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvd" transform="matrix(1 0 0 1 390 79)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<text id="offd" transform="matrix(1 0 0 1 367 55)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvd" transform="matrix(1 0 0 1 390 79)" fill="#939393" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<path id="diald" d="M0 -11 C15 -11 15 11 0 11 C-15 11 -15 -11 0 -11" fill="#bcbcbc"/>
-<path id="meterd" d="M0 -2 C3 -2 3 2 0 2 C-3 2 -3 -2 0 -2" fill="#101010"/>
-<rect x="6" y="97" width="113" height="56" fill="#191919"/>
-<path id="lite" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="one" transform="matrix(1 0 0 1 13 116)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onve" transform="matrix(1 0 0 1 36 140)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="offe" transform="matrix(1 0 0 1 13 116)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offve" transform="matrix(1 0 0 1 36 140)" fill="#939393" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<path id="ringe" d="M0 -8 C11 -8 11 8 0 8 C-11 8 -11 -8 0 -8 M0 -6 C-8 -6 -8 6 0 6 C8 6 8 -6 0 -6" fill="#aaaaaa"/>
-<path id="dote" d="M0 -4 C5 -4 5 4 0 4 C-5 4 -5 -4 0 -4" fill="#eeeeee"/>
-<rect x="124" y="97" width="113" height="56" fill="#191919"/>
-<path id="litf" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="onf" transform="matrix(1 0 0 1 131 116)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvf" transform="matrix(1 0 0 1 154 140)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="offf" transform="matrix(1 0 0 1 131 116)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvf" transform="matrix(1 0 0 1 154 140)" fill="#939393" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<path id="ringf" d="M0 -8 C11 -8 11 8 0 8 C-11 8 -11 -8 0 -8 M0 -6 C-8 -6 -8 6 0 6 C8 6 8 -6 0 -6" fill="#aaaaaa"/>
-<path id="dotf" d="M0 -4 C5 -4 5 4 0 4 C-5 4 -5 -4 0 -4" fill="#eeeeee"/>
-<rect x="242" y="97" width="113" height="56" fill="#191919"/>
-<path id="litg" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="ong" transform="matrix(1 0 0 1 249 116)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvg" transform="matrix(1 0 0 1 272 140)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="offg" transform="matrix(1 0 0 1 249 116)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvg" transform="matrix(1 0 0 1 272 140)" fill="#939393" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<path id="ringg" d="M0 -8 C11 -8 11 8 0 8 C-11 8 -11 -8 0 -8 M0 -6 C-8 -6 -8 6 0 6 C8 6 8 -6 0 -6" fill="#aaaaaa"/>
-<path id="dotg" d="M0 -4 C5 -4 5 4 0 4 C-5 4 -5 -4 0 -4" fill="#eeeeee"/>
-<rect x="360" y="97" width="113" height="56" fill="#191919"/>
-<path id="lith" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="onh" transform="matrix(1 0 0 1 367 116)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvh" transform="matrix(1 0 0 1 390 140)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="offh" transform="matrix(1 0 0 1 367 116)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvh" transform="matrix(1 0 0 1 390 140)" fill="#939393" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<path id="ringh" d="M0 -8 C11 -8 11 8 0 8 C-11 8 -11 -8 0 -8 M0 -6 C-8 -6 -8 6 0 6 C8 6 8 -6 0 -6" fill="#aaaaaa"/>
-<path id="doth" d="M0 -4 C5 -4 5 4 0 4 C-5 4 -5 -4 0 -4" fill="#eeeeee"/>
-<rect x="6" y="158" width="113" height="56" fill="#191919"/>
-<path id="liti" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="oni" transform="matrix(1 0 0 1 13 177)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvi" transform="matrix(1 0 0 1 36 201)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="offi" transform="matrix(1 0 0 1 13 177)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvi" transform="matrix(1 0 0 1 36 201)" fill="#939393" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<path id="ringi" d="M0 -8 C11 -8 11 8 0 8 C-11 8 -11 -8 0 -8 M0 -6 C-8 -6 -8 6 0 6 C8 6 8 -6 0 -6" fill="#aaaaaa"/>
-<path id="doti" d="M0 -4 C5 -4 5 4 0 4 C-5 4 -5 -4 0 -4" fill="#eeeeee"/>
-<rect x="124" y="158" width="113" height="56" fill="#191919"/>
-<path id="litj" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="onj" transform="matrix(1 0 0 1 131 177)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvj" transform="matrix(1 0 0 1 154 201)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="offj" transform="matrix(1 0 0 1 131 177)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvj" transform="matrix(1 0 0 1 154 201)" fill="#939393" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<path id="ringj" d="M0 -8 C11 -8 11 8 0 8 C-11 8 -11 -8 0 -8 M0 -6 C-8 -6 -8 6 0 6 C8 6 8 -6 0 -6" fill="#aaaaaa"/>
-<path id="dotj" d="M0 -4 C5 -4 5 4 0 4 C-5 4 -5 -4 0 -4" fill="#eeeeee"/>
-<rect x="242" y="158" width="113" height="56" fill="#191919"/>
-<path id="litk" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="onk" transform="matrix(1 0 0 1 249 177)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvk" transform="matrix(1 0 0 1 272 201)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="offk" transform="matrix(1 0 0 1 249 177)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvk" transform="matrix(1 0 0 1 272 201)" fill="#939393" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<path id="ringk" d="M0 -8 C11 -8 11 8 0 8 C-11 8 -11 -8 0 -8 M0 -6 C-8 -6 -8 6 0 6 C8 6 8 -6 0 -6" fill="#aaaaaa"/>
-<path id="dotk" d="M0 -4 C5 -4 5 4 0 4 C-5 4 -5 -4 0 -4" fill="#eeeeee"/>
-<rect x="360" y="158" width="113" height="56" fill="#191919"/>
-<path id="litl" d="M0 0 H113 V56 H0 Z" fill="#464646"/>
-<text id="onl" transform="matrix(1 0 0 1 367 177)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="onvl" transform="matrix(1 0 0 1 390 201)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="offl" transform="matrix(1 0 0 1 367 177)" fill="#939393" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="offvl" transform="matrix(1 0 0 1 390 201)" fill="#939393" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<path id="ringl" d="M0 -8 C11 -8 11 8 0 8 C-11 8 -11 -8 0 -8 M0 -6 C-8 -6 -8 6 0 6 C8 6 8 -6 0 -6" fill="#aaaaaa"/>
-<path id="dotl" d="M0 -4 C5 -4 5 4 0 4 C-5 4 -5 -4 0 -4" fill="#eeeeee"/>
-<path id="menu" d="M0 0 H235 V182 H0 Z" fill="#090909"/>
-<path id="cursor" d="M0 0 H227 V33 H0 Z" fill="#4b4b4b"/>
-<text id="ljack" transform="matrix(1 0 0 1 15 56)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<text id="lto0" transform="matrix(1 0 0 1 15 87)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="lamt0" transform="matrix(1 0 0 1 125 87)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="ldel0" transform="matrix(1 0 0 1 182 87)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="lto1" transform="matrix(1 0 0 1 15 122)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="lamt1" transform="matrix(1 0 0 1 125 122)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="ldel1" transform="matrix(1 0 0 1 182 122)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="lto2" transform="matrix(1 0 0 1 15 157)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="lamt2" transform="matrix(1 0 0 1 125 157)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="ldel2" transform="matrix(1 0 0 1 182 157)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="ladd" transform="matrix(1 0 0 1 15 199)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<text id="rjack" transform="matrix(1 0 0 1 251 56)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<text id="rto0" transform="matrix(1 0 0 1 251 87)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="ramt0" transform="matrix(1 0 0 1 361 87)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="rdel0" transform="matrix(1 0 0 1 418 87)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="rto1" transform="matrix(1 0 0 1 251 122)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="ramt1" transform="matrix(1 0 0 1 361 122)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="rdel1" transform="matrix(1 0 0 1 418 122)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="rto2" transform="matrix(1 0 0 1 251 157)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="ramt2" transform="matrix(1 0 0 1 361 157)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="rdel2" transform="matrix(1 0 0 1 418 157)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
-<text id="radd" transform="matrix(1 0 0 1 251 199)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<rect width="480" height="220" fill="#000000"/><rect x="431" y="4" width="43" height="24" fill="#cdcfcf"/>
+<text id="title" transform="matrix(1 0 0 1 9 22)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
+<text id="mode" transform="matrix(1 0 0 1 315 22)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="page" transform="matrix(1 0 0 1 440 22)" fill="#111111" font-family="UniversNextPro-Light" font-size="17px">.</text>
+<rect x="403" y="8" width="19" height="3" fill="#454545"/>
+<rect x="403" y="15" width="19" height="3" fill="#454545"/>
+<rect x="403" y="22" width="19" height="3" fill="#454545"/>
+<path id="row" d="M0 0 H19 V3 H0 Z" fill="#eeeeee"/>
+<path id="offbga" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
+<text id="offa" transform="matrix(1 0 0 1 14 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="offva" transform="matrix(1 0 0 1 61 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="offdiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
+<path id="offdota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#cccccc"/>
+<path id="offraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
+<path id="offslidea" d="M0 0 H30 V6 H0 Z" fill="#cccccc"/>
+<path id="onbga" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
+<text id="ona" transform="matrix(1 0 0 1 14 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="onva" transform="matrix(1 0 0 1 61 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="ondiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
+<path id="ondota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#121313"/>
+<path id="onraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
+<path id="onslidea" d="M0 0 H30 V6 H0 Z" fill="#121313"/>
+<path id="dimbga" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
+<text id="dima" transform="matrix(1 0 0 1 14 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="dimva" transform="matrix(1 0 0 1 61 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="dimdiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
+<path id="dimdota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
+<path id="dimraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
+<path id="dimslidea" d="M0 0 H30 V6 H0 Z" fill="#646464"/>
+<path id="offbgb" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
+<text id="offb" transform="matrix(1 0 0 1 132 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="offvb" transform="matrix(1 0 0 1 179 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="offdialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
+<path id="offdotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#cccccc"/>
+<path id="offrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
+<path id="offslideb" d="M0 0 H30 V6 H0 Z" fill="#cccccc"/>
+<path id="onbgb" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
+<text id="onb" transform="matrix(1 0 0 1 132 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="onvb" transform="matrix(1 0 0 1 179 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="ondialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
+<path id="ondotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#121313"/>
+<path id="onrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
+<path id="onslideb" d="M0 0 H30 V6 H0 Z" fill="#121313"/>
+<path id="dimbgb" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
+<text id="dimb" transform="matrix(1 0 0 1 132 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="dimvb" transform="matrix(1 0 0 1 179 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="dimdialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
+<path id="dimdotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
+<path id="dimrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
+<path id="dimslideb" d="M0 0 H30 V6 H0 Z" fill="#646464"/>
+<path id="offbgc" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
+<text id="offc" transform="matrix(1 0 0 1 250 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="offvc" transform="matrix(1 0 0 1 297 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="offdialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
+<path id="offdotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#cccccc"/>
+<path id="offrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
+<path id="offslidec" d="M0 0 H30 V6 H0 Z" fill="#cccccc"/>
+<path id="onbgc" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
+<text id="onc" transform="matrix(1 0 0 1 250 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="onvc" transform="matrix(1 0 0 1 297 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="ondialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
+<path id="ondotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#121313"/>
+<path id="onrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
+<path id="onslidec" d="M0 0 H30 V6 H0 Z" fill="#121313"/>
+<path id="dimbgc" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
+<text id="dimc" transform="matrix(1 0 0 1 250 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="dimvc" transform="matrix(1 0 0 1 297 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="dimdialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
+<path id="dimdotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
+<path id="dimrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
+<path id="dimslidec" d="M0 0 H30 V6 H0 Z" fill="#646464"/>
+<path id="offbgd" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
+<text id="offd" transform="matrix(1 0 0 1 368 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="offvd" transform="matrix(1 0 0 1 415 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="offdiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
+<path id="offdotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#cccccc"/>
+<path id="offraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
+<path id="offslided" d="M0 0 H30 V6 H0 Z" fill="#cccccc"/>
+<path id="onbgd" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
+<text id="ond" transform="matrix(1 0 0 1 368 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="onvd" transform="matrix(1 0 0 1 415 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="ondiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
+<path id="ondotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#121313"/>
+<path id="onraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
+<path id="onslided" d="M0 0 H30 V6 H0 Z" fill="#121313"/>
+<path id="dimbgd" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
+<text id="dimd" transform="matrix(1 0 0 1 368 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="dimvd" transform="matrix(1 0 0 1 415 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<path id="dimdiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
+<path id="dimdotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
+<path id="dimraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
+<path id="dimslided" d="M0 0 H30 V6 H0 Z" fill="#646464"/>
+<path id="offbge" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
+<text id="offe" transform="matrix(1 0 0 1 49 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="offve" transform="matrix(1 0 0 1 49 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="offringe" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdote" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="onbge" d="M0 0 H114 V52 H0 Z" fill="#cdcfcf"/>
+<text id="one" transform="matrix(1 0 0 1 49 136)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="onve" transform="matrix(1 0 0 1 49 155)" fill="#121313" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="onringe" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
+<path id="ondote" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="dimbge" d="M0 0 H114 V52 H0 Z" fill="#101010"/>
+<text id="dime" transform="matrix(1 0 0 1 49 136)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="dimve" transform="matrix(1 0 0 1 49 155)" fill="#646464" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="dimringe" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdote" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="offbgf" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
+<text id="offf" transform="matrix(1 0 0 1 167 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="offvf" transform="matrix(1 0 0 1 167 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="offringf" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotf" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="onbgf" d="M0 0 H114 V52 H0 Z" fill="#cdcfcf"/>
+<text id="onf" transform="matrix(1 0 0 1 167 136)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="onvf" transform="matrix(1 0 0 1 167 155)" fill="#121313" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="onringf" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotf" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="dimbgf" d="M0 0 H114 V52 H0 Z" fill="#101010"/>
+<text id="dimf" transform="matrix(1 0 0 1 167 136)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="dimvf" transform="matrix(1 0 0 1 167 155)" fill="#646464" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="dimringf" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotf" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="offbgg" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
+<text id="offg" transform="matrix(1 0 0 1 285 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="offvg" transform="matrix(1 0 0 1 285 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="offringg" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotg" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="onbgg" d="M0 0 H114 V52 H0 Z" fill="#cdcfcf"/>
+<text id="ong" transform="matrix(1 0 0 1 285 136)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="onvg" transform="matrix(1 0 0 1 285 155)" fill="#121313" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="onringg" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotg" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="dimbgg" d="M0 0 H114 V52 H0 Z" fill="#101010"/>
+<text id="dimg" transform="matrix(1 0 0 1 285 136)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="dimvg" transform="matrix(1 0 0 1 285 155)" fill="#646464" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="dimringg" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotg" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="offbgh" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
+<text id="offh" transform="matrix(1 0 0 1 403 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="offvh" transform="matrix(1 0 0 1 403 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="offringh" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdoth" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="onbgh" d="M0 0 H114 V52 H0 Z" fill="#cdcfcf"/>
+<text id="onh" transform="matrix(1 0 0 1 403 136)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="onvh" transform="matrix(1 0 0 1 403 155)" fill="#121313" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="onringh" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
+<path id="ondoth" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="dimbgh" d="M0 0 H114 V52 H0 Z" fill="#101010"/>
+<text id="dimh" transform="matrix(1 0 0 1 403 136)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="dimvh" transform="matrix(1 0 0 1 403 155)" fill="#646464" font-family="UniversNextPro-Light" font-size="13px">.</text>
+<path id="dimringh" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdoth" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="offbgi" d="M0 0 H114 V50 H0 Z" fill="#1c1d1d"/>
+<text id="offi" transform="matrix(1 0 0 1 49 212)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="offringi" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdoti" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="onbgi" d="M0 0 H114 V50 H0 Z" fill="#cdcfcf"/>
+<text id="oni" transform="matrix(1 0 0 1 49 212)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="onringi" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
+<path id="ondoti" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="dimbgi" d="M0 0 H114 V50 H0 Z" fill="#101010"/>
+<text id="dimi" transform="matrix(1 0 0 1 49 212)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="dimringi" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdoti" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="offbgj" d="M0 0 H114 V50 H0 Z" fill="#1c1d1d"/>
+<text id="offj" transform="matrix(1 0 0 1 167 212)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="offringj" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotj" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="onbgj" d="M0 0 H114 V50 H0 Z" fill="#cdcfcf"/>
+<text id="onj" transform="matrix(1 0 0 1 167 212)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="onringj" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotj" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="dimbgj" d="M0 0 H114 V50 H0 Z" fill="#101010"/>
+<text id="dimj" transform="matrix(1 0 0 1 167 212)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="dimringj" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotj" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="offbgk" d="M0 0 H114 V50 H0 Z" fill="#1c1d1d"/>
+<text id="offk" transform="matrix(1 0 0 1 285 212)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="offringk" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotk" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="onbgk" d="M0 0 H114 V50 H0 Z" fill="#cdcfcf"/>
+<text id="onk" transform="matrix(1 0 0 1 285 212)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="onringk" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotk" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="dimbgk" d="M0 0 H114 V50 H0 Z" fill="#101010"/>
+<text id="dimk" transform="matrix(1 0 0 1 285 212)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="dimringk" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotk" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="offbgl" d="M0 0 H114 V50 H0 Z" fill="#1c1d1d"/>
+<text id="offl" transform="matrix(1 0 0 1 403 212)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="offringl" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotl" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="onbgl" d="M0 0 H114 V50 H0 Z" fill="#cdcfcf"/>
+<text id="onl" transform="matrix(1 0 0 1 403 212)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="onringl" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotl" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="dimbgl" d="M0 0 H114 V50 H0 Z" fill="#101010"/>
+<text id="diml" transform="matrix(1 0 0 1 403 212)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<path id="dimringl" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotl" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="onwave0" d="M0 13L10 1L30 13L40 1V4L30 16L10 4L0 16Z" fill="#121313"/>
+<path id="offwave0" d="M0 13L10 1L30 13L40 1V4L30 16L10 4L0 16Z" fill="#cccccc"/>
+<path id="dimwave0" d="M0 13L10 1L30 13L40 1V4L30 16L10 4L0 16Z" fill="#646464"/>
+<path id="onwave1" d="M0 13H8V1H24V13H40V15H22V3H10V15H0Z" fill="#121313"/>
+<path id="offwave1" d="M0 13H8V1H24V13H40V15H22V3H10V15H0Z" fill="#cccccc"/>
+<path id="dimwave1" d="M0 13H8V1H24V13H40V15H22V3H10V15H0Z" fill="#646464"/>
+<path id="onwave2" d="M0 8C6 -2 14 -2 20 8C26 17 34 17 40 8V11C34 20 26 20 20 11C14 1 6 1 0 11Z" fill="#121313"/>
+<path id="offwave2" d="M0 8C6 -2 14 -2 20 8C26 17 34 17 40 8V11C34 20 26 20 20 11C14 1 6 1 0 11Z" fill="#cccccc"/>
+<path id="dimwave2" d="M0 8C6 -2 14 -2 20 8C26 17 34 17 40 8V11C34 20 26 20 20 11C14 1 6 1 0 11Z" fill="#646464"/>
+<path id="onwave3" d="M0 13L12 1L17 8L24 4L30 13L40 7V10L30 16L24 7L17 11L12 4L0 16Z" fill="#121313"/>
+<path id="offwave3" d="M0 13L12 1L17 8L24 4L30 13L40 7V10L30 16L24 7L17 11L12 4L0 16Z" fill="#cccccc"/>
+<path id="dimwave3" d="M0 13L12 1L17 8L24 4L30 13L40 7V10L30 16L24 7L17 11L12 4L0 16Z" fill="#646464"/>
+<path id="onwave4" d="M0 13L18 1V13L36 1V15H34V5L16 17V5L0 16Z" fill="#121313"/>
+<path id="offwave4" d="M0 13L18 1V13L36 1V15H34V5L16 17V5L0 16Z" fill="#cccccc"/>
+<path id="dimwave4" d="M0 13L18 1V13L36 1V15H34V5L16 17V5L0 16Z" fill="#646464"/>
+<path id="onwave5" d="M0 13H6L14 0L24 9H33L40 14V17L32 11H23L14 4L7 15H0Z" fill="#121313"/>
+<path id="offwave5" d="M0 13H6L14 0L24 9H33L40 14V17L32 11H23L14 4L7 15H0Z" fill="#cccccc"/>
+<path id="dimwave5" d="M0 13H6L14 0L24 9H33L40 14V17L32 11H23L14 4L7 15H0Z" fill="#646464"/>
+<path id="onwave6" d="M0 14L8 0H18L25 10H33L40 14V17L32 12H24L17 2H9L0 17Z" fill="#121313"/>
+<path id="offwave6" d="M0 14L8 0H18L25 10H33L40 14V17L32 12H24L17 2H9L0 17Z" fill="#cccccc"/>
+<path id="dimwave6" d="M0 14L8 0H18L25 10H33L40 14V17L32 12H24L17 2H9L0 17Z" fill="#646464"/>
+<path id="onwave7" d="M0 13H6L14 0H25L40 14V17L24 2H15L7 15H0Z" fill="#121313"/>
+<path id="offwave7" d="M0 13H6L14 0H25L40 14V17L24 2H15L7 15H0Z" fill="#cccccc"/>
+<path id="dimwave7" d="M0 13H6L14 0H25L40 14V17L24 2H15L7 15H0Z" fill="#646464"/>
+<path id="onwave8" d="M0 13L10 1L20 13L30 1L40 13V16L30 4L20 16L10 4L0 16Z" fill="#121313"/>
+<path id="offwave8" d="M0 13L10 1L20 13L30 1L40 13V16L30 4L20 16L10 4L0 16Z" fill="#cccccc"/>
+<path id="dimwave8" d="M0 13L10 1L20 13L30 1L40 13V16L30 4L20 16L10 4L0 16Z" fill="#646464"/>
+<path id="guide0" d="M0 0 H1 V116 H0 Z" fill="#333333"/>
+<path id="pulse0" d="M0 13H0V1H10V13H40V15H8V3H2V15H0Z" fill="#171717"/>
+<path id="guide1" d="M0 0 H1 V116 H0 Z" fill="#333333"/>
+<path id="pulse1" d="M0 13H10V1H20V13H40V15H18V3H12V15H0Z" fill="#171717"/>
+<path id="guide2" d="M0 0 H1 V116 H0 Z" fill="#333333"/>
+<path id="pulse2" d="M0 13H20V1H30V13H40V15H28V3H22V15H0Z" fill="#171717"/>
+<path id="guide3" d="M0 0 H1 V116 H0 Z" fill="#333333"/>
+<path id="pulse3" d="M0 13H30V1H40V13H40V15H38V3H32V15H0Z" fill="#171717"/>
+<path id="line0" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line1" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line2" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line3" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line4" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line5" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line6" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line7" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line8" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line9" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line10" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="line11" d="M0 0 H1 V2 H0 Z" fill="#cccccc"/>
+<path id="menu" d="M0 0 H232 V186 H0 Z" fill="#171818"/>
+<path id="cursor" d="M0 0 H58 V28 H0 Z" fill="#cdcfcf"/>
+<path id="action" d="M0 0 H224 V34 H0 Z" fill="#454545"/>
+<path id="base0" d="M0 0 H54 V2 H0 Z" fill="#555555"/>
+<path id="bar0" d="M0 0 H1 V2 H0 Z" fill="#eeeeee"/>
+<path id="base1" d="M0 0 H54 V2 H0 Z" fill="#555555"/>
+<path id="bar1" d="M0 0 H1 V2 H0 Z" fill="#eeeeee"/>
+<path id="base2" d="M0 0 H54 V2 H0 Z" fill="#555555"/>
+<path id="bar2" d="M0 0 H1 V2 H0 Z" fill="#eeeeee"/>
+<text id="ljack" transform="matrix(1 0 0 1 14 56)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
+<text id="lto0" transform="matrix(1 0 0 1 14 86)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="lamt0" transform="matrix(1 0 0 1 118 86)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="lsel0" transform="matrix(1 0 0 1 118 86)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="ldel0" transform="matrix(1 0 0 1 180 86)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
+<text id="lto1" transform="matrix(1 0 0 1 14 123)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="lamt1" transform="matrix(1 0 0 1 118 123)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="lsel1" transform="matrix(1 0 0 1 118 123)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="ldel1" transform="matrix(1 0 0 1 180 123)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
+<text id="lto2" transform="matrix(1 0 0 1 14 160)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="lamt2" transform="matrix(1 0 0 1 118 160)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="lsel2" transform="matrix(1 0 0 1 118 160)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="ldel2" transform="matrix(1 0 0 1 180 160)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
+<text id="ladd" transform="matrix(1 0 0 1 14 203)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<text id="rjack" transform="matrix(1 0 0 1 250 56)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
+<text id="rto0" transform="matrix(1 0 0 1 250 86)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="ramt0" transform="matrix(1 0 0 1 354 86)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="rsel0" transform="matrix(1 0 0 1 354 86)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="rdel0" transform="matrix(1 0 0 1 416 86)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
+<text id="rto1" transform="matrix(1 0 0 1 250 123)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="ramt1" transform="matrix(1 0 0 1 354 123)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="rsel1" transform="matrix(1 0 0 1 354 123)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="rdel1" transform="matrix(1 0 0 1 416 123)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
+<text id="rto2" transform="matrix(1 0 0 1 250 160)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="ramt2" transform="matrix(1 0 0 1 354 160)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="rsel2" transform="matrix(1 0 0 1 354 160)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
+<text id="rdel2" transform="matrix(1 0 0 1 416 160)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
+<text id="radd" transform="matrix(1 0 0 1 250 203)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="16px">.</text>
 </svg>

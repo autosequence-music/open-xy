@@ -44,7 +44,7 @@ inline Project& prepare(u32 id) {
     p.owner = id;
     return p;
 }
-inline Project& get(u32 id) {
+static inline Project& get(u32 id) {
     Project* p = find(id);
     return p ? *p : prepare(id);
 }
