@@ -479,7 +479,7 @@ def configuration(entries=None, layout=None, memory=STANDARD, late=False):
     # builder's larger-memory option links its units built for it (builder/core.mjs memoryKit).
     profile = memory_profile(profile, memory)
     definitions = dict(DEFINITIONS)
-    if audio_telemetry.users(machines):
+    if audio_telemetry.users(machines) or any(m.kind == "synth" and m.id == "west" for m in machines):
         definitions.update(TELEMETRY_DEFINITIONS)
     if rom_float.users(machines):
         definitions.update(rom_float.definitions(profile))
@@ -1339,7 +1339,7 @@ def service_users(machines):
             (['motion'] if any(e.motion for e in extensions_of(machines)) else []) +
             (['inputMonitor'] if any('monitor_input' in e.actions for e in extensions_of(machines)) else []) +
             (['live_input'] if any(e.live_input for e in extensions_of(machines)) else []) +
-            ['westUI' for m in machines if m.kind == 'synth' and m.id == 'west'] +
+            [feature for m in machines if m.kind == 'synth' and m.id == 'west' for feature in ('westUI', 'audioTransport', 'trackControl')] +
             ['synthShift' for m in machines if m.kind == 'synth' and synth_shift(m.definition)] +
             ['playedPad' for m in machines if m.kind == 'drum' and played_pad(m)] +
             ['trackStage' for m in machines if track_stage.track_stage(m) is not None] +
@@ -2448,10 +2448,12 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
                 members = [e for e in members if supports_plain_extension(e)]
             return extension_cxx(extensions.generate_collection(folder, members, control='control' in services,
                                                                  samples='samples' in services, input_features=input_features))
+        if step in ('project_companion', 'telemetry_native', 'track_control_project') and 'west_ui' in services:
+            return 'cxx', TEMPLATES + step + '.cpp', includes(machines[0]), (*defines, '-DOPXY_WEST_UI')
         if step == 'screen_order':
             path = generate_screen_order(folder, input_overlay=overlay)
             if 'west_ui' in services:
-                return 'cxx', str(path), includes(), (*defines, '-DOPXY_WEST_UI')
+                return 'cxx', str(path), includes(machines[0]), (*defines, '-DOPXY_WEST_UI')
             return cxx(path)
         if step == 'registration_stock':
             return cxx(generate_registration_stock(folder))

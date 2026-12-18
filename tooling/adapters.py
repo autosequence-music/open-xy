@@ -213,6 +213,9 @@ def generate_voice(directory, m, sweep=False, idle=False, memory=STANDARD):
         values['AMP_DEFAULTS'] = ', '.join(f'{w:#x}' for w in kit_amp_defaults(m))
     values.update(idle_values(m, m.kind == 'drum', idle, values.get('OUTPUT_FRAMES', 'opxy::block_frames'),
                               values.get('VOICE_OF_HELD', 'slot->voice')))
+    if m.kind == 'synth' and m.definition.get('id') == 'west':
+        values['AUDIO_INCLUDE'] += '#include "audio_telemetry.hpp"\n#include "west_store.hpp"\n'
+        values['AUDIO_ARGUMENT'] += ', west_store::audio(opxy::platform::synth_audio_track(parameters), shared.initial)'
     path = expand('drum_voice.cpp.in' if m.kind == 'drum' else 'voice.cpp.in', values, Path(directory) / 'voice.cpp')
     return append_callback(path, m) if m.kind == 'drum' else path
 

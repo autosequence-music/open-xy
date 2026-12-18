@@ -3,6 +3,9 @@
 #include "telemetry/xy_stock.hpp"
 #include "stock.hpp"
 
+#ifdef OPXY_WEST_UI
+#include "west_transport.hpp"
+#endif
 inline void* operator new(__SIZE_TYPE__, void* destination) { return destination; }
 
 namespace opxy { namespace platform { namespace telemetry {
@@ -107,6 +110,9 @@ void audio_service() {
     wire::Packet packet;
     for (u32 i = 0; i < 8 && current_inbox().pop(packet); ++i) {
         wire::Header h;
+#ifdef OPXY_WEST_UI
+        if (west_store::deliver(packet)) continue;
+#endif
         if (wire::decode(packet.bytes, packet.size, h) && endpoint.receive(packet.bytes, packet.size, now) &&
             h.kind == wire::Kind::Request) { active_audio_engine = h.key.engine; active_audio_track = h.key.track; }
     }
@@ -123,6 +129,13 @@ bool receive(const wire::u8* bytes, u32 length) {
     wire::Header h;
     if (!wire::decode(bytes, length, h)) return true;
     const bool gui_side = gui_role();
+#ifdef OPXY_WEST_UI
+    if (west_store::matches(h)) {
+        if (gui_side && h.kind==wire::Kind::Ack) west_store::ack[h.key.track]=h.sequence;
+        if (!gui_side && h.kind==wire::Kind::Snapshot) current_inbox().push(bytes,length);
+        return true;
+    }
+#endif
     if ((h.kind == wire::Kind::Snapshot) != gui_side) return true;
     u32 words, mode, prefix; bool reset;
     if (!configuration(h.key.engine, words, mode, reset, prefix) || words != h.total || mode != u32(h.mode) ||

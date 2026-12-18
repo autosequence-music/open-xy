@@ -28,6 +28,15 @@
 // section's pool into a staged pool, and the locks service then clears every handle the
 // loaded project holds that a valid, matching section did not give values for.
 #include "project_companion.hpp"
+#ifdef OPXY_WEST_UI
+#include "west_store.hpp"
+namespace west_store {
+Project projects[2];
+static u8 staged[bytes];
+static Bank decoded[8];
+static bool ready;
+}
+#endif
 #include "machine_record.hpp"
 #include "stock.hpp"
 #include "master_processor.hpp"
@@ -237,6 +246,9 @@ u32 locks_budget() {
     sdk_machine_tables();
     const u32 kFixedBytes = 2048, kEntryBytes = 128, kLimit = 64 * 1024;
     u32 rest = kFixedBytes;
+#ifdef OPXY_WEST_UI
+    rest += 2304;
+#endif
     for (const CompanionMachine* m = sdk_companion_machines; m->id; ++m) rest += kEntryBytes;
     return rest < kLimit ? kLimit - rest : 0;
 }
@@ -388,6 +400,21 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     }
     w.put(listed ? "\n      },\n" : "},\n");
     w.put("      \"profile\": \"opxy-1.2.1\",\n      \"version\": 1\n    }");
+#ifdef OPXY_WEST_UI
+    // Stock can pass its normalized save copy rather than the live project.
+    auto* source=west_store::find(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
+    auto& rack=source?*source:west_store::get(west_store::current());
+    w.put(",\n    \"open-xy.west\": {\"version\": 1, \"tracks\": \"");
+    const char digits[]="0123456789abcdef";
+    for (const auto& track:rack.tracks) {
+        const auto& bank=track.read();
+        for (u32 i=0;i<west::Bank::bytes;++i) {
+            unsigned v=bank.encode(i);
+            w.byte(digits[v>>4]); w.byte(digits[v&15]);
+        }
+    }
+    w.put("\"}");
+#endif
     if(master_processor::processor_count()) {
         const auto controls=master_processor::current();
         u32 count=0;const auto* parameters=master_processor::parameters(count,controls.type ? controls.type : 1);
@@ -994,6 +1021,30 @@ void master_defaults() {
     for(u32 i=0;i<=master_processor::max_processors;++i){parsed_master[i]=master_processor::defaults(i);master_values_ok[i]=true;}
     master_state=master_processor::defaults();
 }
+#ifdef OPXY_WEST_UI
+bool west_section(Parser& p) {
+    using namespace west_store;
+    ready=false;
+    if (p.peek()!='{') return p.skip();
+    u32 version=0, digits=0, high=0;
+    bool known=false, valid=true;
+    bool read=p.object([&](const Text& key) {
+        if (key.is("version")) return p.natural(version,known);
+        if (!key.is("tracks")) return p.skip();
+        if (digits || p.peek()!='"') { valid=false; return p.skip(); }
+        return p.each_code([&](u32 c) {
+            unsigned d=c>='0' && c<='9'?c-'0':c>='a' && c<='f'?c-'a'+10:16;
+            if (digits>=2*bytes || d>15) { valid=false; return; }
+            if (digits&1) staged[digits/2]=static_cast<u8>(high*16+d);
+            else high=d;
+            ++digits;
+        });
+    });
+    ready=read && known && version==1 && valid && digits==2*bytes;
+    for (u32 i=0;ready && i<8;++i) ready=decoded[i].decode(staged+i*Bank::bytes);
+    return read;
+}
+#endif
 bool master_section(Parser& p,bool& valid) {
     master_applies=false;master_defaults();valid=false;
     if(p.peek()!='{')return p.skip();
@@ -1197,6 +1248,9 @@ bool read_document(File* file, u32& bytes, u32& crc, bool& applies) {
         master_applies=false;master_defaults();
         locks_ok = false;
         players_ok = false;
+#ifdef OPXY_WEST_UI
+        west_store::ready=false;
+#endif
         players_listed = players_parted = false;
         sdk_project_players_begin();
         valid = true;
@@ -1210,6 +1264,9 @@ bool read_document(File* file, u32& bytes, u32& crc, bool& applies) {
                 valid = false;
                 return p.skip();
             }
+#ifdef OPXY_WEST_UI
+            if (name.is("open-xy.west")) return west_section(p);
+#endif
             if (name.is("open-xy.machines")) return machines_section(p, applies, machines_ok);
             bool ok;
             if (name.is("open-xy.players")) {
@@ -1318,6 +1375,13 @@ bool apply_companion(void* project, const char* path) {
     if (!applies || !measure(path, read_chunk, measured_bytes, measured_crc) || measured_bytes != bytes ||
         measured_crc != crc)
         return false;
+#ifdef OPXY_WEST_UI
+    // The return value of this function is specific to step locks.
+    if (west_store::ready) {
+        auto& rack=west_store::get(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
+        for (u32 i=0;i<8;++i) rack.tracks[i].publish(west_store::decoded[i]);
+    }
+#endif
     if(machines_apply)remap(static_cast<unsigned char*>(project));
     if(master_applies)master_processor::loaded_state(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)),master_state);
     // Its players in its part: they load only from the part this companion names (its size and
@@ -1382,6 +1446,9 @@ u32 sdk_project_load(void* project, const char* path) {
     sdk_project_players_begin();
     const u32 loaded = deserialize(project, path);
     if (loaded && project && path) {
+#ifdef OPXY_WEST_UI
+        west_store::prepare(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
+#endif
         sdk_project_locks_loaded(project, apply_companion(project, path));
         sdk_project_loaded(path);
     }

@@ -13,6 +13,9 @@
 // while a project is loading (the word at 840a0528); otherwise machines then get
 // nothing back, as after loading a project without their data.
 #include "project_files.hpp"
+#ifdef OPXY_WEST_UI
+#include "west_store.hpp"
+#endif
 #include "project_companion.hpp"
 #include "track_control.hpp"
 
@@ -270,6 +273,11 @@ void load_kept(const char* path) {
 // After a new project: every machine that keeps data gets nothing back, and
 // every aux track has its stock role.
 void forget_kept() {
+#ifdef OPXY_WEST_UI
+    // A new or random project reads no companion. Clear both buffers.
+    for (auto& rack:west_store::projects)
+        if (rack.owner) west_store::prepare(rack.owner);
+#endif
     sdk_control_forget();
     for (u32 i = 0; i < sdk_control_machine_count; ++i) {
         const opxy::platform::ControlMachine& m = sdk_control_machines[i];
