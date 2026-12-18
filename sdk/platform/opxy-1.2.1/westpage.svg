@@ -10,211 +10,211 @@
 <path id="offbga" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
 <text id="offa" transform="matrix(1 0 0 1 14 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="offva" transform="matrix(1 0 0 1 61 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="offdiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
-<path id="offfacea" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#41454a"/>
-<path id="offdota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#ffffff"/>
+<path id="offdiala" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
+<path id="offfacea" d="M0 -14 C7.732 -14 14 -7.732 14 0 C14 7.732 7.732 14 0 14 C-7.732 14 -14 7.732 -14 0 C-14 -7.732 -7.732 -14 0 -14 Z " fill="#41454a"/>
+<path id="offdota" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#ffffff"/>
 <path id="offraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
 <path id="offslidea" d="M0 0 H30 V8 H0 Z" fill="#cccccc"/>
 <path id="offcapa" d="M0 0 H26 V4 H0 Z" fill="#41454a"/>
 <path id="onbga" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
 <text id="ona" transform="matrix(1 0 0 1 14 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="onva" transform="matrix(1 0 0 1 61 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="ondiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
-<path id="onfacea" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#41454a"/>
-<path id="ondota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#ffffff"/>
+<path id="ondiala" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
+<path id="onfacea" d="M0 -14 C7.732 -14 14 -7.732 14 0 C14 7.732 7.732 14 0 14 C-7.732 14 -14 7.732 -14 0 C-14 -7.732 -7.732 -14 0 -14 Z " fill="#41454a"/>
+<path id="ondota" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#ffffff"/>
 <path id="onraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
 <path id="onslidea" d="M0 0 H30 V8 H0 Z" fill="#121313"/>
 <path id="oncapa" d="M0 0 H26 V4 H0 Z" fill="#41454a"/>
 <path id="dimbga" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
 <text id="dima" transform="matrix(1 0 0 1 14 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="dimva" transform="matrix(1 0 0 1 61 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="dimdiala" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
-<path id="dimdota" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
+<path id="dimdiala" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
+<path id="dimdota" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#646464"/>
 <path id="dimraila" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
 <path id="dimslidea" d="M0 0 H30 V8 H0 Z" fill="#646464"/>
 <path id="offbgb" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
 <text id="offb" transform="matrix(1 0 0 1 132 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="offvb" transform="matrix(1 0 0 1 179 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="offdialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
-<path id="offfaceb" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#797f84"/>
-<path id="offdotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#ffffff"/>
+<path id="offdialb" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
+<path id="offfaceb" d="M0 -14 C7.732 -14 14 -7.732 14 0 C14 7.732 7.732 14 0 14 C-7.732 14 -14 7.732 -14 0 C-14 -7.732 -7.732 -14 0 -14 Z " fill="#797f84"/>
+<path id="offdotb" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#ffffff"/>
 <path id="offrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
 <path id="offslideb" d="M0 0 H30 V8 H0 Z" fill="#cccccc"/>
 <path id="offcapb" d="M0 0 H26 V4 H0 Z" fill="#797f84"/>
 <path id="onbgb" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
 <text id="onb" transform="matrix(1 0 0 1 132 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="onvb" transform="matrix(1 0 0 1 179 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="ondialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
-<path id="onfaceb" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#797f84"/>
-<path id="ondotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#ffffff"/>
+<path id="ondialb" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
+<path id="onfaceb" d="M0 -14 C7.732 -14 14 -7.732 14 0 C14 7.732 7.732 14 0 14 C-7.732 14 -14 7.732 -14 0 C-14 -7.732 -7.732 -14 0 -14 Z " fill="#797f84"/>
+<path id="ondotb" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#ffffff"/>
 <path id="onrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
 <path id="onslideb" d="M0 0 H30 V8 H0 Z" fill="#121313"/>
 <path id="oncapb" d="M0 0 H26 V4 H0 Z" fill="#797f84"/>
 <path id="dimbgb" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
 <text id="dimb" transform="matrix(1 0 0 1 132 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="dimvb" transform="matrix(1 0 0 1 179 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="dimdialb" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
-<path id="dimdotb" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
+<path id="dimdialb" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
+<path id="dimdotb" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#646464"/>
 <path id="dimrailb" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
 <path id="dimslideb" d="M0 0 H30 V8 H0 Z" fill="#646464"/>
 <path id="offbgc" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
 <text id="offc" transform="matrix(1 0 0 1 250 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="offvc" transform="matrix(1 0 0 1 297 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="offdialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
-<path id="offfacec" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#b2b5b7"/>
-<path id="offdotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#101010"/>
+<path id="offdialc" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
+<path id="offfacec" d="M0 -14 C7.732 -14 14 -7.732 14 0 C14 7.732 7.732 14 0 14 C-7.732 14 -14 7.732 -14 0 C-14 -7.732 -7.732 -14 0 -14 Z " fill="#b2b5b7"/>
+<path id="offdotc" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#101010"/>
 <path id="offrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
 <path id="offslidec" d="M0 0 H30 V8 H0 Z" fill="#cccccc"/>
 <path id="offcapc" d="M0 0 H26 V4 H0 Z" fill="#b2b5b7"/>
 <path id="onbgc" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
 <text id="onc" transform="matrix(1 0 0 1 250 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="onvc" transform="matrix(1 0 0 1 297 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="ondialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
-<path id="onfacec" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#b2b5b7"/>
-<path id="ondotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#101010"/>
+<path id="ondialc" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
+<path id="onfacec" d="M0 -14 C7.732 -14 14 -7.732 14 0 C14 7.732 7.732 14 0 14 C-7.732 14 -14 7.732 -14 0 C-14 -7.732 -7.732 -14 0 -14 Z " fill="#b2b5b7"/>
+<path id="ondotc" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#101010"/>
 <path id="onrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
 <path id="onslidec" d="M0 0 H30 V8 H0 Z" fill="#121313"/>
 <path id="oncapc" d="M0 0 H26 V4 H0 Z" fill="#b2b5b7"/>
 <path id="dimbgc" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
 <text id="dimc" transform="matrix(1 0 0 1 250 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="dimvc" transform="matrix(1 0 0 1 297 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="dimdialc" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
-<path id="dimdotc" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
+<path id="dimdialc" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
+<path id="dimdotc" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#646464"/>
 <path id="dimrailc" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
 <path id="dimslidec" d="M0 0 H30 V8 H0 Z" fill="#646464"/>
 <path id="offbgd" d="M0 0 H114 V76 H0 Z" fill="#1c1d1d"/>
 <text id="offd" transform="matrix(1 0 0 1 368 53)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="offvd" transform="matrix(1 0 0 1 415 87)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="offdiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
-<path id="offfaced" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#f4f4f4"/>
-<path id="offdotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#101010"/>
+<path id="offdiald" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#cccccc"/>
+<path id="offfaced" d="M0 -14 C7.732 -14 14 -7.732 14 0 C14 7.732 7.732 14 0 14 C-7.732 14 -14 7.732 -14 0 C-14 -7.732 -7.732 -14 0 -14 Z " fill="#f4f4f4"/>
+<path id="offdotd" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#101010"/>
 <path id="offraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#cccccc"/>
 <path id="offslided" d="M0 0 H30 V8 H0 Z" fill="#cccccc"/>
 <path id="offcapd" d="M0 0 H26 V4 H0 Z" fill="#f4f4f4"/>
 <path id="onbgd" d="M0 0 H114 V76 H0 Z" fill="#cdcfcf"/>
 <text id="ond" transform="matrix(1 0 0 1 368 53)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="onvd" transform="matrix(1 0 0 1 415 87)" fill="#121313" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="ondiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
-<path id="onfaced" d="M0 -14 C18.66 -14 18.66 14 0 14 C-18.66 14 -18.66 -14 0 -14 Z " fill="#f4f4f4"/>
-<path id="ondotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#101010"/>
+<path id="ondiald" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#121313"/>
+<path id="onfaced" d="M0 -14 C7.732 -14 14 -7.732 14 0 C14 7.732 7.732 14 0 14 C-7.732 14 -14 7.732 -14 0 C-14 -7.732 -7.732 -14 0 -14 Z " fill="#f4f4f4"/>
+<path id="ondotd" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#101010"/>
 <path id="onraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#121313"/>
 <path id="onslided" d="M0 0 H30 V8 H0 Z" fill="#121313"/>
 <path id="oncapd" d="M0 0 H26 V4 H0 Z" fill="#f4f4f4"/>
 <path id="dimbgd" d="M0 0 H114 V76 H0 Z" fill="#101010"/>
 <text id="dimd" transform="matrix(1 0 0 1 368 53)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="dimvd" transform="matrix(1 0 0 1 415 87)" fill="#646464" font-family="UniversNextPro-Light" font-size="16px">.</text>
-<path id="dimdiald" d="M0 -17 C22.66 -17 22.66 17 0 17 C-22.66 17 -22.66 -17 0 -17 Z M0 -15 C-20.0 -15 -20.0 15 0 15 C20.0 15 20.0 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
-<path id="dimdotd" d="M0 -3 C4.0 -3 4.0 3 0 3 C-4.0 3 -4.0 -3 0 -3 Z " fill="#646464"/>
+<path id="dimdiald" d="M0 -17 C9.389 -17 17 -9.389 17 0 C17 9.389 9.389 17 0 17 C-9.389 17 -17 9.389 -17 0 C-17 -9.389 -9.389 -17 0 -17 Z M0 -15 C-8.284 -15 -15 -8.284 -15 0 C-15 8.284 -8.284 15 0 15 C8.284 15 15 8.284 15 0 C15 -8.284 8.284 -15 0 -15 Z M-17 15h2v2h-2Z M-22 6h2v2h-2Z M-23 -4h2v2h-2Z M-19 -14h2v2h-2Z M-11 -21h2v2h-2Z M-1 -23h2v2h-2Z M9 -21h2v2h-2Z M17 -14h2v2h-2Z M21 -4h2v2h-2Z M20 6h2v2h-2Z M15 15h2v2h-2Z " fill="#646464"/>
+<path id="dimdotd" d="M0 -3 C1.657 -3 3 -1.657 3 0 C3 1.657 1.657 3 0 3 C-1.657 3 -3 1.657 -3 0 C-3 -1.657 -1.657 -3 0 -3 Z " fill="#646464"/>
 <path id="dimraild" d="M-1 0H1V42H-1Z M-8 0H8V2H-8Z M-8 40H8V42H-8Z" fill="#646464"/>
 <path id="dimslided" d="M0 0 H30 V8 H0 Z" fill="#646464"/>
 <path id="offbge" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
 <text id="offe" transform="matrix(1 0 0 1 49 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="offve" transform="matrix(1 0 0 1 49 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="offringe" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
-<path id="offdote" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="offringe" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdote" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#cccccc"/>
 <path id="onbge" d="M0 0 H114 V52 H0 Z" fill="#cdcfcf"/>
 <text id="one" transform="matrix(1 0 0 1 49 136)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="onve" transform="matrix(1 0 0 1 49 155)" fill="#121313" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="onringe" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
-<path id="ondote" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="onringe" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#121313"/>
+<path id="ondote" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#121313"/>
 <path id="dimbge" d="M0 0 H114 V52 H0 Z" fill="#101010"/>
 <text id="dime" transform="matrix(1 0 0 1 49 136)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="dimve" transform="matrix(1 0 0 1 49 155)" fill="#646464" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="dimringe" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
-<path id="dimdote" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="dimringe" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdote" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#646464"/>
 <path id="offbgf" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
 <text id="offf" transform="matrix(1 0 0 1 167 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="offvf" transform="matrix(1 0 0 1 167 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="offringf" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
-<path id="offdotf" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="offringf" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotf" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#cccccc"/>
 <path id="onbgf" d="M0 0 H114 V52 H0 Z" fill="#cdcfcf"/>
 <text id="onf" transform="matrix(1 0 0 1 167 136)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="onvf" transform="matrix(1 0 0 1 167 155)" fill="#121313" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="onringf" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
-<path id="ondotf" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="onringf" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotf" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#121313"/>
 <path id="dimbgf" d="M0 0 H114 V52 H0 Z" fill="#101010"/>
 <text id="dimf" transform="matrix(1 0 0 1 167 136)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="dimvf" transform="matrix(1 0 0 1 167 155)" fill="#646464" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="dimringf" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
-<path id="dimdotf" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="dimringf" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotf" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#646464"/>
 <path id="offbgg" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
 <text id="offg" transform="matrix(1 0 0 1 285 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="offvg" transform="matrix(1 0 0 1 285 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="offringg" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
-<path id="offdotg" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="offringg" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotg" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#cccccc"/>
 <path id="onbgg" d="M0 0 H114 V52 H0 Z" fill="#cdcfcf"/>
 <text id="ong" transform="matrix(1 0 0 1 285 136)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="onvg" transform="matrix(1 0 0 1 285 155)" fill="#121313" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="onringg" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
-<path id="ondotg" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="onringg" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotg" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#121313"/>
 <path id="dimbgg" d="M0 0 H114 V52 H0 Z" fill="#101010"/>
 <text id="dimg" transform="matrix(1 0 0 1 285 136)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="dimvg" transform="matrix(1 0 0 1 285 155)" fill="#646464" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="dimringg" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
-<path id="dimdotg" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="dimringg" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotg" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#646464"/>
 <path id="offbgh" d="M0 0 H114 V52 H0 Z" fill="#1c1d1d"/>
 <text id="offh" transform="matrix(1 0 0 1 403 136)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="offvh" transform="matrix(1 0 0 1 403 155)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="offringh" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
-<path id="offdoth" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="offringh" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdoth" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#cccccc"/>
 <path id="onbgh" d="M0 0 H114 V52 H0 Z" fill="#cdcfcf"/>
 <text id="onh" transform="matrix(1 0 0 1 403 136)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="onvh" transform="matrix(1 0 0 1 403 155)" fill="#121313" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="onringh" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
-<path id="ondoth" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="onringh" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#121313"/>
+<path id="ondoth" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#121313"/>
 <path id="dimbgh" d="M0 0 H114 V52 H0 Z" fill="#101010"/>
 <text id="dimh" transform="matrix(1 0 0 1 403 136)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="dimvh" transform="matrix(1 0 0 1 403 155)" fill="#646464" font-family="UniversNextPro-Light" font-size="13px">.</text>
-<path id="dimringh" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
-<path id="dimdoth" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="dimringh" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdoth" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#646464"/>
 <path id="offbgi" d="M0 0 H114 V50 H0 Z" fill="#1c1d1d"/>
 <text id="offi" transform="matrix(1 0 0 1 49 212)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="offringi" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
-<path id="offdoti" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="offringi" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdoti" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#cccccc"/>
 <path id="onbgi" d="M0 0 H114 V50 H0 Z" fill="#cdcfcf"/>
 <text id="oni" transform="matrix(1 0 0 1 49 212)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="onringi" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
-<path id="ondoti" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="onringi" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#121313"/>
+<path id="ondoti" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#121313"/>
 <path id="dimbgi" d="M0 0 H114 V50 H0 Z" fill="#101010"/>
 <text id="dimi" transform="matrix(1 0 0 1 49 212)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="dimringi" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
-<path id="dimdoti" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="dimringi" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdoti" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#646464"/>
 <path id="offbgj" d="M0 0 H114 V50 H0 Z" fill="#1c1d1d"/>
 <text id="offj" transform="matrix(1 0 0 1 167 212)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="offringj" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
-<path id="offdotj" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="offringj" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotj" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#cccccc"/>
 <path id="onbgj" d="M0 0 H114 V50 H0 Z" fill="#cdcfcf"/>
 <text id="onj" transform="matrix(1 0 0 1 167 212)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="onringj" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
-<path id="ondotj" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="onringj" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotj" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#121313"/>
 <path id="dimbgj" d="M0 0 H114 V50 H0 Z" fill="#101010"/>
 <text id="dimj" transform="matrix(1 0 0 1 167 212)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="dimringj" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
-<path id="dimdotj" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="dimringj" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotj" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#646464"/>
 <path id="offbgk" d="M0 0 H114 V50 H0 Z" fill="#1c1d1d"/>
 <text id="offk" transform="matrix(1 0 0 1 285 212)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="offringk" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
-<path id="offdotk" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="offringk" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotk" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#cccccc"/>
 <path id="onbgk" d="M0 0 H114 V50 H0 Z" fill="#cdcfcf"/>
 <text id="onk" transform="matrix(1 0 0 1 285 212)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="onringk" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
-<path id="ondotk" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="onringk" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotk" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#121313"/>
 <path id="dimbgk" d="M0 0 H114 V50 H0 Z" fill="#101010"/>
 <text id="dimk" transform="matrix(1 0 0 1 285 212)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="dimringk" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
-<path id="dimdotk" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="dimringk" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotk" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#646464"/>
 <path id="offbgl" d="M0 0 H114 V50 H0 Z" fill="#1c1d1d"/>
 <text id="offl" transform="matrix(1 0 0 1 403 212)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="offringl" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#cccccc"/>
-<path id="offdotl" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#cccccc"/>
+<path id="offringl" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#cccccc"/>
+<path id="offdotl" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#cccccc"/>
 <path id="onbgl" d="M0 0 H114 V50 H0 Z" fill="#cdcfcf"/>
 <text id="onl" transform="matrix(1 0 0 1 403 212)" fill="#121313" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="onringl" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#121313"/>
-<path id="ondotl" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#121313"/>
+<path id="onringl" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#121313"/>
+<path id="ondotl" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#121313"/>
 <path id="dimbgl" d="M0 0 H114 V50 H0 Z" fill="#101010"/>
 <text id="diml" transform="matrix(1 0 0 1 403 212)" fill="#646464" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<path id="dimringl" d="M0 -15 C20.0 -15 20.0 15 0 15 C-20.0 15 -20.0 -15 0 -15 Z M0 -13 C-17.33 -13 -17.33 13 0 13 C17.33 13 17.33 -13 0 -13 Z M0 -10 C13.33 -10 13.33 10 0 10 C-13.33 10 -13.33 -10 0 -10 Z M0 -9 C-12.0 -9 -12.0 9 0 9 C12.0 9 12.0 -9 0 -9 Z " fill="#646464"/>
-<path id="dimdotl" d="M0 -6 C8.0 -6 8.0 6 0 6 C-8.0 6 -8.0 -6 0 -6 Z " fill="#646464"/>
+<path id="dimringl" d="M0 -15 C8.284 -15 15 -8.284 15 0 C15 8.284 8.284 15 0 15 C-8.284 15 -15 8.284 -15 0 C-15 -8.284 -8.284 -15 0 -15 Z M0 -13 C-7.18 -13 -13 -7.18 -13 0 C-13 7.18 -7.18 13 0 13 C7.18 13 13 7.18 13 0 C13 -7.18 7.18 -13 0 -13 Z M0 -10 C5.523 -10 10 -5.523 10 0 C10 5.523 5.523 10 0 10 C-5.523 10 -10 5.523 -10 0 C-10 -5.523 -5.523 -10 0 -10 Z M0 -9 C-4.971 -9 -9 -4.971 -9 0 C-9 4.971 -4.971 9 0 9 C4.971 9 9 4.971 9 0 C9 -4.971 4.971 -9 0 -9 Z " fill="#646464"/>
+<path id="dimdotl" d="M0 -6 C3.314 -6 6 -3.314 6 0 C6 3.314 3.314 6 0 6 C-3.314 6 -6 3.314 -6 0 C-6 -3.314 -3.314 -6 0 -6 Z " fill="#646464"/>
 <path id="onwave0" d="M0 13L10 1L30 13L40 1V4L30 16L10 4L0 16Z" fill="#121313"/>
 <path id="offwave0" d="M0 13L10 1L30 13L40 1V4L30 16L10 4L0 16Z" fill="#cccccc"/>
 <path id="dimwave0" d="M0 13L10 1L30 13L40 1V4L30 16L10 4L0 16Z" fill="#646464"/>
