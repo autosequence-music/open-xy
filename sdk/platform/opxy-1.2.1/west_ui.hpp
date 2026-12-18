@@ -159,7 +159,8 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     unsigned count = 0, peer = 0;
     if (id && !r) {
         name = west::caption(b, id);
-        West::format(value, id, id == west::Factory ? nav.preset * 16 : b.value[id]);
+        unsigned displayId = !nav.pos.page && west::stepped(b, nav.pos.slot) ? west::Step1 + k : id;
+        West::format(value, displayId, id == west::Factory ? nav.preset * 16 : b.value[id]);
     } else if (id) {
         name = west::portName(b, id);
         for (unsigned i = 0; i < b.count; ++i) {
@@ -173,7 +174,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
             value.add(west::portName(b, peer));
         else if (count) {
             value.number(count);
-            value.add(" sources");
+            value.add(r == 1 ? " sources" : " dests");
         } else
             value.add("open");
     }

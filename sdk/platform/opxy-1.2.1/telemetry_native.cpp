@@ -111,7 +111,7 @@ void audio_service() {
     for (u32 i = 0; i < 8 && current_inbox().pop(packet); ++i) {
         wire::Header h;
 #ifdef OPXY_WEST_UI
-        if (west_store::deliver(packet)) continue;
+        if (west_store::deliver(packet, now)) continue;
 #endif
         if (wire::decode(packet.bytes, packet.size, h) && endpoint.receive(packet.bytes, packet.size, now) &&
             h.kind == wire::Kind::Request) { active_audio_engine = h.key.engine; active_audio_track = h.key.track; }
@@ -122,6 +122,7 @@ void audio_service() {
     wire::XYQueue queue;
     endpoint.service(now, wire::xy_send, &queue);
 #ifdef OPXY_WEST_UI
+    west_store::advance_clock(now);
     west_store::scope_service(now);
 #endif
 }
@@ -137,7 +138,7 @@ bool receive(const wire::u8* bytes, u32 length) {
         if(gui_side) west_store::scope_receive(h,bytes);
         return true;
     }
-    if (west_store::matches(h)) {
+    if (west_store::matches(h) || west_store::clock_packet(h)) {
         if (gui_side && h.kind==wire::Kind::Ack) west_store::ack[h.key.track]=h.sequence;
         if (!gui_side && h.kind==wire::Kind::Snapshot) current_inbox().push(bytes,length);
         return true;

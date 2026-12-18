@@ -17,6 +17,59 @@ extern "C" const char west_engine_id[] __asm__("west_engine_id");
 inline wire::u16 engine() {
     return wire::u16(reinterpret_cast<opxy::platform::Address>(west_engine_id));
 }
+// OS 1.2.1 exposes the sequencer position on the GUI processor only.
+// Send short absolute anchors on the existing telemetry link, behind edits.
+// Audio service extrapolates between frames. Render only reads the result.
+const u32 clockTag = 0x57434c4b;
+volatile u32 songTick;
+static u32 anchor, receivedAt, lastMs;
+static bool anchored;
+inline bool clock_packet(const wire::Header& h) {
+    return h.key.engine == engine() && h.command == clockTag && h.kind == wire::Kind::Snapshot &&
+           h.total == 1 && h.count == 1 && !h.offset;
+}
+inline void advance_clock(u32 now) {
+    if (!anchored || now == lastMs) return;
+    lastMs = now;
+    u32 age = now - receivedAt;
+    if (age > 250) {
+        anchored = false;
+        songTick = 0;
+        return;
+    }
+    u32 bpm = opxy::platform::audio_bpm_x10();
+    if (!bpm) bpm = 1200;
+    songTick = 1 + anchor + (age * bpm * 96 + 300000) / 600000;
+}
+inline void send_clock(const Project& project) {
+    using namespace opxy::platform;
+    static u32 last, serial;
+    static unsigned stops;
+    bool active = false;
+    if (byte(kPlaying) || byte(kPlaying + 1)) {
+        for (auto& track : project.tracks) {
+            const auto* p = track.read().value;
+            if (p[west::PhaseB] >= 50 || p[west::PhaseD] >= 50 ||
+                p[west::PhaseSeq] >= 50 || p[west::PhaseEnv] >= 50) {
+                active = true;
+                break;
+            }
+        }
+    }
+    if (!active && !stops) return;
+    u32 now = wire::xy_now_ms();
+    if (now - last < 16) return;
+    u32 data = active ? 1 + word(kTicks96) : 0;
+    if (!++serial) ++serial;
+    wire::Header h = {wire::Kind::Snapshot, wire::Mode::Persistent, {engine(), 0, 1},
+                      serial, clockTag, 1, 0, 1};
+    wire::Packet packet;
+    wire::XYQueue queue;
+    if (wire::encode(h, &data, packet) && wire::try_send(queue, packet)) {
+        last = now;
+        stops = active ? 3 : stops - 1;
+    }
+}
 // Lossy visual telemetry. The audio callback only publishes bytes. The
 // background service sends at most one frame per 30 ms, after patch traffic.
 const u32 meterTag = 0x57565343;
@@ -58,9 +111,19 @@ inline bool matches(const wire::Header& h) {
     return h.key.track < 8 && h.key.engine == engine() && h.command == tag && h.total == words &&
            h.key.generation == 1 && h.mode == wire::Mode::Persistent;
 }
-inline bool deliver(wire::Packet& p) {
+inline bool deliver(wire::Packet& p, u32 now) {
     wire::Header h;
-    if (!wire::decode(p.bytes, p.size, h) || !matches(h) || h.kind != wire::Kind::Snapshot) return false;
+    if (!wire::decode(p.bytes, p.size, h)) return false;
+    if (clock_packet(h)) {
+        const auto* q = p.bytes + wire::header_bytes;
+        u32 tick = q[0] | u32(q[1]) << 8 | u32(q[2]) << 16 | u32(q[3]) << 24;
+        anchored = tick != 0;
+        anchor = tick - 1;
+        receivedAt = lastMs = now;
+        songTick = tick;
+        return true;
+    }
+    if (!matches(h) || h.kind != wire::Kind::Snapshot) return false;
     u32 t = h.key.track;
     Track& dst = received[t];
     if (!dst.revision || wire::newer(h.sequence, dst.revision)) {
@@ -122,5 +185,6 @@ void sync() {
         next = (t + 1) & 7;
         return;
     }
+    send_clock(project);
 }
 } // namespace west_store

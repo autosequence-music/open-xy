@@ -48,6 +48,7 @@ static inline Project& get(u32 id) {
     Project* p = find(id);
     return p ? *p : prepare(id);
 }
+extern volatile u32 songTick;
 extern Track received[8];
 extern volatile u8 capture[8][96], display[8][96];
 inline volatile u8* meters(u32 t) {
