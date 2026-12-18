@@ -77,9 +77,12 @@ helpers gain no runtime objects. A machine declaring
 chip's boot ROM instead; everything else, such as its comparisons and any
 `double` or 64-bit arithmetic, still needs these members.
 
-The Windows compiler profile includes this archive. The current macOS
-profile does not, so a native build needing these helpers fails with
-`no authenticated arithmetic runtime`. Other macOS builds are unaffected.
+The Windows compiler profile includes this archive. On the West branch,
+Apple silicon builds can use that same Blackfin target archive at the same
+relative path inside the Mac toolchain. The SDK authenticates it against
+the release compiler's existing SHA-256 and records the pin in the build
+report. Mac host tools still use the Mac pins. Without the archive, builds
+requiring these helpers fail with `no authenticated arithmetic runtime`.
 
 These helpers are part of GCC, licensed under GPL-3.0-or-later with the GCC
 Runtime Library Exception. The toolchain download includes the license

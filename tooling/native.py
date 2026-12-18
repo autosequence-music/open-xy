@@ -40,7 +40,7 @@ from .machines import (COLLECTION_INPUTS, FIXED_NUMBERS, site_features, by_kind,
 from .memory import CHOICES as MEMORY_CHOICES, EXPANDED, EXPANDED_SCRIPT, STANDARD, linker_text, memory_of, memory_profile
 from .memory import mib_name as memory_label_size, summary as memory_label
 from .pipeline import (NO_WINDOW, PROFILE, ROOT, add_overwrite_argument, check_patch_boundaries, child, config, document, execute,
-                       fresh_output, host_pins, host_platform,
+                       fresh_output, host_pins, host_platform, toolchains,
                        hidden_process, read, require_release_host, resolve_toolchain, save_json, tool_paths)
 from .startup import LOCK_CALLS, PLAYER_CALLS, generate as generate_startup
 
@@ -539,10 +539,21 @@ def file_hash(path):
     return digest.hexdigest()
 
 
+def compiler_pins(directory):
+    """Only the Blackfin target archive can be shared across compiler hosts."""
+    pins, suffix = host_pins('compiler')
+    if (host_platform() == 'darwin-arm64' and runtime.ARCHIVE not in pins and
+            child(Path(directory), runtime.ARCHIVE).exists()):
+        profiles = toolchains()
+        expected = profiles['hosts'][profiles['release']]['compiler'][runtime.ARCHIVE]
+        pins = {**pins, runtime.ARCHIVE: expected}
+    return pins, suffix
+
+
 def compiler_paths(directory):
     """Every compiler file that can influence object bytes, hash-checked first."""
     directory = Path(directory).resolve()
-    pins, suffix = host_pins('compiler')
+    pins, suffix = compiler_pins(directory)
     result = {}
     for relative, expected in pins.items():
         path = child(directory, relative)
@@ -2089,7 +2100,7 @@ def compile_collection(directory, toolchain, compiler, profile, machines, defini
                                                                    runtime_members)
     require(provenance(machines) == before, 'Sources changed during compilation')
     report = dict(schema=1, target=TARGET, status='experimental-unqualified', sources=before,
-                  host=host_platform(), tools=host_pins('tools')[0], compiler=host_pins('compiler')[0],
+                  host=host_platform(), tools=host_pins('tools')[0], compiler=compiler_pins(compiler)[0],
                   cxx_flags=[*CXX_FLAGS, *defines], profiling=profiling, benchmark_cases=benchmark.cases(linked, sweep, mix, loader_on),
                   **({'benchmark_sweep': True} if sweep else {}), **({'benchmark_mix': True} if mix else {}),
                   sizes=sizes, memory=usage, module_bytes=module_bytes(profile), audio_stack_bytes=stack,

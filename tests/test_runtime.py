@@ -126,3 +126,24 @@ class RuntimeTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TargetArchive(unittest.TestCase):
+    def test_mac_uses_only_the_pinned_release_target_archive(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from tooling import native
+        from tooling.pipeline import toolchains
+
+        profiles = toolchains()
+        release = profiles['hosts'][profiles['release']]['compiler'][runtime.ARCHIVE]
+        with TemporaryDirectory() as root, patch.object(native, 'host_platform', return_value='darwin-arm64'), \
+                patch.object(native, 'host_pins', return_value=({}, '')):
+            self.assertEqual(native.compiler_pins(root), ({}, ''))
+            archive = Path(root) / runtime.ARCHIVE
+            archive.parent.mkdir(parents=True)
+            archive.write_bytes(b'untrusted')
+            self.assertEqual(native.compiler_pins(root), ({runtime.ARCHIVE: release}, ''))
+            with self.assertRaisesRegex(ValueError, 'Compiler file hash mismatch'):
+                native.compiler_paths(root)
