@@ -1339,7 +1339,7 @@ def service_users(machines):
             (['motion'] if any(e.motion for e in extensions_of(machines)) else []) +
             (['inputMonitor'] if any('monitor_input' in e.actions for e in extensions_of(machines)) else []) +
             (['live_input'] if any(e.live_input for e in extensions_of(machines)) else []) +
-            [feature for m in machines if m.kind == 'synth' and m.id == 'west' for feature in ('westUI', 'audioTransport', 'trackControl')] +
+            [feature for m in machines if m.kind == 'synth' and m.id == 'west' for feature in ('westUI', 'audioTransport')] +
             ['synthShift' for m in machines if m.kind == 'synth' and synth_shift(m.definition)] +
             ['playedPad' for m in machines if m.kind == 'drum' and played_pad(m)] +
             ['trackStage' for m in machines if track_stage.track_stage(m) is not None] +

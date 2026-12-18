@@ -44,6 +44,10 @@ inline Project& prepare(u32 id) {
     p.owner = id;
     return p;
 }
+inline void clear_projects() {
+    for (auto& rack : projects)
+        if (rack.owner) prepare(rack.owner);
+}
 static inline Project& get(u32 id) {
     Project* p = find(id);
     return p ? *p : prepare(id);

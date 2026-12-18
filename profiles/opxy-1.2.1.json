@@ -200,6 +200,7 @@
   "screen_template_sha256": "d71b110ac905c1bcfcecc9ad94237aa72fe12c531e651f170bb5a1042547fb16",
   "services": {
     "west_ui": ["westUI"],
+    "project_reset": ["trackControl", "hidePages", "westUI"],
     "checkpoint": [
       "checkpoint"
     ],
@@ -1430,7 +1431,8 @@
       "before": "00e3d2a8",
       "symbol": "sdk_project_clear",
       "call": true,
-      "service": "control"
+      "service": "project_reset",
+      "symbols": {"control": "sdk_project_clear", "west_ui": "west_clear"}
     },
     {
       "kind": "hook",
@@ -1440,7 +1442,8 @@
       "before": "00e3c8ac",
       "symbol": "sdk_project_clear_random",
       "call": true,
-      "service": "control"
+      "service": "project_reset",
+      "symbols": {"control": "sdk_project_clear_random", "west_ui": "west_clear_random"}
     },
     {
       "kind": "text",

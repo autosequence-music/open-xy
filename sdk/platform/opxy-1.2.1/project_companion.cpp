@@ -35,6 +35,20 @@ Project projects[2];
 static u8 staged[bytes];
 static Bank decoded[8];
 static bool ready;
+
+// Without track-control machines, retain the same stock reset calls and
+// pending-load guard without linking the 64 KiB track-control JSON reader.
+// Mixed builds select the control handler, which clears both services.
+extern "C" u32 clear(u32, u32, u32) __asm__("west_clear");
+extern "C" u32 clear_random(u32, u32, u32) __asm__("west_clear_random");
+template <u32 address> static u32 reset(u32 a, u32 b, u32 c) {
+    const bool pending = opxy::platform::word(0x840a0528) != 0;
+    const u32 result = opxy::platform::stock<u32(u32, u32, u32)>(address)(a, b, c);
+    if (!pending) clear_projects();
+    return result;
+}
+u32 clear(u32 a, u32 b, u32 c) { return reset<0x8d588114>(a, b, c); }
+u32 clear_random(u32 a, u32 b, u32 c) { return reset<0x8d588988>(a, b, c); }
 }
 #endif
 #include "machine_record.hpp"
