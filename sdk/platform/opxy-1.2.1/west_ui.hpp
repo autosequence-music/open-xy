@@ -176,7 +176,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     Label value = {};
     unsigned count = 0, peer = 0;
     if (id && !r) {
-        name = west::caption(b, id);
+        name = id == west::GlideSeq && nav.pos.slot == 3 ? "glide" : west::caption(b, id);
         unsigned displayId = !nav.pos.page && west::stepped(b, nav.pos.slot) ? west::Step1 + k : id;
         West::format(value, displayId, id == west::Factory ? nav.preset * 16 : b.value[id]);
     } else if (id) {
@@ -286,7 +286,13 @@ __attribute__((noinline)) void popup(const Bank& b) {
     unsigned n = show ? nav.count(b) : 0;
     unsigned first = nav.index > 2 ? nav.index - 2 : 0;
     if (n >= 3 && first > n - 3) first = n - 3;
-    detail.move("cursor", show && nav.index < n ? x + 106 : 600, 66 + 37 * (nav.index - first));
+    bool selected = show && nav.index < n;
+    int y = 95 + 37 * (nav.index - first);
+    detail.move("cue0", selected ? x + 6 : 600, y);
+    detail.move("cue1", selected ? x + 108 : 600, y);
+    detail.move("cue2", selected ? x + 170 : 600, y);
+    detail.move("zero", selected ? x + 135 : 600, y - 2);
+    int depth = 0;
     detail.move("action", show && nav.index == n ? x + 4 : 600, 180);
     for (unsigned side = 0; side < 2; ++side) {
         bool visible = show && (side == (col < 2));
@@ -302,13 +308,15 @@ __attribute__((noinline)) void popup(const Bank& b) {
         detail.text(head, title.str);
         detail.text(add, visible ? (nav.pos.row == 1 ? "+ add source" : "+ add destination") : "");
         for (unsigned j = 0; j < 3; ++j) {
-            char sel[] = "lsel0", to[] = "lto0", amt[] = "lamt0", del[] = "ldel0";
-            sel[0] = to[0] = amt[0] = del[0] = head[0];
-            sel[4] = to[3] = amt[4] = del[4] = char('0' + j);
+            char to[] = "lto0", amt[] = "lamt0", del[] = "ldel0";
+            to[0] = amt[0] = del[0] = head[0];
+            to[3] = amt[4] = del[4] = char('0' + j);
             Label dest = {}, level = {};
             bool populated = visible && first + j < n;
+            int amount = 0;
             if (populated) {
                 const auto& c = b.cables[nav.link(b, first + j)];
+                amount = c.amount;
                 unsigned peer = nav.peer(c);
                 dest.number(nav.locate(peer).slot % 10);
                 dest.add(" ");
@@ -319,19 +327,21 @@ __attribute__((noinline)) void popup(const Bank& b) {
             }
             detail.text(to, dest.str);
             bool focus = populated && first + j == nav.index;
-            detail.text(amt, focus ? "" : level.str);
-            detail.text(sel, focus ? level.str : "");
+            detail.text(amt, level.str);
             if (side == (col < 2)) {
                 char base[] = "base0", bar[] = "bar0";
                 base[4] = bar[3] = char('0' + j);
-                int amount = populated ? b.cables[nav.link(b, first + j)].amount : 0;
                 int dx = amount * 27 / 100;
-                detail.move(base, populated ? x + 108 : 600, 96 + 37 * j);
-                detail.move(bar, dx ? x + 135 + (dx < 0 ? dx : 0) : 600, 96 + 37 * j, dx < 0 ? -dx : dx);
+                if (focus) depth = dx;
+                detail.move(base, populated && !focus ? x + 108 : 600, 96 + 37 * j);
+                detail.move(bar, dx && !focus ? x + 135 + (dx < 0 ? dx : 0) : 600,
+                            96 + 37 * j, dx < 0 ? -dx : dx);
             }
             detail.text(del, populated ? "remove" : "");
         }
     }
+    detail.move("depth", depth ? x + 135 + (depth < 0 ? depth : 0) : 600,
+                y, depth < 0 ? -depth : depth);
 }
 // Keep decorative cap paths independent of row selection and patch focus.
 __attribute__((noinline)) void caps(const Bank& b) {

@@ -318,7 +318,10 @@
 <text id="dest2" transform="matrix(1 0 0 1 250 191)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="dest3" transform="matrix(1 0 0 1 368 191)" fill="#dddddd" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <path id="menu" d="M0 0 H232 V186 H0 Z" fill="#171818"/>
-<path id="cursor" d="M0 0 H58 V28 H0 Z" fill="#cdcfcf"/>
+<path id="cue0" d="M0 0 H96 V4 H0 Z" fill="#41454a"/>
+<path id="cue1" d="M0 0 H54 V4 H0 Z" fill="#797f84"/>
+<path id="cue2" d="M0 0 H54 V4 H0 Z" fill="#b2b5b7"/>
+<path id="zero" d="M0 0 H1 V8 H0 Z" fill="#ffffff"/>
 <path id="action" d="M0 0 H224 V34 H0 Z" fill="#454545"/>
 <path id="base0" d="M0 0 H54 V2 H0 Z" fill="#555555"/>
 <path id="bar0" d="M0 0 H1 V2 H0 Z" fill="#eeeeee"/>
@@ -326,32 +329,27 @@
 <path id="bar1" d="M0 0 H1 V2 H0 Z" fill="#eeeeee"/>
 <path id="base2" d="M0 0 H54 V2 H0 Z" fill="#555555"/>
 <path id="bar2" d="M0 0 H1 V2 H0 Z" fill="#eeeeee"/>
+<path id="depth" d="M0 0 H1 V4 H0 Z" fill="#ffffff"/>
 <text id="ljack" transform="matrix(1 0 0 1 14 56)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
 <text id="lto0" transform="matrix(1 0 0 1 14 86)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="lamt0" transform="matrix(1 0 0 1 118 86)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="lsel0" transform="matrix(1 0 0 1 118 86)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="ldel0" transform="matrix(1 0 0 1 180 86)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
 <text id="lto1" transform="matrix(1 0 0 1 14 123)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="lamt1" transform="matrix(1 0 0 1 118 123)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="lsel1" transform="matrix(1 0 0 1 118 123)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="ldel1" transform="matrix(1 0 0 1 180 123)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
 <text id="lto2" transform="matrix(1 0 0 1 14 160)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="lamt2" transform="matrix(1 0 0 1 118 160)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="lsel2" transform="matrix(1 0 0 1 118 160)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="ldel2" transform="matrix(1 0 0 1 180 160)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
 <text id="ladd" transform="matrix(1 0 0 1 14 203)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="16px">.</text>
 <text id="rjack" transform="matrix(1 0 0 1 250 56)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
 <text id="rto0" transform="matrix(1 0 0 1 250 86)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="ramt0" transform="matrix(1 0 0 1 354 86)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="rsel0" transform="matrix(1 0 0 1 354 86)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="rdel0" transform="matrix(1 0 0 1 416 86)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
 <text id="rto1" transform="matrix(1 0 0 1 250 123)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="ramt1" transform="matrix(1 0 0 1 354 123)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="rsel1" transform="matrix(1 0 0 1 354 123)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="rdel1" transform="matrix(1 0 0 1 416 123)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
 <text id="rto2" transform="matrix(1 0 0 1 250 160)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="ramt2" transform="matrix(1 0 0 1 354 160)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="rsel2" transform="matrix(1 0 0 1 354 160)" fill="#111111" font-family="UniversNextPro-Light" font-size="15px">.</text>
 <text id="rdel2" transform="matrix(1 0 0 1 416 160)" fill="#bbbbbb" font-family="UniversNextPro-Light" font-size="14px">.</text>
 <text id="radd" transform="matrix(1 0 0 1 250 203)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="16px">.</text>
 </svg>
