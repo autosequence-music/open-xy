@@ -56,14 +56,18 @@ void commit(west_store::Track& track, const Bank& edit) {
 }
 void key(const u32* event) {
     bool active = selected(), dirty = false;
+    const bool swapping = nav.moving && shift_held();
     Bank edit;
     if (active) edit = track_state().read();
-    if (!nav.consume(event[0], event[1] != 0, shift_held(), active ? &edit : nullptr, dirty))
+    if (!nav.consume(event[0], event[1] != 0, shift_held(), active ? &edit : nullptr, dirty, active ? &track_state().order : nullptr))
         stock_key(event);
     else {
         west_store::muteCable = nav.audition;
         west_store::muteTrack = byte(kSelectedTrack);
-        if (dirty) commit(track_state(), edit);
+        if (dirty && swapping) {
+            // Key placement is local to the UI. No new DSP bank is needed.
+            stock<void()>(0x8d585ee8)();
+        } else if (dirty) commit(track_state(), edit);
         redraw = true;
     }
 }
@@ -75,7 +79,7 @@ int motion(int value, const i32* event, unsigned range) {
 void turn(u32 knob, const i32* event) {
     if (knob < 4 && selected() && (nav.pos.slot || nav.menu(shift_held()))) {
         if (nav.menu(shift_held())) {
-            if (!knob && event[1]) nav.scroll(modular::clamp(event[1], -10, 10));
+            if (!knob && event[1]) nav.scroll(modular::clamp(event[1], -10, 10), track_state().order);
         } else {
             auto& track = track_state();
             Bank edit = track.read();
@@ -339,7 +343,7 @@ __attribute__((noinline)) void popup(const Bank& b) {
                 const auto& c = b.cables[nav.link(b, first + j)];
                 amount = c.amount;
                 unsigned peer = nav.peer(c);
-                dest.number(nav.locate(peer).slot % 10);
+                dest.number(track_state().order.key(nav.locate(peer).slot) % 10);
                 dest.add(" ");
                 dest.add(west::portName(b, peer));
                 if (c.amount >= 0) level.add("+");
@@ -468,7 +472,7 @@ __attribute__((noinline)) void animate(bool force) {
 
 __attribute__((noinline)) void refresh(const Bank& b) {
     Label title = {}, pg = {};
-    title.number(nav.pos.slot % 10);
+    title.number(track_state().order.key(nav.pos.slot) % 10);
     title.add("  ");
     title.add(west::module(b, nav.pos.slot));
     title.add(" / ");
@@ -535,10 +539,10 @@ __attribute__((noinline)) void cables(const Bank& b, bool show) {
         bool visible = show && first + j < b.count;
         if (visible) {
             const auto& c = b.cables[first + j];
-            a.number(nav.locate(c.from).slot % 10);
+            a.number(track_state().order.key(nav.locate(c.from).slot) % 10);
             a.add("   ");
             a.add(west::portName(b, c.from));
-            d.number(nav.locate(c.to).slot % 10);
+            d.number(track_state().order.key(nav.locate(c.to).slot) % 10);
             d.add("   ");
             d.add(west::portName(b, c.to));
             if (c.amount > 0) amount.add("+");
@@ -564,6 +568,7 @@ void frame() {
     bool shift = shift_held();
     if (!shift) nav.chosen = false;
     static u32 prior = 0xffffffffu;
+    static modular::SlotOrder priorOrder;
     static bool showing;
     if (!nav.mapping && nav.overview() && !nav.menu(shift)) {
         if (!list.load("westlist.svg")) return;
@@ -578,22 +583,32 @@ void frame() {
         showing = false;
         const Bank& currentBank = track_state().read();
         u32 types = currentBank.value[west::TypeB] * 256 + currentBank.value[west::TypeD];
-        if (prior != types) {
+        const auto& order = track_state().order;
+        bool changed = prior != types;
+        for (unsigned i = 1; i <= 10; ++i)
+            if (order.module(i) != priorOrder.module(i)) changed = true;
+        if (changed) {
+            priorOrder = order;
             for (unsigned i = 0; i < 10; ++i) {
                 char id[] = "item0";
                 id[4] = char('0' + i);
                 Label label = {};
                 label.number((i + 1) % 10);
                 label.add(".  ");
-                label.add(west::module(currentBank, i + 1));
-                if (i == 1 || i == 3) label.add(i == 1 ? " B" : " D");
+                unsigned slot = order.module(i + 1);
+                label.add(west::module(currentBank, slot));
+                if (slot == 2 || slot == 4) label.add(slot == 2 ? " B" : " D");
                 list.text(id, label.str);
             }
             prior = types;
         }
         Label heading = {};
         heading.add("west");
-        if (nav.mapping) {
+        if (nav.moving) {
+            heading.add("  /  swap ");
+            heading.number(nav.moving % 10);
+            heading.add(" with...");
+        } else if (nav.mapping) {
             heading.add("  /  map M1 knob ");
             heading.number(nav.mapping);
         } else if (nav.mode == Navigation::Choose) {
@@ -603,13 +618,15 @@ void frame() {
             heading.number(nav.pos.page + 1);
             heading.add(" back");
         }
-        unsigned current = nav.selection() - 1;
+        unsigned current = nav.selection(order) - 1;
         list.move("selected", current < 5 ? 6 : 250, 47 + 33 * (current % 5));
         list.text("heading", heading.str);
-        list.text("hint", nav.message ? nav.message
+        list.text("hint", nav.moving ? "release to cancel"
+                          : nav.message ? nav.message
                           : nav.mapping ? "M1 cancel"
                           : nav.mode == Navigation::Choose
                               ? (nav.target() == 2 ? "select source" : "destination")
+                          : nav.mode == Navigation::Edit ? "knob 2 swap"
                           : nav.pos.slot ? "same key to exit"
                                          : "select module");
         screen::draw(&list.base);

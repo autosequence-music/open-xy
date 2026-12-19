@@ -10,6 +10,7 @@ using west::Bank;
 // the playing project's rack on an unsuccessful or pending load.
 struct Track {
     Bank banks[2];
+    modular::SlotOrder order;
     volatile u32 published;
     u32 revision;
     const Bank& read() const { return banks[published]; }
@@ -39,8 +40,10 @@ inline Project& prepare(u32 id) {
     Project& p = old ? *old : projects[projects[0].owner == current() ? 1 : 0];
     Bank init;
     init.reset();
-    for (auto& t : p.tracks)
+    for (auto& t : p.tracks) {
+        t.order = {};
         t.publish(init);
+    }
     p.owner = id;
     return p;
 }
@@ -63,7 +66,7 @@ void sync();
 inline const Bank& audio(u32 track, const Bank& fallback) {
     return track < 8 && received[track].revision ? received[track].read() : fallback;
 }
-enum { bytes = 8 * Bank::bytes };
+enum { bytes = 8 * (Bank::bytes + modular::SlotOrder::bytes) };
 // Prefix plus closing quote and brace fit in 64 bytes.
-static_assert(bytes * 2 + 64 <= 2672, "companion reservation");
+static_assert(bytes * 2 + 64 <= 2752, "companion reservation");
 } // namespace west_store

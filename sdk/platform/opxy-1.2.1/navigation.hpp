@@ -6,9 +6,12 @@ struct Navigation : west::PanelState {
     bool chosen, armed;
     unsigned loading;
     unsigned preset, cursor, highlight, mapping;
-    unsigned selection() const { return highlight ? highlight : pos.slot ? pos.slot : 1; }
-    void scroll(int d) {
-        highlight = modular::clamp(int(selection()) + d, 1, 10);
+    unsigned moving;
+    unsigned selection(const modular::SlotOrder& order = {}) const {
+        return highlight ? highlight : pos.slot ? order.key(pos.slot) : 1;
+    }
+    void scroll(int d, const modular::SlotOrder& order = {}) {
+        highlight = modular::clamp(int(selection(order)) + d, 1, 10);
         message = nullptr;
     }
     bool mappingList() const { return mapping && !pos.slot; }
@@ -101,7 +104,7 @@ struct Navigation : west::PanelState {
         west::PanelState::leave();
         chosen = armed = false;
         loading = 0;
-        mapping = highlight = 0;
+        mapping = highlight = moving = 0;
     }
     bool ownsPage(unsigned stockPage) const { return pos.slot != 0 || stockPage == 0; }
     bool menu(bool shift) const { return mappingList() || mode == Choose || (shift && !chosen); }
@@ -124,9 +127,9 @@ struct Navigation : west::PanelState {
     }
 
     // Retain ownership of releases even after a track, page or Shift change.
-    bool consume(unsigned key, bool down, bool shift, west::Bank* b, bool& dirty) {
+    bool consume(unsigned key, bool down, bool shift, west::Bank* b, bool& dirty, modular::SlotOrder* layout = nullptr) {
         dirty = false;
-        if (!shift || (key == 55 && !down)) chosen = false;
+        if (!shift || (key == 55 && !down)) { chosen = false; moving = 0; }
         if (key == 55 && !down && mode != Choose && !mappingList()) highlight = 0;
         if ((key == 11 && !down) || (audition && down && key >= 6 && key <= 13 && key != 11)) {
             if (audition) cancelOverlay();
@@ -137,19 +140,38 @@ struct Navigation : west::PanelState {
         }
         if (!b || !down) return false;
         unsigned number = slot(key);
-        if (menu(shift) && key == 10) number = selection();
+        modular::SlotOrder identity{};
+        auto& order = layout ? *layout : identity;
+        if (menu(shift) && key == 10) number = selection(order);
+        // Only the ordinary Shift picker can edit the order. A source or
+        // mapping picker always interprets numbers as a selection.
+        if (shift && !chosen && layout && !mapping && mode == Edit && key == 11) {
+            moving = moving ? 0 : selection(order);
+            message = nullptr;
+            swallowed[key] = true;
+            return true;
+        }
+        if (moving && number) {
+            dirty = moving != number;
+            order.exchange(moving, number);
+            moving = 0;
+            highlight = number;
+            message = nullptr;
+            swallowed[key] = true;
+            return true;
+        }
         if ((shift || mode == Choose || mappingList()) && number) {
             highlight = 0;
             armed = false;
             loading = 0;
-            select(number);
+            select(order.module(number));
             chosen = shift;
         } else if (!shift && mapping && key >= 6 && key <= 9 &&
                    (!pos.slot || pos.page == key - 6)) {
             leave();
         } else if (!shift && !pos.slot && !mapping && key >= 10 && key <= 13) {
             mapping = key - 9;
-            highlight = locateControl(b->value[west::Map1 + key - 10]);
+            highlight = order.key(locateControl(b->value[west::Map1 + key - 10]));
         } else if (mappingList() && key >= 11 && key <= 13) {
             message = "use knob 1";
         } else if (pos.slot && !shift && key >= 6 && key <= 9) {

@@ -34,6 +34,7 @@ namespace west_store {
 Project projects[2];
 static u8 staged[bytes];
 static Bank decoded[8];
+static modular::SlotOrder orders[8];
 static bool ready;
 
 // Without track-control machines, retain the same stock reset calls and
@@ -261,7 +262,7 @@ u32 locks_budget() {
     const u32 kFixedBytes = 2048, kEntryBytes = 128, kLimit = 64 * 1024;
     u32 rest = kFixedBytes;
 #ifdef OPXY_WEST_UI
-    rest += 2672;
+    rest += 2752;
 #endif
     for (const CompanionMachine* m = sdk_companion_machines; m->id; ++m) rest += kEntryBytes;
     return rest < kLimit ? kLimit - rest : 0;
@@ -433,6 +434,8 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
         if (bank.value[west::DCCut]) westVersion = 6;
         if (westVersion < 5 && (bank.value[west::SeqOrder] || bank.value[west::Rotate])) westVersion = 5;
     }
+    for (const auto& track : rack.tracks)
+        if (track.order.custom()) westVersion = 8;
     w.put(",\n    \"open-xy.west\": {\"version\": ");
     w.number(westVersion);
     w.put(", \"tracks\": \"");
@@ -444,6 +447,10 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
             if (westVersion < 6 && i == west::DCCut) continue;
             if (westVersion < 5 && (i == west::SeqOrder || i == west::Rotate)) continue;
             unsigned v=bank.encode(i);
+            w.byte(digits[v>>4]); w.byte(digits[v&15]);
+        }
+        if (westVersion >= 8) for (unsigned i=0;i<modular::SlotOrder::bytes;++i) {
+            unsigned v=track.order.encode(i);
             w.byte(digits[v>>4]); w.byte(digits[v&15]);
         }
     }
@@ -1074,9 +1081,14 @@ bool west_section(Parser& p) {
             ++digits;
         });
     });
-    const u32 stride=version==1?127:version==2?141:version==3?152:version==4?157:version==5?159:version==6?160:Bank::bytes;
-    ready=read && known && (version>=1&&version<=7) && valid && digits==16*stride;
-    for (u32 i=0;ready && i<8;++i) ready=decoded[i].decode(staged+i*stride,stride - 1 - 3 * modular::capacity);
+    const u32 payload=version==1?127:version==2?141:version==3?152:version==4?157:version==5?159:version==6?160:Bank::bytes;
+    const u32 stride=payload+(version==8 ? modular::SlotOrder::bytes : 0);
+    ready=read && known && (version>=1&&version<=8) && valid && digits==16*stride;
+    for (u32 i=0;ready && i<8;++i) {
+        orders[i]={};
+        ready=decoded[i].decode(staged+i*stride,payload - 1 - 3 * modular::capacity);
+        if (ready && version==8) ready=orders[i].decode(staged+i*stride+payload);
+    }
     return read;
 }
 #endif
@@ -1414,7 +1426,10 @@ bool apply_companion(void* project, const char* path) {
     // The return value of this function is specific to step locks.
     if (west_store::ready) {
         auto& rack=west_store::get(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
-        for (u32 i=0;i<8;++i) rack.tracks[i].publish(west_store::decoded[i]);
+        for (u32 i=0;i<8;++i) {
+            rack.tracks[i].order=west_store::orders[i];
+            rack.tracks[i].publish(west_store::decoded[i]);
+        }
     }
 #endif
     if(machines_apply)remap(static_cast<unsigned char*>(project));
