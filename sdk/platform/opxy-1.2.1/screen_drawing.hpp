@@ -6,7 +6,6 @@
 #include "retained_drawing.hpp"
 #include "screen_header.hpp"
 #ifdef OPXY_WEST_LABELS
-extern "C" bool west_detail_visible();
 extern "C" const char* west_label(unsigned track,unsigned i);
 #endif
 #include "note_activity.hpp"
@@ -146,9 +145,6 @@ template <class Machine> struct Drawing {
     // Incoming elapsed time is the dispatcher's, in Q10 seconds.
     static void frame(Object* o, i32 elapsed) {
         o->delta = elapsed;
-#ifdef OPXY_WEST_LABELS
-        if (west_detail_visible()) return;
-#endif
         Controls controls;
         if (!refresh_controls(&o->base, controls)) return;
         if (Machine::kit_controls) kit_cells(&o->base, controls);
