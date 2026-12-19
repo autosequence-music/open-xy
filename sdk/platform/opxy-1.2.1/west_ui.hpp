@@ -142,9 +142,19 @@ struct Panel {
         auto* node = screen::text_node(screen::find(&base, id));
         if (node) screen::set_text(node, value);
     }
-    void move(const char* id, int x, int y, int width = 1, int dy = 0) {
+    unsigned ink(unsigned index) {
+        char id[] = "ink0";
+        id[3] += index;
+        auto* swatch = screen::path_node(screen::find(&base, id));
+        return swatch ? swatch->fill : 0;
+    }
+    void move(const char* id, int x, int y, int width = 1, int dy = 0, unsigned fill = 0) {
         auto* path = screen::path_node(screen::find(&base, id));
         if (path) {
+            if (fill && path->fill != fill) {
+                screen::set_fill(path, fill);
+                screen::invalidate(path);
+            }
             const i32 matrix[9] = {width * 1024, dy * 1024, 0, 0, 1024, 0, x * 1024, y * 1024, 1024};
             screen::set_matrix(&path->leaf, matrix);
         }
@@ -250,38 +260,47 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
             detail.text(node("").str, visible ? name : "");
         }
         if (r < 2) detail.text(node("v").str, visible ? value.str : "");
-        if (!r) {
-            static const signed char dot[51][2] = {
-                {-8,8}, {-8,7}, {-9,6}, {-10,5}, {-10,4}, {-10,3}, {-11,2}, {-11,1}, {-11,0},
-                {-11,-1}, {-11,-2}, {-11,-3}, {-10,-4}, {-10,-5}, {-9,-6}, {-9,-6}, {-8,-7}, {-8,-8},
-                {-7,-9}, {-6,-9}, {-5,-10}, {-4,-10}, {-3,-11}, {-2,-11}, {-1,-11}, {0,-11}, {1,-11},
-                {2,-11}, {3,-11}, {4,-10}, {5,-10}, {6,-9}, {7,-9}, {8,-8}, {8,-7}, {9,-6},
-                {9,-6}, {10,-5}, {10,-4}, {11,-3}, {11,-2}, {11,-1}, {11,0}, {11,1}, {11,2},
-                {10,3}, {10,4}, {10,5}, {9,6}, {8,7}, {8,8},
-            };
-            unsigned v = b.value[id];
-            if (id == west::Factory) v = nav.preset * 100 / (west::SoundCount - 1);
-            if (id == west::Length || id == west::Rotate) v = modular::clamp(v, 0, 7) * 100 / 7;
-            if (id == west::SeqOrder) v = v <= 2 ? v * 50 : 0;
-            if (west::role(id) == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
-            unsigned step = (v + 1) >> 1;
-            bool slider = nav.pos.slot == 1 && !nav.pos.page;
-            if (!turned) detail.move(node("dial").str, visible && !slider ? x + 27 : 600, y + 49);
-            detail.move(node("dot").str, visible && !slider ? x + 27 + dot[step][0] : 600,
-                        y + 49 + dot[step][1]);
-            if (!turned) detail.move(node("rail").str, visible && slider ? x + 27 : 600, y + 27);
-            detail.move(node("slide").str, visible && slider ? x + 12 : 600, y + 66 - v * 39 / 100);
-        } else {
-            detail.move(node("ring").str, visible && !tuning ? x + 23 : 600, y + 25);
-            detail.move(node("dot").str, visible && count ? x + 23 : 600, y + 25);
+    }
+    auto shape = [&](const char* part) {
+        Label id = {};
+        id.add(part);
+        id.add(suffix);
+        return id;
+    };
+    bool present = id || tuning;
+    unsigned fill = turned ? 0 : detail.ink(dim ? 2 : unsigned(on));
+    if (!r) {
+        static const signed char dot[51][2] = {
+            {-8,8}, {-8,7}, {-9,6}, {-10,5}, {-10,4}, {-10,3}, {-11,2}, {-11,1}, {-11,0},
+            {-11,-1}, {-11,-2}, {-11,-3}, {-10,-4}, {-10,-5}, {-9,-6}, {-9,-6}, {-8,-7}, {-8,-8},
+            {-7,-9}, {-6,-9}, {-5,-10}, {-4,-10}, {-3,-11}, {-2,-11}, {-1,-11}, {0,-11}, {1,-11},
+            {2,-11}, {3,-11}, {4,-10}, {5,-10}, {6,-9}, {7,-9}, {8,-8}, {8,-7}, {9,-6},
+            {9,-6}, {10,-5}, {10,-4}, {11,-3}, {11,-2}, {11,-1}, {11,0}, {11,1}, {11,2},
+            {10,3}, {10,4}, {10,5}, {9,6}, {8,7}, {8,8},
+        };
+        unsigned v = b.value[id];
+        if (id == west::Factory) v = nav.preset * 100 / (west::SoundCount - 1);
+        if (id == west::Length || id == west::Rotate) v = modular::clamp(v, 0, 7) * 100 / 7;
+        if (id == west::SeqOrder) v = v <= 2 ? v * 50 : 0;
+        if (west::role(id) == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
+        unsigned step = (v + 1) >> 1;
+        bool slider = nav.pos.slot == 1 && !nav.pos.page;
+        if (!turned) {
+            detail.move(shape("dial").str, present && !slider ? x + 27 : 600, y + 49, 1, 0, fill);
+            detail.move(shape("rail").str, present && slider ? x + 27 : 600, y + 27, 1, 0, fill);
         }
+        detail.move(shape("dot").str, present && !slider && !dim ? x + 27 + dot[step][0] : 600,
+                    y + 49 + dot[step][1]);
+        detail.move(shape("slide").str, present && slider ? x + 12 : 600, y + 66 - v * 39 / 100, 1, 0, fill);
+    } else {
+        detail.move(shape("ring").str, id ? x + 23 : 600, y + 25, 1, 0, fill);
+        detail.move(shape("dot").str, count ? x + 23 : 600, y + 25, 1, 0, fill);
     }
     int w = r == 2 ? wave(id) : -1;
     if (w >= 0) {
-        Label a = {};
-        a.add(dim ? "dimwave" : on ? "onwave" : "offwave");
-        a.number(w);
-        detail.move(a.str, x + 46, y + 7);
+        char id[] = "wave0";
+        id[4] += w;
+        detail.move(id, x + 46, y + 7, 1, 0, fill);
     }
 }
 void graph(const Bank& b) {
@@ -402,17 +421,12 @@ __attribute__((noinline)) void caps(const Bank& b) {
     for (int k = 0; k < 4; ++k) {
         int x = 6 + 118 * k;
         unsigned id = nav.page()->cell[0][k];
-        for (int active = 0; active < 2; ++active) {
-            Label face = {}, cap = {};
-            face.add(active ? "onface" : "offface");
-            cap.add(active ? "oncap" : "offcap");
-            char suffix[] = {char('a' + k), 0};
-            face.add(suffix);
-            cap.add(suffix);
-            bool show = id && nav.mode == Navigation::Edit && active == (nav.mapping ? west::continuous(id) : nav.pos.row == west::Controls);
-            detail.move(face.str, show && !slide ? x + 27 : 600, 83);
-            detail.move(cap.str, show && slide ? x + 14 : 600, 102 - b.value[id] * 39 / 100);
-        }
+        char face[] = "facea", cap[] = "capa";
+        face[4] += k;
+        cap[3] += k;
+        bool show = id && nav.mode == Navigation::Edit && (!nav.mapping || west::continuous(id));
+        detail.move(face, show && !slide ? x + 27 : 600, 83);
+        detail.move(cap, show && slide ? x + 14 : 600, 102 - b.value[id] * 39 / 100);
     }
 }
 void overlays(const Bank& b) {
@@ -422,10 +436,6 @@ void overlays(const Bank& b) {
     detail.text("load", !factory    ? ""
                         : nav.armed ? "press again to replace this rack"
                                     : "turn to browse  /  click to load");
-    // Older West display assets still contain the half-screen picker.
-    detail.move("assignbg", 600, 114);
-    detail.text("prompt", "");
-    for (char id[] = "dest0"; id[4] < '4'; ++id[4]) detail.text(id, "");
 }
 __attribute__((noinline)) void animate(bool force) {
     using namespace west;
@@ -503,19 +513,7 @@ __attribute__((noinline)) void refresh(const Bank& b) {
                         : nav.pos.row == 2               ? "outputs"
                                                          : "controls");
     detail.move("row", 403, 8 + 7 * (nav.mapping ? 0 : nav.pos.row));
-    for (int i = 0; i < 9; i++) {
-        Label a = {}, d = {};
-        a.add("onwave");
-        d.add("offwave");
-        a.number(i);
-        d.number(i);
-        detail.move(a.str, 600, 0);
-        detail.move(d.str, 600, 0);
-        Label dim = {};
-        dim.add("dimwave");
-        dim.number(i);
-        detail.move(dim.str, 600, 0);
-    }
+    for (char wave[] = "wave0"; wave[4] <= '8'; ++wave[4]) detail.move(wave, 600, 0);
     graph(b);
     for (unsigned r = 0; r < 3; ++r)
         for (unsigned k = 0; k < 4; ++k)
