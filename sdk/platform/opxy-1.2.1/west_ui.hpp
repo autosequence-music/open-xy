@@ -161,6 +161,12 @@ struct Panel {
     }
 };
 Panel list, detail;
+// After the first successful load, the opaque module screen completely
+// covers the macro page. Keep stock selection and other overlays running.
+extern "C" bool west_detail_visible() {
+    return nav.pos.slot && detail.base.svg && !nav.loading && !nav.overview() &&
+           !nav.menu(shift_held()) && selected() && nav.pos.slot;
+}
 int wave(unsigned id) {
     using namespace west;
     switch (id) {
