@@ -114,7 +114,14 @@ u32 deserialize(void* project, const char* path) {
 
 const u32 kPathBytes = 256;
 const u32 kTextBytes = 1024;  // the writer streams through it (Writer)
+#ifdef OPXY_WEST_UI
+// Keep independent reader and writer scratch while saving 6 KiB for West.
+// The canonical part marker and binding fit in the first KiB. The parser
+// and file measurement stream the remainder, including tokens across reads.
+const u32 kChunkBytes = 1024;
+#else
 const u32 kChunkBytes = 4096;
+#endif
 // The players' part (song@players.oxy), which only this firmware's readers open: what a build's players
 // at their declared rooms, every kept copy and every track can take (tooling/machines.py
 // check_players_part refuses a collection that could need more).
