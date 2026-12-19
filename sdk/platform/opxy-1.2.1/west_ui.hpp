@@ -86,7 +86,7 @@ void turn(u32 knob, const i32* event) {
             int d = modular::clamp(event[1], -100, 100);
             // Use the stock continuous editor with the same speed profile as
             // instrument controls. Lists and switches still use plain detents.
-            if (nav.mode == Navigation::Edit && !nav.factory() && !nav.overview()) {
+            if (nav.mode == Navigation::Edit && !nav.loading && !nav.factory() && !nav.overview()) {
                 unsigned id = nav.page()->cell[0][knob];
                 if (west::continuous(id))
                     d = motion(edit.value[id], event, 100);
@@ -394,31 +394,10 @@ void overlays(const Bank& b) {
     detail.text("load", !factory    ? ""
                         : nav.armed ? "press again to replace this rack"
                                     : "turn to browse  /  click to load");
-    detail.move("assignbg", nav.loading ? 6 : 600, 114);
-    Label prompt = {};
-    if (nav.loading) {
-        prompt.add(nav.confirm ? "click again to unplug and replace" : "load");
-        if (!nav.confirm && nav.banks() > 1) {
-            prompt.add("  ");
-            prompt.number(nav.loading);
-            prompt.add("/");
-            prompt.number(nav.banks());
-            prompt.add("    turn knob 1 to browse");
-        }
-    }
-    detail.text("prompt", prompt.str);
-    for (int i = 0; i < 4; ++i) {
-        char id[] = "dest0";
-        id[4] += i;
-        Label dest = {};
-        if (nav.loading) {
-            unsigned choice = (nav.loading - 1) * 4 + i;
-            auto list = nav.options();
-            if (choice < list.count) dest.add(list.items[choice].name);
-            else if (nav.replacing && choice == list.banks() * 4) dest.add("original");
-        }
-        detail.text(id, dest.str);
-    }
+    // Older West display assets still contain the half-screen picker.
+    detail.move("assignbg", 600, 114);
+    detail.text("prompt", "");
+    for (char id[] = "dest0"; id[4] < '4'; ++id[4]) detail.text(id, "");
 }
 __attribute__((noinline)) void animate(bool force) {
     using namespace west;
@@ -516,19 +495,29 @@ __attribute__((noinline)) void refresh(const Bank& b) {
     popup(b);
     overlays(b);
 }
-__attribute__((noinline)) void cables(const Bank& b, bool show) {
-    unsigned focus = b.count ? modular::clamp(nav.cursor, 0, b.count - 1) : 0,
-             first = focus > 4 ? focus - 4 : 0;
-    list.move("rowbar", show && b.count ? 6 : 600, 47 + 33 * (focus - first));
+// Both pickers reuse the cable overview's five full-width rows.
+__attribute__((noinline)) void rows(const Bank& b, bool show) {
+    const bool loading = show && nav.loading;
+    unsigned count = loading ? nav.rows() : b.count;
+    unsigned focus = loading ? nav.loading - 1 : count ? modular::clamp(nav.cursor, 0, count - 1) : 0;
+    unsigned first = loading ? modular::clamp(int(focus) - 2, 0, count > 5 ? count - 5 : 0)
+                             : focus > 4 ? focus - 4 : 0;
+    list.move("rowbar", show && count ? 6 : 600, 47 + 33 * (focus - first));
     if (show) {
         list.move("selected", 600, 0);
         Label title = {};
-        title.add("M4   cables     ");
-        title.number(b.count ? focus + 1 : 0);
+        if (loading) {
+            title.add("load ");
+            title.number(track_state().order.key(west::baseSlot(nav.pos.slot)) % 10);
+            title.add("   /   ");
+            title.add(nav.selector() == west::Effect && !nav.replacing ? "effects" : west::module(b, nav.pos.slot));
+            title.add("    ");
+        } else title.add("M4   cables     ");
+        title.number(count ? focus + 1 : 0);
         title.add(" / ");
-        title.number(b.count);
+        title.number(count);
         list.text("heading", title.str);
-        list.text("hint", "1 source   2 dest");
+        list.text("hint", !loading ? "1 source   2 dest" : nav.confirm ? "click to unplug" : "turn + click 1");
         for (unsigned i = 0; i < 10; ++i) {
             char id[] = "item0";
             id[4] += i;
@@ -537,8 +526,23 @@ __attribute__((noinline)) void cables(const Bank& b, bool show) {
     }
     for (unsigned j = 0; j < 5; ++j) {
         Label a = {}, d = {}, amount = {};
-        bool visible = show && first + j < b.count;
-        if (visible) {
+        unsigned index = first + j;
+        bool visible = show && index < count;
+        if (visible && loading) {
+            auto options = nav.options();
+            bool restore = index == options.count;
+            a.add(restore ? "original" : options.items[index].name);
+            if (nav.confirm && focus == index) d.add("confirm");
+            else if (restore) d.add(west::West::name(nav.replacing));
+            else if (options.items == west::generators) {
+                static const char* const descriptions[] = {
+                    "rise / fall", "phase pair", "voltage select", "4 steps",
+                    "smooth scan", "ping-pong", "loop scan", "pulse widths"
+                };
+                d.add(descriptions[index]);
+            }
+            if (index == nav.currentChoice(b)) amount.add("now");
+        } else if (visible) {
             const auto& c = b.cables[first + j];
             a.number(track_state().order.key(west::baseSlot(nav.locate(c.from).slot)) % 10);
             a.add("   ");
@@ -559,7 +563,7 @@ __attribute__((noinline)) void cables(const Bank& b, bool show) {
         cell("from", a.str);
         cell("to", d.str);
         cell("depth", amount.str);
-        cell("arrow", visible ? "->" : "");
+        cell("arrow", visible && !loading ? "->" : "");
     }
 }
 } // namespace
@@ -571,16 +575,16 @@ void frame() {
     static u32 prior = 0xffffffffu;
     static modular::SlotOrder priorOrder;
     static bool showing;
-    if (!nav.mapping && nav.overview() && !nav.menu(shift)) {
+    if (!nav.mapping && (nav.loading || nav.overview()) && !nav.menu(shift)) {
         if (!list.load("westlist.svg")) return;
-        if (redraw || !showing) cables(track_state().read(), true);
+        if (redraw || !showing) rows(track_state().read(), true);
         showing = true;
         redraw = false;
         prior = 0xffffffffu;
         screen::draw(&list.base);
     } else if (nav.menu(shift)) {
         if (!list.load("westlist.svg")) return;
-        if (showing || prior == 0xffffffffu) cables(track_state().read(), false);
+        if (showing || prior == 0xffffffffu) rows(track_state().read(), false);
         showing = false;
         const Bank& currentBank = track_state().read();
         u32 types = currentBank.value[west::TypeB] * 256 + currentBank.value[west::TypeD];
@@ -625,6 +629,8 @@ void frame() {
             heading.add("     M");
             heading.number(nav.pos.page + 1);
             heading.add(" back");
+        } else if (nav.mode == Navigation::Edit) {
+            heading.add("    click knob 1 to open");
         }
         unsigned current = nav.selection(order) - 1;
         list.move("selected", current < 5 ? 6 : 250, 47 + 33 * (current % 5));
@@ -634,7 +640,9 @@ void frame() {
                           : nav.mapping ? "M1 cancel"
                           : nav.mode == Navigation::Choose
                               ? (nav.target() == 2 ? "select source" : "destination")
-                          : nav.mode == Navigation::Edit ? "2 swap   3 load"
+                          : nav.mode == Navigation::Edit ? (order.module(current + 1) == 5 ? "2 swap   fixed"
+                                                           : order.module(current + 1) == 10 ? "2 swap   3 fx"
+                                                                                           : "2 swap   3 load")
                           : nav.pos.slot ? "same key to exit"
                                          : "select module");
         screen::draw(&list.base);

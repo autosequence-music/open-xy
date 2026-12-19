@@ -35,14 +35,25 @@ struct Navigation : west::PanelState {
         if (replacing) return {west::generators, west::ModelCount};
         return west::choices(selector());
     }
-    unsigned banks() const { return options().banks() + (replacing ? 1 : 0); }
+    // One-based row so zero still means the picker is closed.
+    unsigned rows() const { return options().count + (replacing ? 1 : 0); }
+    unsigned currentChoice(const west::Bank& b) const {
+        if (replacing && pos.slot < west::FirstExtra) return options().count;
+        unsigned id = replacing ? west::generatorParam(pos.slot) : selector();
+        return id == west::Effect ? unsigned(west::effect(b.value[id])) : unsigned(west::model(b.value[id]));
+    }
+    void browse(const west::Bank& b) {
+        confirm = 0;
+        loading = replacing && pos.slot < west::FirstExtra ? 1 : currentChoice(b) + 1;
+        message = nullptr;
+    }
     bool overview() const { return pos.slot == 10 && pos.page == 3 && mode == Edit; }
     bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
     bool turn(west::Bank& b, unsigned k, int d) {
         if (loading) {
             if (!k && d) {
                 confirm = 0;
-                loading = modular::clamp(int(loading) + (d > 0 ? 1 : -1), 1, banks());
+                loading = modular::clamp(int(loading) + d, 1, rows());
             }
             return false;
         }
@@ -70,10 +81,11 @@ struct Navigation : west::PanelState {
             return false;
         }
         if (loading) {
-            unsigned choice = (loading - 1) * 4 + k;
+            if (k) return false;
+            unsigned choice = loading - 1;
             auto list = options();
             if (replacing) {
-                bool restore = choice == list.banks() * 4;
+                bool restore = choice == list.count;
                 if (!restore && choice >= list.count) return false;
                 if (restore != (pos.slot < west::FirstExtra) && confirm != choice + 1) {
                     confirm = choice + 1;
@@ -119,8 +131,7 @@ struct Navigation : west::PanelState {
         }
         if (mode == Edit && !k && options().count
             && !page()->cell[pos.row][k]) {
-            loading = 1;
-            message = "load";
+            browse(b);
             return false;
         }
         return press(b, k);
@@ -189,7 +200,7 @@ struct Navigation : west::PanelState {
                 pos = {current, pg, focus(west::West::page(current, pg))};
                 highlight = 0;
                 armed = false;
-                loading = 1;
+                browse(*b);
                 chosen = true;
             }
             swallowed[key] = true;
