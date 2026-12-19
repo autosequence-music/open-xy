@@ -447,7 +447,10 @@ __attribute__((noinline)) void refresh(const Bank& b) {
     title.add("  ");
     title.add(west::module(b, nav.pos.slot));
     title.add(" / ");
-    title.add(!nav.pos.page && west::stepped(b, nav.pos.slot) ? "voltages" : nav.page()->title);
+    if (!nav.pos.page && west::stepped(b, nav.pos.slot)) {
+        auto type = west::model(b.value[nav.pos.slot == 2 ? west::TypeB : west::TypeD]);
+        title.add(type == west::Gates ? "widths" : "voltages");
+    } else title.add(nav.page()->title);
     pg.add("M");
     pg.number(1 + nav.pos.page);
     detail.text("title", title.str);
