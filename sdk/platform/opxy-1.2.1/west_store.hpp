@@ -64,5 +64,6 @@ inline const Bank& audio(u32 track, const Bank& fallback) {
     return track < 8 && received[track].revision ? received[track].read() : fallback;
 }
 enum { bytes = 8 * Bank::bytes };
-static_assert(bytes * 2 + 96 < 2624, "companion reservation");
+// Prefix plus closing quote and brace fit in 64 bytes.
+static_assert(bytes * 2 + 64 <= 2624, "companion reservation");
 } // namespace west_store

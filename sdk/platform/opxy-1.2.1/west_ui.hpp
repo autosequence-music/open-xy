@@ -216,7 +216,8 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
                                             {11, 3},  {10, 6},  {8, 8}};
             unsigned v = b.value[id];
             if (id == west::Factory) v = nav.preset * 100 / (west::SoundCount - 1);
-            if (id == west::Length) v = modular::clamp(v, 0, 7) * 100 / 7;
+            if (id == west::Length || id == west::Rotate) v = modular::clamp(v, 0, 7) * 100 / 7;
+            if (id == west::SeqOrder) v = v <= 2 ? v * 50 : 0;
             if (id == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
             unsigned step = (v + 2) / 5;
             bool slider = nav.pos.slot == 1 && !nav.pos.page;
