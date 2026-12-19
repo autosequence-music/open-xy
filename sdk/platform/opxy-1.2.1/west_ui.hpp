@@ -482,8 +482,8 @@ __attribute__((noinline)) void animate(bool force) {
         Label id = {};
         id.add("trace");
         id.number(j);
-        int y = scope ? 194 - (int(values[84 + j]) - 128) / 8 : 194;
-        int next = scope ? 194 - (int(values[85 + j]) - 128) / 8 : 194;
+        int y = scope ? 194 - (int(values[west::ScopeStart + j]) - 128) / 8 : 194;
+        int next = scope ? 194 - (int(values[west::ScopeStart + 1 + j]) - 128) / 8 : 194;
         detail.move(id.str, scope ? 7 + 15 * j : 600, y, 15, next - y);
     }
 }

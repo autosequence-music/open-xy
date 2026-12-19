@@ -7,9 +7,10 @@ namespace west_store {
 namespace wire = opxy_transport::telemetry;
 Track received[8];
 volatile u32 ack[8];
-volatile u8 capture[8][116], display[8][116];
+volatile u8 capture[8][west::MeterBytes], display[8][west::MeterBytes];
 u32 muteTrack, muteCable;
-static_assert(west::Ports <= 84, "meter capacity");
+constexpr unsigned meterWords = west::MeterBytes / 4;
+static_assert(meterWords <= wire::fragment_words, "one packet per meter frame");
 const u32 tag = 0x57455354; // WEST
 const u32 words = (Bank::bytes + 3) / 4;
 static_assert(words <= wire::fragment_words, "one packet per rack");
@@ -87,9 +88,9 @@ inline void scope_service(u32 now) {
         unsigned t = (next + n) & 7;
         volatile u8* src = capture[t];
         if (sent[t] == src[0]) continue;
-        u32 data[29];
+        u32 data[meterWords];
         u32 token = wire::xy_enter(nullptr);
-        for (unsigned i = 0; i < 29; ++i) {
+        for (unsigned i = 0; i < meterWords; ++i) {
             volatile u8* q = src + 4 * i;
             data[i] = q[0] | (u32(q[1]) << 8) | (u32(q[2]) << 16) | (u32(q[3]) << 24);
         }
@@ -97,7 +98,7 @@ inline void scope_service(u32 now) {
         wire::xy_leave(nullptr, token);
         if (!++serial) ++serial;
         wire::Header h = {
-            wire::Kind::Snapshot, wire::Mode::Persistent, {engine(), u8(t), 1}, serial, meterTag, 29, 0, 29};
+            wire::Kind::Snapshot, wire::Mode::Persistent, {engine(), u8(t), 1}, serial, meterTag, meterWords, 0, meterWords};
         wire::Packet packet;
         wire::XYQueue queue;
         if (wire::encode(h, data, packet)) wire::try_send(queue, packet);
@@ -106,10 +107,10 @@ inline void scope_service(u32 now) {
     }
 }
 inline void scope_receive(const wire::Header& h, const u8* bytes) {
-    if (h.key.track >= 8 || h.kind != wire::Kind::Snapshot || h.total != 29 || h.offset || h.count != 29)
+    if (h.key.track >= 8 || h.kind != wire::Kind::Snapshot || h.total != meterWords || h.offset || h.count != meterWords)
         return;
     volatile u8* dest = display[h.key.track];
-    for (unsigned i = 0; i < 116; ++i)
+    for (unsigned i = 0; i < west::MeterBytes; ++i)
         dest[i] = bytes[wire::header_bytes + i];
 }
 inline bool matches(const wire::Header& h) {

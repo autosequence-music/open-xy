@@ -57,7 +57,7 @@ static inline Project& get(u32 id) {
 }
 extern volatile u32 songTick;
 extern Track received[8];
-extern volatile u8 capture[8][116], display[8][116];
+extern volatile u8 capture[8][west::MeterBytes], display[8][west::MeterBytes];
 inline volatile u8* meters(u32 t) {
     return t < 8 ? capture[t] : nullptr;
 }
