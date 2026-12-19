@@ -426,9 +426,9 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     // Stock can pass its normalized save copy rather than the live project.
     auto* source=west_store::find(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
     auto& rack=source?*source:west_store::get(west_store::current());
-    static_assert(west::Bank::bytes == 215, "West v11 layout");
+    static_assert(west::Bank::bytes == 215, "West rack layout");
     w.put(",\n    \"open-xy.west\": {\"version\": ");
-    w.number(11);
+    w.number(west::West::rackVersion);
     w.put(", \"tracks\": \"");
     const char digits[]="0123456789abcdef";
     for (const auto& track:rack.tracks) {
@@ -1070,7 +1070,7 @@ bool west_section(Parser& p) {
         });
     });
     const u32 stride = Bank::bytes + modular::SlotOrder::bytes;
-    ready = read && known && version == 11 && valid && digits == 16 * stride;
+    ready = read && known && version == west::West::rackVersion && valid && digits == 16 * stride;
     for (u32 i = 0; ready && i < 8; ++i) {
         const u8* data = staged + i * stride;
         ready = decoded[i].decode(data) && orders[i].decode(data + Bank::bytes);
