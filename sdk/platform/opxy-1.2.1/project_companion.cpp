@@ -419,20 +419,22 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     auto* source=west_store::find(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
     auto& rack=source?*source:west_store::get(west_store::current());
     // Continue writing v4 when the project only uses v4 controls.
-    static_assert(west::SeqOrder == 84 && west::Bank::bytes == 159, "West v5 layout");
-    bool extended = false;
+    static_assert(west::SeqOrder == 84 && west::DCCut == 86 && west::Bank::bytes == 160, "West v6 layout");
+    unsigned westVersion = 4;
     for (const auto& track : rack.tracks) {
         const auto& bank = track.read();
-        if (bank.value[west::SeqOrder] || bank.value[west::Rotate]) extended = true;
+        if (bank.value[west::DCCut]) { westVersion = 6; break; }
+        if (bank.value[west::SeqOrder] || bank.value[west::Rotate]) westVersion = 5;
     }
     w.put(",\n    \"open-xy.west\": {\"version\": ");
-    w.number(extended ? 5 : 4);
+    w.number(westVersion);
     w.put(", \"tracks\": \"");
     const char digits[]="0123456789abcdef";
     for (const auto& track:rack.tracks) {
         const auto& bank=track.read();
         for (u32 i=0;i<west::Bank::bytes;++i) {
-            if (!extended && (i == west::SeqOrder || i == west::Rotate)) continue;
+            if (westVersion < 6 && i == west::DCCut) continue;
+            if (westVersion < 5 && (i == west::SeqOrder || i == west::Rotate)) continue;
             unsigned v=bank.encode(i);
             w.byte(digits[v>>4]); w.byte(digits[v&15]);
         }
@@ -1064,8 +1066,8 @@ bool west_section(Parser& p) {
             ++digits;
         });
     });
-    const u32 stride=version==1?127:version==2?141:version==3?152:version==4?157:Bank::bytes;
-    ready=read && known && (version>=1&&version<=5) && valid && digits==16*stride;
+    const u32 stride=version==1?127:version==2?141:version==3?152:version==4?157:version==5?159:Bank::bytes;
+    ready=read && known && (version>=1&&version<=6) && valid && digits==16*stride;
     for (u32 i=0;ready && i<8;++i) ready=decoded[i].decode(staged+i*stride,stride - 1 - 3 * modular::capacity);
     return read;
 }
