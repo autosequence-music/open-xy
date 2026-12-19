@@ -6,9 +6,13 @@ struct Navigation : west::PanelState {
     bool chosen, armed;
     unsigned loading;
     unsigned preset, cursor, highlight, mapping;
-    unsigned moving;
+    unsigned moving, replacing, confirm;
+    void dismiss() {
+        loading = replacing = confirm = 0;
+        message = nullptr;
+    }
     unsigned selection(const modular::SlotOrder& order = {}) const {
-        return highlight ? highlight : pos.slot ? order.key(pos.slot) : 1;
+        return highlight ? highlight : pos.slot ? order.key(west::baseSlot(pos.slot)) : 1;
     }
     void scroll(int d, const modular::SlotOrder& order = {}) {
         highlight = modular::clamp(int(selection(order)) + d, 1, 10);
@@ -27,12 +31,19 @@ struct Navigation : west::PanelState {
         return true;
     }
     unsigned selector() const { return pos.slot ? page()->cell[0][0] : 0; }
-    modular::ModelList options() const { return west::choices(selector()); }
+    modular::ModelList options() const {
+        if (replacing) return {west::generators, west::ModelCount};
+        return west::choices(selector());
+    }
+    unsigned banks() const { return options().banks() + (replacing ? 1 : 0); }
     bool overview() const { return pos.slot == 10 && pos.page == 3 && mode == Edit; }
     bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
     bool turn(west::Bank& b, unsigned k, int d) {
         if (loading) {
-            if (!k && d) loading = modular::clamp(int(loading) + (d > 0 ? 1 : -1), 1, options().banks());
+            if (!k && d) {
+                confirm = 0;
+                loading = modular::clamp(int(loading) + (d > 0 ? 1 : -1), 1, banks());
+            }
             return false;
         }
         if (mapping || audition) return false;
@@ -61,6 +72,21 @@ struct Navigation : west::PanelState {
         if (loading) {
             unsigned choice = (loading - 1) * 4 + k;
             auto list = options();
+            if (replacing) {
+                bool restore = choice == list.banks() * 4;
+                if (!restore && choice >= list.count) return false;
+                if (restore != (pos.slot < west::FirstExtra) && confirm != choice + 1) {
+                    confirm = choice + 1;
+                    return false;
+                }
+                unsigned base = replacing;
+                bool changed = west::replace(b, base, restore, restore ? 0 : list.items[choice].value);
+                dismiss();
+                unsigned next = west::activeSlot(b.value, base);
+                pos = {next, 0, focus(west::West::page(next, 0))};
+                message = changed ? "loaded" : nullptr;
+                return changed;
+            }
             if (choice >= list.count) return false;
             loading = 0;
             west::West::set(b, selector(), list.items[choice].value);
@@ -103,19 +129,19 @@ struct Navigation : west::PanelState {
     void leave() {
         west::PanelState::leave();
         chosen = armed = false;
-        loading = 0;
+        dismiss();
         mapping = highlight = moving = 0;
     }
     bool ownsPage(unsigned stockPage) const { return pos.slot != 0 || stockPage == 0; }
     bool menu(bool shift) const { return mappingList() || mode == Choose || (shift && !chosen); }
 
     static unsigned locateControl(unsigned id) {
-        for (unsigned s = 1; s <= 10; ++s)
+        for (unsigned s = 1; s <= west::LastExtra; ++s)
             for (unsigned p = 0; p < 4; ++p) {
                 auto pg = west::West::page(s, p);
                 if (!pg) break;
                 for (unsigned k = 0; k < 4; ++k)
-                    if (pg->cell[0][k] == id) return s;
+                    if (id && pg->cell[0][k] == id) return west::baseSlot(s);
             }
         return 1;
     }
@@ -151,6 +177,24 @@ struct Navigation : west::PanelState {
             swallowed[key] = true;
             return true;
         }
+        if (shift && !chosen && !moving && !mapping && mode == Edit && key == 12) {
+            unsigned base = order.module(selection(order));
+            unsigned current = west::activeSlot(b->value, base);
+            dismiss();
+            if (base == 5) {
+                message = "fixed oscillator";
+            } else {
+                replacing = west::instance(base) ? base : 0;
+                unsigned pg = replacing ? 0 : 1;
+                pos = {current, pg, focus(west::West::page(current, pg))};
+                highlight = 0;
+                armed = false;
+                loading = 1;
+                chosen = true;
+            }
+            swallowed[key] = true;
+            return true;
+        }
         if (moving && number) {
             dirty = moving != number;
             order.exchange(moving, number);
@@ -163,8 +207,8 @@ struct Navigation : west::PanelState {
         if ((shift || mode == Choose || mappingList()) && number) {
             highlight = 0;
             armed = false;
-            loading = 0;
-            select(order.module(number));
+            dismiss();
+            select(west::activeSlot(b->value, order.module(number)));
             chosen = shift;
         } else if (!shift && mapping && key >= 6 && key <= 9 &&
                    (!pos.slot || pos.page == key - 6)) {
@@ -177,8 +221,7 @@ struct Navigation : west::PanelState {
         } else if (pos.slot && !shift && key >= 6 && key <= 9) {
             armed = false;
             if (loading) {
-                loading = 0;
-                message = nullptr;
+                dismiss();
             } else
                 mkey(key - 6);
             if (overview()) cursor = 0;

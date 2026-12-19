@@ -262,7 +262,7 @@ u32 locks_budget() {
     const u32 kFixedBytes = 2048, kEntryBytes = 128, kLimit = 64 * 1024;
     u32 rest = kFixedBytes;
 #ifdef OPXY_WEST_UI
-    rest += 2752;
+    rest += 3536;
 #endif
     for (const CompanionMachine* m = sdk_companion_machines; m->id; ++m) rest += kEntryBytes;
     return rest < kLimit ? kLimit - rest : 0;
@@ -420,11 +420,11 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     auto* source=west_store::find(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
     auto& rack=source?*source:west_store::get(west_store::current());
     // Continue writing v4 when the project only uses v4 controls.
-    static_assert(west::SeqOrder == 84 && west::DCCut == 86 && west::Effect == 87 && west::Bank::bytes == 163, "West v7 layout");
+    static_assert(west::SeqOrder == 84 && west::DCCut == 86 && west::Effect == 87 && west::Expansion == 90 && west::Bank::bytes == 212, "West v9 layout");
     unsigned westVersion = 4;
     for (const auto& track : rack.tracks) {
         const auto& bank = track.read();
-        for (unsigned id = west::Effect; id < west::Params; ++id)
+        for (unsigned id = west::Effect; id < west::Expansion; ++id)
             if (bank.value[id] != west::West::param(id).initial) westVersion = 7;
         for (unsigned i = 0; i < bank.count; ++i)
             if (bank.cables[i].to >= west::FxRateIn) westVersion = 7;
@@ -436,6 +436,8 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     }
     for (const auto& track : rack.tracks)
         if (track.order.custom()) westVersion = 8;
+    for (const auto& track : rack.tracks)
+        if (track.read().value[west::Expansion]) westVersion = 9;
     w.put(",\n    \"open-xy.west\": {\"version\": ");
     w.number(westVersion);
     w.put(", \"tracks\": \"");
@@ -443,6 +445,7 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     for (const auto& track:rack.tracks) {
         const auto& bank=track.read();
         for (u32 i=0;i<west::Bank::bytes;++i) {
+            if (westVersion < 9 && i >= west::Expansion && i < west::Params) continue;
             if (westVersion < 7 && i >= west::Effect && i < west::Params) continue;
             if (westVersion < 6 && i == west::DCCut) continue;
             if (westVersion < 5 && (i == west::SeqOrder || i == west::Rotate)) continue;
@@ -1081,13 +1084,13 @@ bool west_section(Parser& p) {
             ++digits;
         });
     });
-    const u32 payload=version==1?127:version==2?141:version==3?152:version==4?157:version==5?159:version==6?160:Bank::bytes;
-    const u32 stride=payload+(version==8 ? modular::SlotOrder::bytes : 0);
-    ready=read && known && (version>=1&&version<=8) && valid && digits==16*stride;
+    const u32 payload=version==1?127:version==2?141:version==3?152:version==4?157:version==5?159:version==6?160:version<=8?163:Bank::bytes;
+    const u32 stride=payload+(version>=8 ? modular::SlotOrder::bytes : 0);
+    ready=read && known && (version>=1&&version<=9) && valid && digits==16*stride;
     for (u32 i=0;ready && i<8;++i) {
         orders[i]={};
         ready=decoded[i].decode(staged+i*stride,payload - 1 - 3 * modular::capacity);
-        if (ready && version==8) ready=orders[i].decode(staged+i*stride+payload);
+        if (ready && version>=8) ready=orders[i].decode(staged+i*stride+payload);
     }
     return read;
 }

@@ -7,9 +7,9 @@ namespace west_store {
 namespace wire = opxy_transport::telemetry;
 Track received[8];
 volatile u32 ack[8];
-volatile u8 capture[8][100], display[8][100];
+volatile u8 capture[8][116], display[8][116];
 u32 muteTrack, muteCable;
-static_assert(west::Ports <= 67, "meter capacity");
+static_assert(west::Ports <= 83, "meter capacity");
 const u32 tag = 0x57455354; // WEST
 const u32 words = (Bank::bytes + 3) / 4;
 static_assert(words <= wire::fragment_words, "one packet per rack");
@@ -49,6 +49,11 @@ inline void send_clock(const Project& project) {
     if (byte(kPlaying) || byte(kPlaying + 1)) {
         for (auto& track : project.tracks) {
             const auto* p = track.read().value;
+            if (p[west::Expansion]) {
+                for (unsigned i = 0; i < west::ExtraCount; ++i)
+                    if ((p[west::Expansion] & (1u << i)) && p[west::Extra + i * 8 + 7] >= 50) active = true;
+                if (active) break;
+            }
             if (p[west::PhaseB] >= 50 || p[west::PhaseD] >= 50 ||
                 p[west::PhaseSeq] >= 50 || p[west::PhaseEnv] >= 50) {
                 active = true;
@@ -81,18 +86,18 @@ inline void scope_service(u32 now) {
     for (unsigned n = 0; n < 8; ++n) {
         unsigned t = (next + n) & 7;
         volatile u8* src = capture[t];
-        if (sent[t] == src[67]) continue;
-        u32 data[25];
+        if (sent[t] == src[83]) continue;
+        u32 data[29];
         u32 token = wire::xy_enter(nullptr);
-        for (unsigned i = 0; i < 25; ++i) {
+        for (unsigned i = 0; i < 29; ++i) {
             volatile u8* q = src + 4 * i;
             data[i] = q[0] | (u32(q[1]) << 8) | (u32(q[2]) << 16) | (u32(q[3]) << 24);
         }
-        sent[t] = src[67];
+        sent[t] = src[83];
         wire::xy_leave(nullptr, token);
         if (!++serial) ++serial;
         wire::Header h = {
-            wire::Kind::Snapshot, wire::Mode::Persistent, {engine(), u8(t), 1}, serial, meterTag, 25, 0, 25};
+            wire::Kind::Snapshot, wire::Mode::Persistent, {engine(), u8(t), 1}, serial, meterTag, 29, 0, 29};
         wire::Packet packet;
         wire::XYQueue queue;
         if (wire::encode(h, data, packet)) wire::try_send(queue, packet);
@@ -101,10 +106,10 @@ inline void scope_service(u32 now) {
     }
 }
 inline void scope_receive(const wire::Header& h, const u8* bytes) {
-    if (h.key.track >= 8 || h.kind != wire::Kind::Snapshot || h.total != 25 || h.offset || h.count != 25)
+    if (h.key.track >= 8 || h.kind != wire::Kind::Snapshot || h.total != 29 || h.offset || h.count != 29)
         return;
     volatile u8* dest = display[h.key.track];
-    for (unsigned i = 0; i < 100; ++i)
+    for (unsigned i = 0; i < 116; ++i)
         dest[i] = bytes[wire::header_bytes + i];
 }
 inline bool matches(const wire::Header& h) {

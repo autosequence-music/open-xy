@@ -238,7 +238,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
             if (id == west::Factory) v = nav.preset * 100 / (west::SoundCount - 1);
             if (id == west::Length || id == west::Rotate) v = modular::clamp(v, 0, 7) * 100 / 7;
             if (id == west::SeqOrder) v = v <= 2 ? v * 50 : 0;
-            if (id == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
+            if (west::role(id) == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
             unsigned step = (v + 2) / 5;
             bool slider = nav.pos.slot == 1 && !nav.pos.page;
             detail.move(node("dial").str, visible && !slider ? x + 27 : 600, y + 49);
@@ -343,7 +343,7 @@ __attribute__((noinline)) void popup(const Bank& b) {
                 const auto& c = b.cables[nav.link(b, first + j)];
                 amount = c.amount;
                 unsigned peer = nav.peer(c);
-                dest.number(track_state().order.key(nav.locate(peer).slot) % 10);
+                dest.number(track_state().order.key(west::baseSlot(nav.locate(peer).slot)) % 10);
                 dest.add(" ");
                 dest.add(west::portName(b, peer));
                 if (c.amount >= 0) level.add("+");
@@ -397,12 +397,12 @@ void overlays(const Bank& b) {
     detail.move("assignbg", nav.loading ? 6 : 600, 114);
     Label prompt = {};
     if (nav.loading) {
-        prompt.add("load");
-        if (nav.options().banks() > 1) {
+        prompt.add(nav.confirm ? "click again to unplug and replace" : "load");
+        if (!nav.confirm && nav.banks() > 1) {
             prompt.add("  ");
             prompt.number(nav.loading);
             prompt.add("/");
-            prompt.number(nav.options().banks());
+            prompt.number(nav.banks());
             prompt.add("    turn knob 1 to browse");
         }
     }
@@ -415,6 +415,7 @@ void overlays(const Bank& b) {
             unsigned choice = (nav.loading - 1) * 4 + i;
             auto list = nav.options();
             if (choice < list.count) dest.add(list.items[choice].name);
+            else if (nav.replacing && choice == list.banks() * 4) dest.add("original");
         }
         detail.text(id, dest.str);
     }
@@ -424,7 +425,7 @@ __attribute__((noinline)) void animate(bool force) {
     static unsigned last, quiet;
     unsigned track = byte(kSelectedTrack);
     volatile u8* values = west_store::display[track];
-    unsigned serial = values[67];
+    unsigned serial = values[83];
     bool changed = serial != last;
     last = serial;
     if (changed)
@@ -464,20 +465,20 @@ __attribute__((noinline)) void animate(bool force) {
         Label id = {};
         id.add("trace");
         id.number(j);
-        int y = scope ? 194 - (int(values[68 + j]) - 128) / 8 : 194;
-        int next = scope ? 194 - (int(values[65 + j]) - 128) / 8 : 194;
+        int y = scope ? 194 - (int(values[84 + j]) - 128) / 8 : 194;
+        int next = scope ? 194 - (int(values[85 + j]) - 128) / 8 : 194;
         detail.move(id.str, scope ? 7 + 15 * j : 600, y, 15, next - y);
     }
 }
 
 __attribute__((noinline)) void refresh(const Bank& b) {
     Label title = {}, pg = {};
-    title.number(track_state().order.key(nav.pos.slot) % 10);
+    title.number(track_state().order.key(west::baseSlot(nav.pos.slot)) % 10);
     title.add("  ");
     title.add(west::module(b, nav.pos.slot));
     title.add(" / ");
     if (!nav.pos.page && west::stepped(b, nav.pos.slot)) {
-        auto type = west::model(b.value[nav.pos.slot == 2 ? west::TypeB : west::TypeD]);
+        auto type = west::model(b.value[west::generatorParam(nav.pos.slot)]);
         title.add(type == west::Gates ? "widths" : "voltages");
     } else title.add(nav.page()->title);
     pg.add("M");
@@ -539,10 +540,10 @@ __attribute__((noinline)) void cables(const Bank& b, bool show) {
         bool visible = show && first + j < b.count;
         if (visible) {
             const auto& c = b.cables[first + j];
-            a.number(track_state().order.key(nav.locate(c.from).slot) % 10);
+            a.number(track_state().order.key(west::baseSlot(nav.locate(c.from).slot)) % 10);
             a.add("   ");
             a.add(west::portName(b, c.from));
-            d.number(track_state().order.key(nav.locate(c.to).slot) % 10);
+            d.number(track_state().order.key(west::baseSlot(nav.locate(c.to).slot)) % 10);
             d.add("   ");
             d.add(west::portName(b, c.to));
             if (c.amount > 0) amount.add("+");
@@ -584,7 +585,14 @@ void frame() {
         const Bank& currentBank = track_state().read();
         u32 types = currentBank.value[west::TypeB] * 256 + currentBank.value[west::TypeD];
         const auto& order = track_state().order;
+        static west::Byte previous[west::ExtraCount];
+        types |= u32(currentBank.value[west::Expansion]) << 16;
         bool changed = prior != types;
+        for (unsigned i = 0; i < west::ExtraCount; ++i) {
+            auto type = currentBank.value[west::Extra + 8 * i + 4];
+            if (previous[i] != type) changed = true;
+            previous[i] = type;
+        }
         for (unsigned i = 1; i <= 10; ++i)
             if (order.module(i) != priorOrder.module(i)) changed = true;
         if (changed) {
@@ -595,7 +603,7 @@ void frame() {
                 Label label = {};
                 label.number((i + 1) % 10);
                 label.add(".  ");
-                unsigned slot = order.module(i + 1);
+                unsigned slot = west::activeSlot(currentBank.value, order.module(i + 1));
                 label.add(west::module(currentBank, slot));
                 if (slot == 2 || slot == 4) label.add(slot == 2 ? " B" : " D");
                 list.text(id, label.str);
@@ -626,7 +634,7 @@ void frame() {
                           : nav.mapping ? "M1 cancel"
                           : nav.mode == Navigation::Choose
                               ? (nav.target() == 2 ? "select source" : "destination")
-                          : nav.mode == Navigation::Edit ? "knob 2 swap"
+                          : nav.mode == Navigation::Edit ? "2 swap   3 load"
                           : nav.pos.slot ? "same key to exit"
                                          : "select module");
         screen::draw(&list.base);
