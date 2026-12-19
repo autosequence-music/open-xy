@@ -178,7 +178,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     if (id && !r) {
         name = id == west::GlideSeq && nav.pos.slot == 3 ? "glide" : west::caption(b, id);
         unsigned displayId = !nav.pos.page && west::stepped(b, nav.pos.slot) ? west::Step1 + k : id;
-        West::format(value, displayId, id == west::Factory ? nav.preset * 16 : b.value[id]);
+        West::format(value, displayId, id == west::Factory ? west::sounds[nav.preset].value : b.value[id]);
     } else if (id) {
         name = west::portName(b, id);
         for (unsigned i = 0; i < b.count; ++i) {
@@ -215,7 +215,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
                                             {5, -10}, {7, -8},  {9, -6},   {10, -4},  {11, -2},  {11, 1},
                                             {11, 3},  {10, 6},  {8, 8}};
             unsigned v = b.value[id];
-            if (id == west::Factory) v = nav.preset * 20;
+            if (id == west::Factory) v = nav.preset * 100 / (west::SoundCount - 1);
             if (id == west::Length) v = modular::clamp(v, 0, 7) * 100 / 7;
             if (id == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
             unsigned step = (v + 2) / 5;
@@ -369,7 +369,7 @@ __attribute__((noinline)) void caps(const Bank& b) {
 void overlays(const Bank& b) {
     caps(b);
     bool factory = !nav.mapping && nav.factory();
-    detail.text("preset", factory ? west::sounds[nav.preset] : "");
+    detail.text("preset", factory ? west::sounds[nav.preset].name : "");
     detail.text("load", !factory    ? ""
                         : nav.armed ? "press again to replace this rack"
                                     : "turn to browse  /  click to load");

@@ -37,7 +37,7 @@ struct Navigation : west::PanelState {
             return false;
         }
         if (factory()) {
-            if (!k && d) preset = modular::clamp(int(preset) + (d > 0 ? 1 : -1), 0, 5);
+            if (!k && d) preset = modular::clamp(int(preset) + (d > 0 ? 1 : -1), 0, west::SoundCount - 1);
             message = nullptr;
             armed = false;
             return false;
@@ -158,7 +158,7 @@ struct Navigation : west::PanelState {
             } else
                 mkey(key - 6);
             if (overview()) cursor = 0;
-            if (factory()) preset = modular::clamp(b->value[west::Factory] / 16, 0, 5);
+            if (factory()) preset = west::soundIndex(b->value[west::Factory]);
         } else if (pos.slot && !shift && key >= 10 && key <= 13) {
             dirty = click(*b, key - 10);
         } else
