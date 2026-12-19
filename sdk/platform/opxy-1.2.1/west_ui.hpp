@@ -214,7 +214,11 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
                                             {-9, -6}, {-7, -8}, {-5, -10}, {-3, -11}, {0, -11},  {3, -11},
                                             {5, -10}, {7, -8},  {9, -6},   {10, -4},  {11, -2},  {11, 1},
                                             {11, 3},  {10, 6},  {8, 8}};
-            unsigned v = id == west::Factory ? nav.preset * 20 : id == west::Length ? modular::clamp(b.value[id], 0, 7) * 100 / 7 : b.value[id], step = (v + 2) / 5;
+            unsigned v = b.value[id];
+            if (id == west::Factory) v = nav.preset * 20;
+            if (id == west::Length) v = modular::clamp(v, 0, 7) * 100 / 7;
+            if (id == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
+            unsigned step = (v + 2) / 5;
             bool slider = nav.pos.slot == 1 && !nav.pos.page;
             detail.move(node("dial").str, visible && !slider ? x + 27 : 600, y + 49);
             detail.move(node("dot").str, visible && !slider ? x + 27 + dot[step][0] : 600,
@@ -371,15 +375,16 @@ void overlays(const Bank& b) {
                                     : "turn to browse  /  click to load");
     detail.move("assignbg", nav.loading ? 6 : 600, 114);
     Label prompt = {};
-    if (nav.loading) prompt.add("load module  /  press an encoder");
+    if (nav.loading) prompt.add(nav.loading == 1 ? "load  1/2    turn knob 1 for more"
+                                                : "load  2/2    turn knob 1 to go back");
     detail.text("prompt", prompt.str);
     for (int i = 0; i < 4; ++i) {
         char id[] = "dest0";
         id[4] += i;
         Label dest = {};
         if (nav.loading) {
-            const char* options[] = {"cycle", "quadrature", "selector", "steps"};
-            dest.add(options[i]);
+            unsigned choice = (nav.loading - 1) * 4 + i;
+            if (choice < west::ModelCount) dest.add(west::generators[choice].name);
         }
         detail.text(id, dest.str);
     }

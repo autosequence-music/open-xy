@@ -3,7 +3,8 @@
 
 namespace west_ui {
 struct Navigation : west::PanelState {
-    bool chosen, armed, loading;
+    bool chosen, armed;
+    unsigned loading;
     unsigned preset, cursor, highlight, mapping;
     unsigned selection() const { return highlight ? highlight : pos.slot ? pos.slot : 1; }
     void scroll(int d) {
@@ -25,7 +26,11 @@ struct Navigation : west::PanelState {
     bool overview() const { return pos.slot == 10 && pos.page == 3 && mode == Edit; }
     bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
     bool turn(west::Bank& b, unsigned k, int d) {
-        if (mapping || audition || loading) return false;
+        if (loading) {
+            if (!k && d) loading = d > 0 ? 2 : 1;
+            return false;
+        }
+        if (mapping || audition) return false;
         if (overview()) {
             if (!k && d && b.count)
                 cursor = modular::clamp(int(cursor) + (d > 0 ? 1 : -1), 0, int(b.count) - 1);
@@ -49,9 +54,11 @@ struct Navigation : west::PanelState {
             return false;
         }
         if (loading) {
-            loading = false;
+            unsigned choice = (loading - 1) * 4 + k;
+            if (choice >= west::ModelCount) return false;
+            loading = 0;
             unsigned id = pos.slot == 2 ? west::TypeB : west::TypeD;
-            b.value[id] = modular::Byte(k * 100 / 3);
+            b.value[id] = west::generators[choice].value;
             message = "loaded";
             return true;
         }
@@ -81,7 +88,7 @@ struct Navigation : west::PanelState {
         }
         if (mode == Edit && page()->cell[0][k] == (pos.slot == 2 ? west::TypeB : west::TypeD)
             && !page()->cell[pos.row][k]) {
-            loading = true;
+            loading = 1;
             message = "load";
             return false;
         }
@@ -90,7 +97,8 @@ struct Navigation : west::PanelState {
     bool swallowed[50];
     void leave() {
         west::PanelState::leave();
-        chosen = armed = loading = false;
+        chosen = armed = false;
+        loading = 0;
         mapping = highlight = 0;
     }
     bool ownsPage(unsigned stockPage) const { return pos.slot != 0 || stockPage == 0; }
@@ -131,7 +139,7 @@ struct Navigation : west::PanelState {
         if ((shift || mode == Choose || mappingList()) && number) {
             highlight = 0;
             armed = false;
-            loading = false;
+            loading = 0;
             select(number);
             chosen = shift;
         } else if (!shift && mapping && key >= 6 && key <= 9 &&
@@ -145,7 +153,7 @@ struct Navigation : west::PanelState {
         } else if (pos.slot && !shift && key >= 6 && key <= 9) {
             armed = false;
             if (loading) {
-                loading = false;
+                loading = 0;
                 message = nullptr;
             } else
                 mkey(key - 6);
