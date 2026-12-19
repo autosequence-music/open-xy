@@ -265,7 +265,8 @@ void graph(const Bank& b) {
     int x = 14, y = large ? 147 : 212, h = large ? 90 : 33, width = large ? 450 : 325;
     int length[] = {12 + b.value[Delay] * 3, 12 + b.value[Attack] * 2, 12 + b.value[Hold] * 3,
                     20 + b.value[Decay] * 8};
-    int total = length[0] + length[1] + length[2] + length[3] + 40;
+    int tail = 40 + b.value[Release] * 8;
+    int total = length[0] + length[1] + length[2] + length[3] + tail;
     for (int i = 0; i < 4; ++i) {
         char pulse[] = "pulse0";
         pulse[5] = char('0' + i);
@@ -287,9 +288,11 @@ void graph(const Bank& b) {
             int t = (11 - j) * 100 / 8;
             t = t * (100 - b.value[Curve] + t * b.value[Curve] / 100) / 100;
             ny = y - h * (b.value[Sustain] + (100 - b.value[Sustain]) * t / 100) / 100;
-            nx = x + width * (total - 40 - length[3] * (10 - j) / 8) / total;
-        } else
+            nx = x + width * (total - tail - length[3] * (10 - j) / 8) / total;
+        } else {
             nx = x + width;
+            ny = y;
+        }
         if (j < 3 || j == 10) {
             char guide[] = "guide0";
             guide[5] = j == 10 ? '3' : char('0' + j);
@@ -404,7 +407,7 @@ __attribute__((noinline)) void animate(bool force) {
     static unsigned last, quiet;
     unsigned track = byte(kSelectedTrack);
     volatile u8* values = west_store::display[track];
-    unsigned serial = values[83];
+    unsigned serial = values[0];
     bool changed = serial != last;
     last = serial;
     if (changed)

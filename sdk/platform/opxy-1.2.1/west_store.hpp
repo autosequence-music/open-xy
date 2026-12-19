@@ -68,5 +68,5 @@ inline const Bank& audio(u32 track, const Bank& fallback) {
 }
 enum { bytes = 8 * (Bank::bytes + modular::SlotOrder::bytes) };
 // Prefix plus closing quote and brace fit in 64 bytes.
-static_assert(bytes * 2 + 64 <= 3536, "companion reservation");
+static_assert(bytes * 2 + 64 <= 3552, "companion reservation");
 } // namespace west_store

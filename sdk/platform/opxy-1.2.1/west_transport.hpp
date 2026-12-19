@@ -9,7 +9,7 @@ Track received[8];
 volatile u32 ack[8];
 volatile u8 capture[8][116], display[8][116];
 u32 muteTrack, muteCable;
-static_assert(west::Ports <= 83, "meter capacity");
+static_assert(west::Ports <= 84, "meter capacity");
 const u32 tag = 0x57455354; // WEST
 const u32 words = (Bank::bytes + 3) / 4;
 static_assert(words <= wire::fragment_words, "one packet per rack");
@@ -86,14 +86,14 @@ inline void scope_service(u32 now) {
     for (unsigned n = 0; n < 8; ++n) {
         unsigned t = (next + n) & 7;
         volatile u8* src = capture[t];
-        if (sent[t] == src[83]) continue;
+        if (sent[t] == src[0]) continue;
         u32 data[29];
         u32 token = wire::xy_enter(nullptr);
         for (unsigned i = 0; i < 29; ++i) {
             volatile u8* q = src + 4 * i;
             data[i] = q[0] | (u32(q[1]) << 8) | (u32(q[2]) << 16) | (u32(q[3]) << 24);
         }
-        sent[t] = src[83];
+        sent[t] = src[0];
         wire::xy_leave(nullptr, token);
         if (!++serial) ++serial;
         wire::Header h = {
