@@ -531,16 +531,7 @@ __attribute__((noinline)) void rows(const Bank& b, bool show) {
         if (visible && loading) {
             auto options = nav.options();
             bool restore = index == options.count;
-            a.add(restore ? "original" : options.items[index].name);
-            if (nav.confirm && focus == index) d.add("confirm");
-            else if (restore) d.add(west::West::name(nav.replacing));
-            else if (options.items == west::generators) {
-                static const char* const descriptions[] = {
-                    "rise / fall", "phase pair", "voltage select", "4 steps",
-                    "smooth scan", "ping-pong", "loop scan", "pulse widths"
-                };
-                d.add(descriptions[index]);
-            }
+            a.add(restore ? west::West::name(nav.replacing) : options.items[index].name);
             if (index == nav.currentChoice(b)) amount.add("now");
         } else if (visible) {
             const auto& c = b.cables[first + j];
