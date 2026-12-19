@@ -23,11 +23,13 @@ struct Navigation : west::PanelState {
         leave();
         return true;
     }
+    unsigned selector() const { return pos.slot ? page()->cell[0][0] : 0; }
+    modular::ModelList options() const { return west::choices(selector()); }
     bool overview() const { return pos.slot == 10 && pos.page == 3 && mode == Edit; }
     bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
     bool turn(west::Bank& b, unsigned k, int d) {
         if (loading) {
-            if (!k && d) loading = d > 0 ? 2 : 1;
+            if (!k && d) loading = modular::clamp(int(loading) + (d > 0 ? 1 : -1), 1, options().banks());
             return false;
         }
         if (mapping || audition) return false;
@@ -55,10 +57,10 @@ struct Navigation : west::PanelState {
         }
         if (loading) {
             unsigned choice = (loading - 1) * 4 + k;
-            if (choice >= west::ModelCount) return false;
+            auto list = options();
+            if (choice >= list.count) return false;
             loading = 0;
-            unsigned id = pos.slot == 2 ? west::TypeB : west::TypeD;
-            b.value[id] = west::generators[choice].value;
+            west::West::set(b, selector(), list.items[choice].value);
             message = "loaded";
             return true;
         }
@@ -86,7 +88,7 @@ struct Navigation : west::PanelState {
             }
             return false;
         }
-        if (mode == Edit && page()->cell[0][k] == (pos.slot == 2 ? west::TypeB : west::TypeD)
+        if (mode == Edit && !k && options().count
             && !page()->cell[pos.row][k]) {
             loading = 1;
             message = "load";

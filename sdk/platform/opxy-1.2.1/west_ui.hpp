@@ -178,7 +178,19 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     if (id && !r) {
         name = id == west::GlideSeq && nav.pos.slot == 3 ? "glide" : west::caption(b, id);
         unsigned displayId = !nav.pos.page && west::stepped(b, nav.pos.slot) ? west::Step1 + k : id;
-        West::format(value, displayId, id == west::Factory ? west::sounds[nav.preset].value : b.value[id]);
+        if (id == west::FxRate && west::effect(b.value[west::Effect]) != west::Bypass) {
+            int rate = b.value[id];
+            if (west::effect(b.value[west::Effect]) == west::Echo) {
+                value.number(((3 + rate * 5 / 4) * 640 + 220) / 441);
+                value.add(" ms");
+            } else {
+                int tenths = 5 + rate * rate;
+                value.number(tenths / 10);
+                value.add(".");
+                value.number(tenths % 10);
+                value.add(" Hz");
+            }
+        } else West::format(value, displayId, id == west::Factory ? west::sounds[nav.preset].value : b.value[id]);
     } else if (id) {
         name = west::portName(b, id);
         for (unsigned i = 0; i < b.count; ++i) {
@@ -376,8 +388,16 @@ void overlays(const Bank& b) {
                                     : "turn to browse  /  click to load");
     detail.move("assignbg", nav.loading ? 6 : 600, 114);
     Label prompt = {};
-    if (nav.loading) prompt.add(nav.loading == 1 ? "load  1/2    turn knob 1 for more"
-                                                : "load  2/2    turn knob 1 to go back");
+    if (nav.loading) {
+        prompt.add("load");
+        if (nav.options().banks() > 1) {
+            prompt.add("  ");
+            prompt.number(nav.loading);
+            prompt.add("/");
+            prompt.number(nav.options().banks());
+            prompt.add("    turn knob 1 to browse");
+        }
+    }
     detail.text("prompt", prompt.str);
     for (int i = 0; i < 4; ++i) {
         char id[] = "dest0";
@@ -385,7 +405,8 @@ void overlays(const Bank& b) {
         Label dest = {};
         if (nav.loading) {
             unsigned choice = (nav.loading - 1) * 4 + i;
-            if (choice < west::ModelCount) dest.add(west::generators[choice].name);
+            auto list = nav.options();
+            if (choice < list.count) dest.add(list.items[choice].name);
         }
         detail.text(id, dest.str);
     }
@@ -395,7 +416,7 @@ __attribute__((noinline)) void animate(bool force) {
     static unsigned last, quiet;
     unsigned track = byte(kSelectedTrack);
     volatile u8* values = west_store::display[track];
-    unsigned serial = values[63];
+    unsigned serial = values[67];
     bool changed = serial != last;
     last = serial;
     if (changed)
@@ -435,7 +456,7 @@ __attribute__((noinline)) void animate(bool force) {
         Label id = {};
         id.add("trace");
         id.number(j);
-        int y = scope ? 194 - (int(values[64 + j]) - 128) / 8 : 194;
+        int y = scope ? 194 - (int(values[68 + j]) - 128) / 8 : 194;
         int next = scope ? 194 - (int(values[65 + j]) - 128) / 8 : 194;
         detail.move(id.str, scope ? 7 + 15 * j : 600, y, 15, next - y);
     }

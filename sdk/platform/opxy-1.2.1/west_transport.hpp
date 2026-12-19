@@ -7,9 +7,9 @@ namespace west_store {
 namespace wire = opxy_transport::telemetry;
 Track received[8];
 volatile u32 ack[8];
-volatile u8 capture[8][96], display[8][96];
+volatile u8 capture[8][100], display[8][100];
 u32 muteTrack, muteCable;
-static_assert(west::Ports <= 63, "meter capacity");
+static_assert(west::Ports <= 67, "meter capacity");
 const u32 tag = 0x57455354; // WEST
 const u32 words = (Bank::bytes + 3) / 4;
 static_assert(words <= wire::fragment_words, "one packet per rack");
@@ -81,18 +81,18 @@ inline void scope_service(u32 now) {
     for (unsigned n = 0; n < 8; ++n) {
         unsigned t = (next + n) & 7;
         volatile u8* src = capture[t];
-        if (sent[t] == src[63]) continue;
-        u32 data[24];
+        if (sent[t] == src[67]) continue;
+        u32 data[25];
         u32 token = wire::xy_enter(nullptr);
-        for (unsigned i = 0; i < 24; ++i) {
+        for (unsigned i = 0; i < 25; ++i) {
             volatile u8* q = src + 4 * i;
             data[i] = q[0] | (u32(q[1]) << 8) | (u32(q[2]) << 16) | (u32(q[3]) << 24);
         }
-        sent[t] = src[63];
+        sent[t] = src[67];
         wire::xy_leave(nullptr, token);
         if (!++serial) ++serial;
         wire::Header h = {
-            wire::Kind::Snapshot, wire::Mode::Persistent, {engine(), u8(t), 1}, serial, meterTag, 24, 0, 24};
+            wire::Kind::Snapshot, wire::Mode::Persistent, {engine(), u8(t), 1}, serial, meterTag, 25, 0, 25};
         wire::Packet packet;
         wire::XYQueue queue;
         if (wire::encode(h, data, packet)) wire::try_send(queue, packet);
@@ -101,10 +101,10 @@ inline void scope_service(u32 now) {
     }
 }
 inline void scope_receive(const wire::Header& h, const u8* bytes) {
-    if (h.key.track >= 8 || h.kind != wire::Kind::Snapshot || h.total != 24 || h.offset || h.count != 24)
+    if (h.key.track >= 8 || h.kind != wire::Kind::Snapshot || h.total != 25 || h.offset || h.count != 25)
         return;
     volatile u8* dest = display[h.key.track];
-    for (unsigned i = 0; i < 96; ++i)
+    for (unsigned i = 0; i < 100; ++i)
         dest[i] = bytes[wire::header_bytes + i];
 }
 inline bool matches(const wire::Header& h) {

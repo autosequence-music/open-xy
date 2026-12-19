@@ -54,7 +54,7 @@ static inline Project& get(u32 id) {
 }
 extern volatile u32 songTick;
 extern Track received[8];
-extern volatile u8 capture[8][96], display[8][96];
+extern volatile u8 capture[8][100], display[8][100];
 inline volatile u8* meters(u32 t) {
     return t < 8 ? capture[t] : nullptr;
 }
@@ -65,5 +65,5 @@ inline const Bank& audio(u32 track, const Bank& fallback) {
 }
 enum { bytes = 8 * Bank::bytes };
 // Prefix plus closing quote and brace fit in 64 bytes.
-static_assert(bytes * 2 + 64 <= 2624, "companion reservation");
+static_assert(bytes * 2 + 64 <= 2672, "companion reservation");
 } // namespace west_store
