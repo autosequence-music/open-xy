@@ -129,6 +129,10 @@ struct Navigation : west::PanelState {
             }
             return false;
         }
+        if (mode == Edit && pos.slot == 5 && pos.page == 1 && pos.row == west::Inputs && k == 1) {
+            west::switchTuning(b);
+            return true;
+        }
         if (mode == Edit && !k && options().count
             && !page()->cell[pos.row][k]) {
             browse(b);

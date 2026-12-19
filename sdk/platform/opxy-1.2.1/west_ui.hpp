@@ -171,7 +171,8 @@ int wave(unsigned id) {
 }
 __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     unsigned id = nav.page()->cell[r][k];
-    bool on = id && (nav.mapping ? !r && west::continuous(id) : r == nav.pos.row || (!r && nav.mode == Navigation::Edit));
+    bool tuning = nav.pos.slot == 5 && nav.pos.page == 1 && r == 1 && k == 1 && !nav.mapping && nav.mode == Navigation::Edit;
+    bool on = (id || tuning) && (nav.mapping ? !r && west::continuous(id) : r == nav.pos.row || (!r && nav.mode == Navigation::Edit));
     if (nav.mode == Navigation::Pick) on = on && nav.fits(id);
     if (nav.mode == Navigation::Routes) on = on && nav.jack == id;
     int x = 6 + 118 * k, y = r == 0 ? 34 : r == 1 ? 114 : 170;
@@ -182,7 +183,14 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     if (id && !r) {
         name = id == west::GlideSeq && nav.pos.slot == 3 ? "glide" : west::caption(b, id);
         unsigned displayId = !nav.pos.page && west::stepped(b, nav.pos.slot) ? west::Step1 + k : id;
-        if (id == west::FxRate && west::effect(b.value[west::Effect]) != west::Bypass) {
+        if (id == west::Ratio && b.value[west::RatioMode]) {
+            int ratio = modular::clamp(b.value[id] * 4, 1, 400);
+            value.number(ratio / 100);
+            value.add(".");
+            if (ratio % 100 < 10) value.add("0");
+            value.number(ratio % 100);
+            value.add("x");
+        } else if (id == west::FxRate && west::effect(b.value[west::Effect]) != west::Bypass) {
             int rate = b.value[id];
             if (west::effect(b.value[west::Effect]) == west::Echo) {
                 value.number(((3 + rate * 5 / 4) * 640 + 220) / 441);
@@ -199,6 +207,9 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
                 value.add(" Hz");
             }
         } else West::format(value, displayId, id == west::Factory ? west::sounds[nav.preset].value : b.value[id]);
+    } else if (tuning) {
+        name = "tuning";
+        value.add(b.value[west::RatioMode] ? "ratio" : "Hz");
     } else if (id) {
         name = west::portName(b, id);
         for (unsigned i = 0; i < b.count; ++i) {
@@ -218,7 +229,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     }
     bool dim = !on && (nav.mapping || nav.mode != Navigation::Edit);
     for (unsigned bright = 0; bright < 3; ++bright) {
-        bool visible = id && (dim ? 2u : unsigned(on)) == bright;
+        bool visible = (id || tuning) && (dim ? 2u : unsigned(on)) == bright;
         auto node = [&](const char* part) {
             Label a = {};
             a.add(bright == 2 ? "dim" : bright ? "on" : "off");
@@ -247,7 +258,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
             detail.move(node("rail").str, visible && slider ? x + 27 : 600, y + 27);
             detail.move(node("slide").str, visible && slider ? x + 12 : 600, y + 66 - v * 39 / 100);
         } else {
-            detail.move(node("ring").str, visible ? x + 23 : 600, y + 25);
+            detail.move(node("ring").str, visible && !tuning ? x + 23 : 600, y + 25);
             detail.move(node("dot").str, visible && count ? x + 23 : 600, y + 25);
         }
     }
@@ -285,7 +296,7 @@ void graph(const Bank& b) {
             nx += width * length[j] / total;
             if (j == 1) ny -= h;
         } else if (j < 11) {
-            int t = (11 - j) * 100 / 8;
+            int t = (10 - j) * 100 / 8;
             t = t * (100 - b.value[Curve] + t * b.value[Curve] / 100) / 100;
             ny = y - h * (b.value[Sustain] + (100 - b.value[Sustain]) * t / 100) / 100;
             nx = x + width * (total - tail - length[3] * (10 - j) / 8) / total;
