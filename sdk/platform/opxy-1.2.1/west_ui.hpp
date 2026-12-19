@@ -47,6 +47,8 @@ bool selected() {
 using west::Bank;
 using west::West;
 bool redraw;
+// Coalesce turns until the next frame. A key or page change always wins.
+unsigned turned;
 west_store::Track& track_state() {
     return west_store::get(west_store::current()).tracks[byte(kSelectedTrack)];
 }
@@ -86,16 +88,21 @@ void turn(u32 knob, const i32* event) {
             int d = modular::clamp(event[1], -100, 100);
             // Use the stock continuous editor with the same speed profile as
             // instrument controls. Lists and switches still use plain detents.
+            bool cell = false, amount = false;
+            bool hadMessage = nav.message != nullptr;
             if (nav.mode == Navigation::Edit && !nav.loading && !nav.factory() && !nav.overview()) {
                 unsigned id = nav.page()->cell[0][knob];
-                if (west::continuous(id))
-                    d = motion(edit.value[id], event, 100);
+                cell = west::continuous(id);
+                if (cell) d = motion(edit.value[id], event, 100);
             } else if (nav.mode == Navigation::Routes && knob == 1) {
                 unsigned i = nav.link(edit, nav.index);
-                if (i < edit.count) d = motion(100 + edit.cables[i].amount, event, 200);
+                amount = i < edit.count;
+                if (amount) d = motion(100 + edit.cables[i].amount, event, 200);
             }
-            if (nav.turn(edit, knob, d)) commit(track, edit);
-            redraw = true;
+            bool changed = nav.turn(edit, knob, d);
+            if (changed) commit(track, edit);
+            if ((!cell && !amount) || hadMessage) redraw = true;
+            else if (changed) turned |= 1u << knob;
         }
         return;
     }
@@ -172,7 +179,7 @@ int wave(unsigned id) {
 __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     unsigned id = nav.page()->cell[r][k];
     bool tuning = nav.pos.slot == 5 && nav.pos.page == 1 && r == 1 && k == 1 && !nav.mapping && nav.mode == Navigation::Edit;
-    bool on = (id || tuning) && (nav.mapping ? !r && west::continuous(id) : r == nav.pos.row || (!r && nav.mode == Navigation::Edit));
+    bool on = (id || tuning) && (nav.mapping ? !r && west::continuous(id) : r == nav.pos.row);
     if (nav.mode == Navigation::Pick) on = on && nav.fits(id);
     if (nav.mode == Navigation::Routes) on = on && nav.jack == id;
     int x = 6 + 118 * k, y = r == 0 ? 34 : r == 1 ? 114 : 170;
@@ -230,6 +237,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     bool dim = !on && (nav.mapping || nav.mode != Navigation::Edit);
     for (unsigned bright = 0; bright < 3; ++bright) {
         bool visible = (id || tuning) && (dim ? 2u : unsigned(on)) == bright;
+        if (turned && !visible) continue;
         auto node = [&](const char* part) {
             Label a = {};
             a.add(bright == 2 ? "dim" : bright ? "on" : "off");
@@ -237,25 +245,31 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
             a.add(suffix);
             return a;
         };
-        detail.move(node("bg").str, visible ? x : 600, y);
-        detail.text(node("").str, visible ? name : "");
+        if (!turned) {
+            detail.move(node("bg").str, visible ? x : 600, y);
+            detail.text(node("").str, visible ? name : "");
+        }
         if (r < 2) detail.text(node("v").str, visible ? value.str : "");
         if (!r) {
-            const signed char dot[21][2] = {{-8, 8},  {-10, 6}, {-11, 3},  {-11, 1},  {-11, -2}, {-10, -4},
-                                            {-9, -6}, {-7, -8}, {-5, -10}, {-3, -11}, {0, -11},  {3, -11},
-                                            {5, -10}, {7, -8},  {9, -6},   {10, -4},  {11, -2},  {11, 1},
-                                            {11, 3},  {10, 6},  {8, 8}};
+            static const signed char dot[51][2] = {
+                {-8,8}, {-8,7}, {-9,6}, {-10,5}, {-10,4}, {-10,3}, {-11,2}, {-11,1}, {-11,0},
+                {-11,-1}, {-11,-2}, {-11,-3}, {-10,-4}, {-10,-5}, {-9,-6}, {-9,-6}, {-8,-7}, {-8,-8},
+                {-7,-9}, {-6,-9}, {-5,-10}, {-4,-10}, {-3,-11}, {-2,-11}, {-1,-11}, {0,-11}, {1,-11},
+                {2,-11}, {3,-11}, {4,-10}, {5,-10}, {6,-9}, {7,-9}, {8,-8}, {8,-7}, {9,-6},
+                {9,-6}, {10,-5}, {10,-4}, {11,-3}, {11,-2}, {11,-1}, {11,0}, {11,1}, {11,2},
+                {10,3}, {10,4}, {10,5}, {9,6}, {8,7}, {8,8},
+            };
             unsigned v = b.value[id];
             if (id == west::Factory) v = nav.preset * 100 / (west::SoundCount - 1);
             if (id == west::Length || id == west::Rotate) v = modular::clamp(v, 0, 7) * 100 / 7;
             if (id == west::SeqOrder) v = v <= 2 ? v * 50 : 0;
             if (west::role(id) == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
-            unsigned step = (v + 2) / 5;
+            unsigned step = (v + 1) >> 1;
             bool slider = nav.pos.slot == 1 && !nav.pos.page;
-            detail.move(node("dial").str, visible && !slider ? x + 27 : 600, y + 49);
+            if (!turned) detail.move(node("dial").str, visible && !slider ? x + 27 : 600, y + 49);
             detail.move(node("dot").str, visible && !slider ? x + 27 + dot[step][0] : 600,
                         y + 49 + dot[step][1]);
-            detail.move(node("rail").str, visible && slider ? x + 27 : 600, y + 27);
+            if (!turned) detail.move(node("rail").str, visible && slider ? x + 27 : 600, y + 27);
             detail.move(node("slide").str, visible && slider ? x + 12 : 600, y + 66 - v * 39 / 100);
         } else {
             detail.move(node("ring").str, visible && !tuning ? x + 23 : 600, y + 25);
@@ -395,7 +409,7 @@ __attribute__((noinline)) void caps(const Bank& b) {
             char suffix[] = {char('a' + k), 0};
             face.add(suffix);
             cap.add(suffix);
-            bool show = id && nav.mode == Navigation::Edit && active == (!nav.mapping || (west::continuous(id)));
+            bool show = id && nav.mode == Navigation::Edit && active == (nav.mapping ? west::continuous(id) : nav.pos.row == west::Controls);
             detail.move(face.str, show && !slide ? x + 27 : 600, 83);
             detail.move(cap.str, show && slide ? x + 14 : 600, 102 - b.value[id] * 39 / 100);
         }
@@ -654,8 +668,21 @@ void frame() {
     } else if (nav.pos.slot && detail.load("westpage.svg")) {
         bool force = redraw;
         if (redraw) {
+            turned = 0;
             refresh(track_state().read());
             redraw = false;
+        } else if (turned) {
+            const Bank& b = track_state().read();
+            if (nav.mode == Navigation::Routes) popup(b);
+            else {
+                for (unsigned k = 0; k < 4; ++k)
+                    if (turned & (1u << k)) tile(b, 0, k);
+                if (nav.pos.slot == 1) {
+                    if (!nav.pos.page) caps(b);
+                    if (nav.pos.page == 1) graph(b);
+                }
+            }
+            turned = 0;
         }
         animate(force);
         screen::draw(&detail.base);
