@@ -185,9 +185,13 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
                 value.add(" ms");
             } else {
                 int tenths = 5 + rate * rate;
-                value.number(tenths / 10);
-                value.add(".");
-                value.number(tenths % 10);
+                if (tenths >= 1000) {
+                    value.number((tenths + 5) / 10);
+                } else {
+                    value.number(tenths / 10);
+                    value.add(".");
+                    value.number(tenths % 10);
+                }
                 value.add(" Hz");
             }
         } else West::format(value, displayId, id == west::Factory ? west::sounds[nav.preset].value : b.value[id]);
