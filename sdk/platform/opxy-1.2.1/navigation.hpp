@@ -187,7 +187,8 @@ struct Navigation : performer::PanelState {
             if (factory()) preset = performer::soundIndex(b->value[performer::Factory]);
         } else if (pos.slot && !shift && key >= 10 && key <= 13) {
             unsigned id=page()->cell[0][key-10];
-            if (mode==Edit && !mapping && id>=performer::Loop) {
+            if (mode==Edit && !mapping && id>=performer::Loop &&
+                (pos.row==modular::Controls || !page()->cell[pos.row][key-10])) {
                 momentary[key-10]=id;
                 b->value[id]=100;
                 dirty=true;
