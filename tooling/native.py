@@ -479,7 +479,7 @@ def configuration(entries=None, layout=None, memory=STANDARD, late=False):
     # builder's larger-memory option links its units built for it (builder/core.mjs memoryKit).
     profile = memory_profile(profile, memory)
     definitions = dict(DEFINITIONS)
-    if audio_telemetry.users(machines) or any(m.kind == "synth" and m.id == "west" for m in machines):
+    if audio_telemetry.users(machines) or any(m.kind == "synth" and m.id == "performer" for m in machines):
         definitions.update(TELEMETRY_DEFINITIONS)
     if rom_float.users(machines):
         definitions.update(rom_float.definitions(profile))
@@ -1350,7 +1350,7 @@ def service_users(machines):
             (['motion'] if any(e.motion for e in extensions_of(machines)) else []) +
             (['inputMonitor'] if any('monitor_input' in e.actions for e in extensions_of(machines)) else []) +
             (['live_input'] if any(e.live_input for e in extensions_of(machines)) else []) +
-            [feature for m in machines if m.kind == 'synth' and m.id == 'west' for feature in ('westUI', 'audioTransport')] +
+            [feature for m in machines if m.kind == 'synth' and m.id == 'performer' for feature in ('westUI', 'audioTransport')] +
             ['synthShift' for m in machines if m.kind == 'synth' and synth_shift(m.definition)] +
             ['playedPad' for m in machines if m.kind == 'drum' and played_pad(m)] +
             ['trackStage' for m in machines if track_stage.track_stage(m) is not None] +
@@ -2451,7 +2451,7 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
             return 'cxx', str(path), includes(), defines
         if 'west_ui' in services and step in WEST_STEPS:
             # These units share the rack definition with West, regardless of picker order.
-            west = next(m for m in machines if m.kind == 'synth' and m.id == 'west')
+            west = next(m for m in machines if m.kind == 'synth' and m.id == 'performer')
             path = (generate_screen_order(folder, input_overlay=overlay) if step == 'screen_order'
                     else TEMPLATES + step + '.cpp')
             flags = (*defines, '-DOPXY_WEST_UI')
@@ -3186,7 +3186,7 @@ def prepare_assets(catalog, profile, machines):
             require(SAMPLE_STUDIO_ASSET not in outputs, 'Display asset collision: ' + SAMPLE_STUDIO_ASSET)
             outputs[SAMPLE_STUDIO_ASSET] = read(e.root / extensions.SAMPLE_STUDIO_ARTWORK)
             owners[SAMPLE_STUDIO_ASSET] = 'Extension ' + e.id
-    if any(m.kind == 'synth' and m.id == 'west' for m in machines):
+    if any(m.kind == 'synth' and m.id == 'performer' for m in machines):
         for asset in ("westlist.svg", "westpage.svg"):
             name = "content/display/" + asset
             require(name not in outputs, "West display asset collision")

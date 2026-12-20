@@ -7,7 +7,7 @@ namespace west_ui {
 using namespace opxy;
 using namespace opxy::platform;
 extern "C" {
-extern const char west_engine_id[] __asm__("west_engine_id");
+extern const char performer_engine_id[] __asm__("performer_engine_id");
 void stock_key(const u32*) __asm__("west_stock_key");
 void stock_turn(u32, const i32*) __asm__("west_stock_turn");
 void key(const u32*) __asm__("west_key");
@@ -18,8 +18,8 @@ Navigation nav;
 u32 owner;
 extern "C" const char* west_label(unsigned track, unsigned i) {
     if (track >= 8 || i >= 4 || !west_store::current()) return "";
-    const west::Bank& b = west_store::get(west_store::current()).tracks[track].read();
-    return west::caption(b, b.value[west::Map1 + i]);
+    const performer::Bank& b = west_store::get(west_store::current()).tracks[track].read();
+    return performer::caption(b, b.value[performer::Map1 + i]);
 }
 bool selected() {
     const u32 track = byte(kSelectedTrack);
@@ -28,7 +28,7 @@ bool selected() {
     if (track < 8 && west_store::current() && byte(0x08023c48) && !word(0x840a0528) &&
         (screen_id == 0 || ((screen_id == 2 || screen_id == 3) && shift_held()))) {
         const u32 pattern = stock<u32(u32)>(0x8d587708)(track);
-        if (pattern && word(pattern + 0x18) == reinterpret_cast<u32>(west_engine_id)) {
+        if (pattern && word(pattern + 0x18) == reinterpret_cast<u32>(performer_engine_id)) {
             if (owner != pattern) {
                 nav.leave();
                 west_store::muteCable = 0;
@@ -44,8 +44,8 @@ bool selected() {
     return false;
 }
 
-using west::Bank;
-using west::West;
+using performer::Bank;
+using performer::West;
 bool redraw;
 // Coalesce turns until the next frame. A key or page change always wins.
 unsigned turned;
@@ -92,7 +92,7 @@ void turn(u32 knob, const i32* event) {
             bool hadMessage = nav.message != nullptr;
             if (nav.mode == Navigation::Edit && !nav.loading && !nav.factory() && !nav.overview()) {
                 unsigned id = nav.page()->cell[0][knob];
-                cell = west::continuous(id);
+                cell = performer::continuous(id);
                 if (cell) d = motion(edit.value[id], event, 100);
             } else if (nav.mode == Navigation::Routes && knob == 1) {
                 unsigned i = nav.link(edit, nav.index);
@@ -162,7 +162,7 @@ struct Panel {
 };
 Panel list, detail;
 int wave(unsigned id) {
-    using namespace west;
+    using namespace performer;
     switch (id) {
     case Triangle:
     case ModTri:
@@ -188,8 +188,7 @@ int wave(unsigned id) {
 }
 __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     unsigned id = nav.page()->cell[r][k];
-    bool tuning = nav.pos.slot == 5 && nav.pos.page == 1 && r == 1 && k == 1 && !nav.mapping && nav.mode == Navigation::Edit;
-    bool on = (id || tuning) && (nav.mapping ? !r && west::continuous(id) : r == nav.pos.row);
+    bool on = id && (nav.mapping ? !r && performer::continuous(id) : r == nav.pos.row);
     if (nav.mode == Navigation::Pick) on = on && nav.fits(id);
     if (nav.mode == Navigation::Routes) on = on && nav.jack == id;
     int x = 6 + 118 * k, y = r == 0 ? 34 : r == 1 ? 114 : 170;
@@ -198,18 +197,11 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     Label value = {};
     unsigned count = 0, peer = 0;
     if (id && !r) {
-        name = id == west::GlideSeq && nav.pos.slot == 3 ? "glide" : west::caption(b, id);
-        unsigned displayId = !nav.pos.page && west::stepped(b, nav.pos.slot) ? west::Step1 + k : id;
-        if (id == west::Ratio && b.value[west::RatioMode]) {
-            int ratio = modular::clamp(b.value[id] * 4, 1, 400);
-            value.number(ratio / 100);
-            value.add(".");
-            if (ratio % 100 < 10) value.add("0");
-            value.number(ratio % 100);
-            value.add("x");
-        } else if (id == west::FxRate && west::effect(b.value[west::Effect]) != west::Bypass) {
+        name = id == performer::GlideSeq && nav.pos.slot == 3 ? "glide" : performer::caption(b, id);
+        unsigned displayId = !nav.pos.page && performer::stepped(b, nav.pos.slot) ? performer::Step1 + k : id;
+        if (id == performer::FxRate && performer::effect(b.value[performer::Effect]) != performer::Bypass) {
             int rate = b.value[id];
-            if (west::effect(b.value[west::Effect]) == west::Echo) {
+            if (performer::effect(b.value[performer::Effect]) == performer::Echo) {
                 value.number(((3 + rate * 5 / 4) * 640 + 220) / 441);
                 value.add(" ms");
             } else {
@@ -223,12 +215,9 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
                 }
                 value.add(" Hz");
             }
-        } else West::format(value, displayId, id == west::Factory ? west::sounds[nav.preset].value : b.value[id]);
-    } else if (tuning) {
-        name = "tuning";
-        value.add(b.value[west::RatioMode] ? "ratio" : "Hz");
+        } else West::format(value, displayId, id == performer::Factory ? performer::sounds[nav.preset].value : b.value[id]);
     } else if (id) {
-        name = west::portName(b, id);
+        name = performer::portName(b, id);
         for (unsigned i = 0; i < b.count; ++i) {
             auto& c = b.cables[i];
             if (c.from == id || c.to == id) {
@@ -237,7 +226,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
             }
         }
         if (count == 1)
-            value.add(west::portName(b, peer));
+            value.add(performer::portName(b, peer));
         else if (count) {
             value.number(count);
             value.add(r == 1 ? " sources" : " dests");
@@ -246,7 +235,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     }
     bool dim = !on && (nav.mapping || nav.mode != Navigation::Edit);
     for (unsigned bright = 0; bright < 3; ++bright) {
-        bool visible = (id || tuning) && (dim ? 2u : unsigned(on)) == bright;
+        bool visible = id && (dim ? 2u : unsigned(on)) == bright;
         if (turned && !visible) continue;
         auto node = [&](const char* part) {
             Label a = {};
@@ -267,7 +256,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
         id.add(suffix);
         return id;
     };
-    bool present = id || tuning;
+    bool present = id != 0;
     unsigned fill = turned ? 0 : detail.ink(dim ? 2 : unsigned(on));
     if (!r) {
         static const signed char dot[51][2] = {
@@ -279,10 +268,10 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
             {10,3}, {10,4}, {10,5}, {9,6}, {8,7}, {8,8},
         };
         unsigned v = b.value[id];
-        if (id == west::Factory) v = nav.preset * 100 / (west::SoundCount - 1);
-        if (id == west::Length || id == west::Rotate) v = modular::clamp(v, 0, 7) * 100 / 7;
-        if (id == west::SeqOrder) v = v <= 2 ? v * 50 : 0;
-        if (west::role(id) == west::TypeB || id == west::TypeD) v = west::model(v) * 100 / (west::ModelCount - 1);
+        if (id == performer::Factory) v = nav.preset * 100 / (performer::SoundCount - 1);
+        if (id == performer::Length || id == performer::Rotate) v = modular::clamp(v, 0, 7) * 100 / 7;
+        if (id == performer::SeqOrder) v = v <= 2 ? v * 50 : 0;
+        if (performer::role(id) == performer::TypeB || id == performer::TypeD) v = performer::model(v) * 100 / (performer::ModelCount - 1);
         unsigned step = (v + 1) >> 1;
         bool slider = nav.pos.slot == 1 && !nav.pos.page;
         if (!turned) {
@@ -304,7 +293,7 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     }
 }
 void graph(const Bank& b) {
-    using namespace west;
+    using namespace performer;
     bool large = nav.pos.page == 2;
     int x = 14, y = large ? 147 : 212, h = large ? 90 : 33, width = large ? 450 : 325;
     int length[] = {12 + b.value[Delay] * 3, 12 + b.value[Attack] * 2, 12 + b.value[Hold] * 3,
@@ -372,7 +361,7 @@ __attribute__((noinline)) void popup(const Bank& b) {
         head[0] = add[0] = side ? 'r' : 'l';
         Label title = {};
         if (visible) {
-            title.add(west::portName(b, nav.jack));
+            title.add(performer::portName(b, nav.jack));
             title.add("  /  ");
             title.number(n);
             title.add(nav.pos.row == 1 ? " in" : " out");
@@ -390,9 +379,9 @@ __attribute__((noinline)) void popup(const Bank& b) {
                 const auto& c = b.cables[nav.link(b, first + j)];
                 amount = c.amount;
                 unsigned peer = nav.peer(c);
-                dest.number(track_state().order.key(west::baseSlot(nav.locate(peer).slot)) % 10);
+                dest.number(track_state().order.key(performer::baseSlot(nav.locate(peer).slot)) % 10);
                 dest.add(" ");
-                dest.add(west::portName(b, peer));
+                dest.add(performer::portName(b, peer));
                 if (c.amount >= 0) level.add("+");
                 level.number(c.amount);
                 level.add("%");
@@ -424,7 +413,7 @@ __attribute__((noinline)) void caps(const Bank& b) {
         char face[] = "facea", cap[] = "capa";
         face[4] += k;
         cap[3] += k;
-        bool show = id && nav.mode == Navigation::Edit && (!nav.mapping || west::continuous(id));
+        bool show = id && nav.mode == Navigation::Edit && (!nav.mapping || performer::continuous(id));
         detail.move(face, show && !slide ? x + 27 : 600, 83);
         detail.move(cap, show && slide ? x + 14 : 600, 102 - b.value[id] * 39 / 100);
     }
@@ -432,13 +421,13 @@ __attribute__((noinline)) void caps(const Bank& b) {
 void overlays(const Bank& b) {
     caps(b);
     bool factory = !nav.mapping && nav.factory();
-    detail.text("preset", factory ? west::sounds[nav.preset].name : "");
+    detail.text("preset", factory ? performer::sounds[nav.preset].name : "");
     detail.text("load", !factory    ? ""
                         : nav.armed ? "press again to replace this rack"
                                     : "turn to browse  /  click to load");
 }
 __attribute__((noinline)) void animate(bool force) {
-    using namespace west;
+    using namespace performer;
     static unsigned last, quiet;
     unsigned track = byte(kSelectedTrack);
     volatile u8* values = west_store::display[track];
@@ -482,21 +471,21 @@ __attribute__((noinline)) void animate(bool force) {
         Label id = {};
         id.add("trace");
         id.number(j);
-        int y = scope ? 194 - (int(values[west::ScopeStart + j]) - 128) / 8 : 194;
-        int next = scope ? 194 - (int(values[west::ScopeStart + 1 + j]) - 128) / 8 : 194;
+        int y = scope ? 194 - (int(values[performer::ScopeStart + j]) - 128) / 8 : 194;
+        int next = scope ? 194 - (int(values[performer::ScopeStart + 1 + j]) - 128) / 8 : 194;
         detail.move(id.str, scope ? 7 + 15 * j : 600, y, 15, next - y);
     }
 }
 
 __attribute__((noinline)) void refresh(const Bank& b) {
     Label title = {}, pg = {};
-    title.number(track_state().order.key(west::baseSlot(nav.pos.slot)) % 10);
+    title.number(track_state().order.key(performer::baseSlot(nav.pos.slot)) % 10);
     title.add("  ");
-    title.add(west::module(b, nav.pos.slot));
+    title.add(performer::module(b, nav.pos.slot));
     title.add(" / ");
-    if (!nav.pos.page && west::stepped(b, nav.pos.slot)) {
-        auto type = west::model(b.value[west::generatorParam(nav.pos.slot)]);
-        title.add(type == west::Gates ? "widths" : "voltages");
+    if (!nav.pos.page && performer::stepped(b, nav.pos.slot)) {
+        auto type = performer::model(b.value[performer::generatorParam(nav.pos.slot)]);
+        title.add(type == performer::Gates ? "widths" : "voltages");
     } else title.add(nav.page()->title);
     pg.add("M");
     pg.number(1 + nav.pos.page);
@@ -534,9 +523,9 @@ __attribute__((noinline)) void rows(const Bank& b, bool show) {
         Label title = {};
         if (loading) {
             title.add("load ");
-            title.number(track_state().order.key(west::baseSlot(nav.pos.slot)) % 10);
+            title.number(track_state().order.key(performer::baseSlot(nav.pos.slot)) % 10);
             title.add("   /   ");
-            title.add(nav.selector() == west::Effect && !nav.replacing ? "effects" : west::module(b, nav.pos.slot));
+            title.add(nav.selector() == performer::Effect && !nav.replacing ? "effects" : performer::module(b, nav.pos.slot));
             title.add("    ");
         } else title.add("M4   cables     ");
         title.number(count ? focus + 1 : 0);
@@ -557,16 +546,16 @@ __attribute__((noinline)) void rows(const Bank& b, bool show) {
         if (visible && loading) {
             auto options = nav.options();
             bool restore = index == options.count;
-            a.add(restore ? west::West::name(nav.replacing) : options.items[index].name);
+            a.add(restore ? performer::West::name(nav.replacing) : options.items[index].name);
             if (index == nav.currentChoice(b)) amount.add("now");
         } else if (visible) {
             const auto& c = b.cables[first + j];
-            a.number(track_state().order.key(west::baseSlot(nav.locate(c.from).slot)) % 10);
+            a.number(track_state().order.key(performer::baseSlot(nav.locate(c.from).slot)) % 10);
             a.add("   ");
-            a.add(west::portName(b, c.from));
-            d.number(track_state().order.key(west::baseSlot(nav.locate(c.to).slot)) % 10);
+            a.add(performer::portName(b, c.from));
+            d.number(track_state().order.key(performer::baseSlot(nav.locate(c.to).slot)) % 10);
             d.add("   ");
-            d.add(west::portName(b, c.to));
+            d.add(performer::portName(b, c.to));
             if (c.amount > 0) amount.add("+");
             amount.number(c.amount);
             amount.add("%");
@@ -604,13 +593,13 @@ void frame() {
         if (showing || prior == 0xffffffffu) rows(track_state().read(), false);
         showing = false;
         const Bank& currentBank = track_state().read();
-        u32 types = currentBank.value[west::TypeB] * 256 + currentBank.value[west::TypeD];
+        u32 types = currentBank.value[performer::TypeB] * 256 + currentBank.value[performer::TypeD];
         const auto& order = track_state().order;
-        static west::Byte previous[west::ExtraCount];
-        types |= u32(currentBank.value[west::Expansion]) << 16;
+        static performer::Byte previous[performer::ExtraCount];
+        types |= u32(currentBank.value[performer::Expansion]) << 16;
         bool changed = prior != types;
-        for (unsigned i = 0; i < west::ExtraCount; ++i) {
-            auto type = currentBank.value[west::Extra + 8 * i + 4];
+        for (unsigned i = 0; i < performer::ExtraCount; ++i) {
+            auto type = currentBank.value[performer::Extra + 8 * i + 4];
             if (previous[i] != type) changed = true;
             previous[i] = type;
         }
@@ -624,15 +613,15 @@ void frame() {
                 Label label = {};
                 label.number((i + 1) % 10);
                 label.add(".  ");
-                unsigned slot = west::activeSlot(currentBank.value, order.module(i + 1));
-                label.add(west::module(currentBank, slot));
+                unsigned slot = performer::activeSlot(currentBank.value, order.module(i + 1));
+                label.add(performer::module(currentBank, slot));
                 if (slot == 2 || slot == 4) label.add(slot == 2 ? " B" : " D");
                 list.text(id, label.str);
             }
             prior = types;
         }
         Label heading = {};
-        heading.add("west");
+        heading.add("performer");
         if (nav.moving) {
             heading.add("  /  swap ");
             heading.number(nav.moving % 10);
@@ -642,7 +631,7 @@ void frame() {
             heading.number(nav.mapping);
         } else if (nav.mode == Navigation::Choose) {
             heading.add("  /  ");
-            heading.add(west::portName(track_state().read(), nav.jack));
+            heading.add(performer::portName(track_state().read(), nav.jack));
             heading.add("     M");
             heading.number(nav.pos.page + 1);
             heading.add(" back");

@@ -2,7 +2,7 @@
 #include "rack.h"
 
 namespace west_ui {
-struct Navigation : west::PanelState {
+struct Navigation : performer::PanelState {
     bool chosen, armed;
     unsigned loading;
     unsigned preset, cursor, highlight, mapping;
@@ -12,44 +12,44 @@ struct Navigation : west::PanelState {
         message = nullptr;
     }
     unsigned selection(const modular::SlotOrder& order = {}) const {
-        return highlight ? highlight : pos.slot ? order.key(west::baseSlot(pos.slot)) : 1;
+        return highlight ? highlight : pos.slot ? order.key(performer::baseSlot(pos.slot)) : 1;
     }
     void scroll(int d, const modular::SlotOrder& order = {}) {
         highlight = modular::clamp(int(selection(order)) + d, 1, 10);
         message = nullptr;
     }
     bool mappingList() const { return mapping && !pos.slot; }
-    bool mappedClick(west::Bank& b, unsigned k) {
+    bool mappedClick(performer::Bank& b, unsigned k) {
         unsigned id = page()->cell[0][k];
-        if (!west::continuous(id)) {
+        if (!performer::continuous(id)) {
             message = "unavailable";
             return false;
         }
         assigning = id;
-        assign(b, west::Map1, mapping - 1);
+        assign(b, performer::Map1, mapping - 1);
         leave();
         return true;
     }
     unsigned selector() const { return pos.slot ? page()->cell[0][0] : 0; }
     modular::ModelList options() const {
-        if (replacing) return {west::generators, west::ModelCount};
-        return west::choices(selector());
+        if (replacing) return {performer::generators, performer::ModelCount};
+        return performer::choices(selector());
     }
     // One-based row so zero still means the picker is closed.
     unsigned rows() const { return options().count + (replacing ? 1 : 0); }
-    unsigned currentChoice(const west::Bank& b) const {
-        if (replacing && pos.slot < west::FirstExtra) return options().count;
-        unsigned id = replacing ? west::generatorParam(pos.slot) : selector();
-        return id == west::Effect ? unsigned(west::effect(b.value[id])) : unsigned(west::model(b.value[id]));
+    unsigned currentChoice(const performer::Bank& b) const {
+        if (replacing && pos.slot < performer::FirstExtra) return options().count;
+        unsigned id = replacing ? performer::generatorParam(pos.slot) : selector();
+        return id == performer::Effect ? unsigned(performer::effect(b.value[id])) : unsigned(performer::model(b.value[id]));
     }
-    void browse(const west::Bank& b) {
+    void browse(const performer::Bank& b) {
         confirm = 0;
-        loading = replacing && pos.slot < west::FirstExtra ? 1 : currentChoice(b) + 1;
+        loading = replacing && pos.slot < performer::FirstExtra ? 1 : currentChoice(b) + 1;
         message = nullptr;
     }
     bool overview() const { return pos.slot == 10 && pos.page == 3 && mode == Edit; }
     bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
-    bool turn(west::Bank& b, unsigned k, int d) {
+    bool turn(performer::Bank& b, unsigned k, int d) {
         if (loading) {
             if (!k && d) {
                 confirm = 0;
@@ -64,14 +64,14 @@ struct Navigation : west::PanelState {
             return false;
         }
         if (factory()) {
-            if (!k && d) preset = modular::clamp(int(preset) + (d > 0 ? 1 : -1), 0, west::SoundCount - 1);
+            if (!k && d) preset = modular::clamp(int(preset) + (d > 0 ? 1 : -1), 0, performer::SoundCount - 1);
             message = nullptr;
             armed = false;
             return false;
         }
-        return west::PanelState::turn(b, k, d);
+        return performer::PanelState::turn(b, k, d);
     }
-    bool click(west::Bank& b, unsigned k) {
+    bool click(performer::Bank& b, unsigned k) {
         if (mapping) return mappedClick(b, k);
         if (overview()) {
             if (k < 2 && cursor < b.count) {
@@ -87,21 +87,21 @@ struct Navigation : west::PanelState {
             if (replacing) {
                 bool restore = choice == list.count;
                 if (!restore && choice >= list.count) return false;
-                if (restore != (pos.slot < west::FirstExtra) && confirm != choice + 1) {
+                if (restore != (pos.slot < performer::FirstExtra) && confirm != choice + 1) {
                     confirm = choice + 1;
                     return false;
                 }
                 unsigned base = replacing;
-                bool changed = west::replace(b, base, restore, restore ? 0 : list.items[choice].value);
+                bool changed = performer::replace(b, base, restore, restore ? 0 : list.items[choice].value);
                 dismiss();
-                unsigned next = west::activeSlot(b.value, base);
-                pos = {next, 0, focus(west::West::page(next, 0))};
+                unsigned next = performer::activeSlot(b.value, base);
+                pos = {next, 0, focus(performer::West::page(next, 0))};
                 message = changed ? "loaded" : nullptr;
                 return changed;
             }
             if (choice >= list.count) return false;
             loading = 0;
-            west::West::set(b, selector(), list.items[choice].value);
+            performer::West::set(b, selector(), list.items[choice].value);
             message = "loaded";
             return true;
         }
@@ -117,7 +117,7 @@ struct Navigation : west::PanelState {
                 return false;
             }
             armed = false;
-            west::load_sound(b, preset);
+            performer::load_sound(b, preset);
             message = "loaded";
             return true;
         }
@@ -129,10 +129,6 @@ struct Navigation : west::PanelState {
             }
             return false;
         }
-        if (mode == Edit && pos.slot == 5 && pos.page == 1 && pos.row == west::Inputs && k == 1) {
-            west::switchTuning(b);
-            return true;
-        }
         if (mode == Edit && !k && options().count
             && !page()->cell[pos.row][k]) {
             browse(b);
@@ -142,7 +138,7 @@ struct Navigation : west::PanelState {
     }
     bool swallowed[50];
     void leave() {
-        west::PanelState::leave();
+        performer::PanelState::leave();
         chosen = armed = false;
         dismiss();
         mapping = highlight = moving = 0;
@@ -151,12 +147,12 @@ struct Navigation : west::PanelState {
     bool menu(bool shift) const { return mappingList() || mode == Choose || (shift && !chosen); }
 
     static unsigned locateControl(unsigned id) {
-        for (unsigned s = 1; s <= west::LastExtra; ++s)
+        for (unsigned s = 1; s <= performer::LastExtra; ++s)
             for (unsigned p = 0; p < 4; ++p) {
-                auto pg = west::West::page(s, p);
+                auto pg = performer::West::page(s, p);
                 if (!pg) break;
                 for (unsigned k = 0; k < 4; ++k)
-                    if (id && pg->cell[0][k] == id) return west::baseSlot(s);
+                    if (id && pg->cell[0][k] == id) return performer::baseSlot(s);
             }
         return 1;
     }
@@ -168,7 +164,7 @@ struct Navigation : west::PanelState {
     }
 
     // Retain ownership of releases even after a track, page or Shift change.
-    bool consume(unsigned key, bool down, bool shift, west::Bank* b, bool& dirty, modular::SlotOrder* layout = nullptr) {
+    bool consume(unsigned key, bool down, bool shift, performer::Bank* b, bool& dirty, modular::SlotOrder* layout = nullptr) {
         dirty = false;
         if (!shift || (key == 55 && !down)) { chosen = false; moving = 0; }
         if (key == 55 && !down && mode != Choose && !mappingList()) highlight = 0;
@@ -194,14 +190,14 @@ struct Navigation : west::PanelState {
         }
         if (shift && !chosen && !moving && !mapping && mode == Edit && key == 12) {
             unsigned base = order.module(selection(order));
-            unsigned current = west::activeSlot(b->value, base);
+            unsigned current = performer::activeSlot(b->value, base);
             dismiss();
             if (base == 5) {
                 message = "fixed oscillator";
             } else {
-                replacing = west::instance(base) ? base : 0;
+                replacing = performer::instance(base) ? base : 0;
                 unsigned pg = replacing ? 0 : 1;
-                pos = {current, pg, focus(west::West::page(current, pg))};
+                pos = {current, pg, focus(performer::West::page(current, pg))};
                 highlight = 0;
                 armed = false;
                 browse(*b);
@@ -223,14 +219,14 @@ struct Navigation : west::PanelState {
             highlight = 0;
             armed = false;
             dismiss();
-            select(west::activeSlot(b->value, order.module(number)));
+            select(performer::activeSlot(b->value, order.module(number)));
             chosen = shift;
         } else if (!shift && mapping && key >= 6 && key <= 9 &&
                    (!pos.slot || pos.page == key - 6)) {
             leave();
         } else if (!shift && !pos.slot && !mapping && key >= 10 && key <= 13) {
             mapping = key - 9;
-            highlight = order.key(locateControl(b->value[west::Map1 + key - 10]));
+            highlight = order.key(locateControl(b->value[performer::Map1 + key - 10]));
         } else if (mappingList() && key >= 11 && key <= 13) {
             message = "use knob 1";
         } else if (pos.slot && !shift && key >= 6 && key <= 9) {
@@ -240,7 +236,7 @@ struct Navigation : west::PanelState {
             } else
                 mkey(key - 6);
             if (overview()) cursor = 0;
-            if (factory()) preset = west::soundIndex(b->value[west::Factory]);
+            if (factory()) preset = performer::soundIndex(b->value[performer::Factory]);
         } else if (pos.slot && !shift && key >= 10 && key <= 13) {
             dirty = click(*b, key - 10);
         } else

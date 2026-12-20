@@ -7,16 +7,16 @@ namespace west_store {
 namespace wire = opxy_transport::telemetry;
 Track received[8];
 volatile u32 ack[8];
-volatile u8 capture[8][west::MeterBytes], display[8][west::MeterBytes];
+volatile u8 capture[8][performer::MeterBytes], display[8][performer::MeterBytes];
 u32 muteTrack, muteCable;
-constexpr unsigned meterWords = west::MeterBytes / 4;
+constexpr unsigned meterWords = performer::MeterBytes / 4;
 static_assert(meterWords <= wire::fragment_words, "one packet per meter frame");
 const u32 tag = 0x57455354; // WEST
 const u32 words = (Bank::bytes + 3) / 4;
 static_assert(words <= wire::fragment_words, "one packet per rack");
-extern "C" const char west_engine_id[] __asm__("west_engine_id");
+extern "C" const char performer_engine_id[] __asm__("performer_engine_id");
 inline wire::u16 engine() {
-    return wire::u16(reinterpret_cast<opxy::platform::Address>(west_engine_id));
+    return wire::u16(reinterpret_cast<opxy::platform::Address>(performer_engine_id));
 }
 // OS 1.2.1 exposes the sequencer position on the GUI processor only.
 // Send short absolute anchors on the existing telemetry link, behind edits.
@@ -50,13 +50,13 @@ inline void send_clock(const Project& project) {
     if (byte(kPlaying) || byte(kPlaying + 1)) {
         for (auto& track : project.tracks) {
             const auto* p = track.read().value;
-            if (p[west::Expansion]) {
-                for (unsigned i = 0; i < west::ExtraCount; ++i)
-                    if ((p[west::Expansion] & (1u << i)) && p[west::Extra + i * 8 + 7] >= 50) active = true;
+            if (p[performer::Expansion]) {
+                for (unsigned i = 0; i < performer::ExtraCount; ++i)
+                    if ((p[performer::Expansion] & (1u << i)) && p[performer::Extra + i * 8 + 7] >= 50) active = true;
                 if (active) break;
             }
-            if (p[west::PhaseB] >= 50 || p[west::PhaseD] >= 50 ||
-                p[west::PhaseSeq] >= 50 || p[west::PhaseEnv] >= 50) {
+            if (p[performer::PhaseB] >= 50 || p[performer::PhaseD] >= 50 ||
+                p[performer::PhaseSeq] >= 50 || p[performer::PhaseEnv] >= 50) {
                 active = true;
                 break;
             }
@@ -110,7 +110,7 @@ inline void scope_receive(const wire::Header& h, const u8* bytes) {
     if (h.key.track >= 8 || h.kind != wire::Kind::Snapshot || h.total != meterWords || h.offset || h.count != meterWords)
         return;
     volatile u8* dest = display[h.key.track];
-    for (unsigned i = 0; i < west::MeterBytes; ++i)
+    for (unsigned i = 0; i < performer::MeterBytes; ++i)
         dest[i] = bytes[wire::header_bytes + i];
 }
 inline bool matches(const wire::Header& h) {

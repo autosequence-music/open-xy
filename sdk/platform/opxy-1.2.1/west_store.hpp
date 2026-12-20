@@ -5,7 +5,7 @@
 namespace west_store {
 using opxy::u32;
 using opxy::u8;
-using west::Bank;
+using performer::Bank;
 // The deserializer loads into the other project buffer. Never replace
 // the playing project's rack on an unsuccessful or pending load.
 struct Track {
@@ -57,7 +57,7 @@ static inline Project& get(u32 id) {
 }
 extern volatile u32 songTick;
 extern Track received[8];
-extern volatile u8 capture[8][west::MeterBytes], display[8][west::MeterBytes];
+extern volatile u8 capture[8][performer::MeterBytes], display[8][performer::MeterBytes];
 inline volatile u8* meters(u32 t) {
     return t < 8 ? capture[t] : nullptr;
 }

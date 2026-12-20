@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
 <rect x="0" y="0" width="480" height="220" fill="#000000"/>
-<text id="heading" transform="matrix(1 0 0 1 15 26)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="21px">west</text>
+<text id="heading" transform="matrix(1 0 0 1 15 26)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="21px">performer</text>
 <rect x="15" y="38" width="450" height="1" fill="#555555"/>
 <text id="hint" transform="matrix(1 0 0 1 315 26)" fill="#aaaaaa" font-family="UniversNextPro-Light" font-size="18px">select a module</text>
 <path id="selected" d="M0 0H224V31H0Z" fill="#484848"/>

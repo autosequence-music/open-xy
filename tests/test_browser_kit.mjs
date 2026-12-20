@@ -1753,16 +1753,16 @@ test('recovery says a mix of more than four design machines\' looks could not be
 
 test('West selection switches shared objects and verifies the alternative bytes', async () => {
   const k = await siteFixture();
-  k.machines.push({...machine('west', null, null), features:['westUI']});
+  k.machines.push({...machine('performer', null, null), features:['westUI']});
   const screen = await capsuleOf('sdk/screen_order.o', null, 'render', ['rack_data']);
   const {bytes, sha256} = await capsuleOf(screen.name, null, 'render');
   screen.withoutWest = {bytes, sha256};
-  k.objects.push(screen, await capsuleOf('west/voice.o', 'west', 'rack_data'));
+  k.objects.push(screen, await capsuleOf('performer/voice.o', 'performer', 'rack_data'));
   const opened = await openKit(k);
   const unit = ids => linkKit(opened, ids).objects.find(o => o.name === screen.name);
   assert.equal(unit(['a']).path, 'without-west/sdk/screen_order.o');
-  assert.equal(unit(['west']).sha256, screen.sha256);
-  assert.equal(unit(['a','west']).sha256, screen.sha256);
+  assert.equal(unit(['performer']).sha256, screen.sha256);
+  assert.equal(unit(['a','performer']).sha256, screen.sha256);
   screen.withoutWest.sha256 = screen.sha256;
   await assert.rejects(openKit(k), /West selection object hash mismatch/);
 });

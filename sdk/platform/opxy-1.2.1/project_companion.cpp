@@ -426,14 +426,14 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     // Stock can pass its normalized save copy rather than the live project.
     auto* source=west_store::find(static_cast<u32>(reinterpret_cast<opxy::platform::Address>(project)));
     auto& rack=source?*source:west_store::get(west_store::current());
-    static_assert(west::Bank::bytes == 215, "West rack layout");
-    w.put(",\n    \"open-xy.west\": {\"version\": ");
-    w.number(west::West::rackVersion);
+    static_assert(performer::Bank::bytes == 215, "West rack layout");
+    w.put(",\n    \"open-xy.performer\": {\"version\": ");
+    w.number(performer::West::rackVersion);
     w.put(", \"tracks\": \"");
     const char digits[]="0123456789abcdef";
     for (const auto& track:rack.tracks) {
         const auto& bank=track.read();
-        for (u32 i=0;i<west::Bank::bytes;++i) {
+        for (u32 i=0;i<performer::Bank::bytes;++i) {
             unsigned v=bank.encode(i);
             w.byte(digits[v>>4]); w.byte(digits[v&15]);
         }
@@ -1070,7 +1070,7 @@ bool west_section(Parser& p) {
         });
     });
     const u32 stride = Bank::bytes + modular::SlotOrder::bytes;
-    ready = read && known && version == west::West::rackVersion && valid && digits == 16 * stride;
+    ready = read && known && version == performer::West::rackVersion && valid && digits == 16 * stride;
     for (u32 i = 0; ready && i < 8; ++i) {
         const u8* data = staged + i * stride;
         ready = decoded[i].decode(data) && orders[i].decode(data + Bank::bytes);
@@ -1298,7 +1298,7 @@ bool read_document(File* file, u32& bytes, u32& crc, bool& applies) {
                 return p.skip();
             }
 #ifdef OPXY_WEST_UI
-            if (name.is("open-xy.west")) return west_section(p);
+            if (name.is("open-xy.performer")) return west_section(p);
 #endif
             if (name.is("open-xy.machines")) return machines_section(p, applies, machines_ok);
             bool ok;

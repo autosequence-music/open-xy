@@ -927,7 +927,7 @@ export async function openKit(kit) {
     check(await sha256(bytes) === o.sha256, 'Curated object hash mismatch: ' + o.name);
     const unit = {...o, ...readObject(bytes)};
     if (o.withoutWest !== undefined) {
-      check(o.owner === null && ids.has('west') &&
+      check(o.owner === null && ids.has('performer') &&
         /^sdk\/((plain\/)?screen_order|project_companion|telemetry_native|track_control_project)\.o$/.test(o.name),
         'Invalid West selection variant');
       const alt = decode64(o.withoutWest.bytes);
