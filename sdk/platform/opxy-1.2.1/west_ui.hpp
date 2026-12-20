@@ -15,7 +15,18 @@ void turn(u32, const i32*) __asm__("west_turn");
 }
 
 Navigation nav;
-u32 owner;
+u32 owner, ownerProject, ownerTrack;
+void leaveOwner() {
+    auto project = west_store::find(ownerProject);
+    if (project && ownerTrack < 8) {
+        auto& t = project->tracks[ownerTrack];
+        auto patch = t.read();
+        if (nav.releaseButtons(&patch)) t.publish(patch);
+    } else nav.releaseButtons(nullptr);
+    ownerProject = 0;
+    nav.leave();
+    west_store::muteCable = 0;
+}
 extern "C" const char* west_label(unsigned track, unsigned i) {
     if (track >= 8 || i >= 4 || !west_store::current()) return "";
     const performer::Bank& b = west_store::get(west_store::current()).tracks[track].read();
@@ -29,17 +40,17 @@ bool selected() {
         (screen_id == 0 || ((screen_id == 2 || screen_id == 3) && shift_held()))) {
         const u32 pattern = stock<u32(u32)>(0x8d587708)(track);
         if (pattern && word(pattern + 0x18) == reinterpret_cast<u32>(performer_engine_id)) {
-            if (owner != pattern) {
-                nav.leave();
-                west_store::muteCable = 0;
+            if (owner != pattern || ownerTrack != track || ownerProject != west_store::current()) {
+                leaveOwner();
+                ownerProject = west_store::current();
+                ownerTrack = track;
             }
             owner = pattern;
             // Leave stock Shift views and numbered keys untouched on M2 through M4.
             return nav.ownsPage(word(0x080238bc));
         }
     }
-    nav.leave();
-    west_store::muteCable = 0;
+    if (owner) leaveOwner();
     owner = 0;
     return false;
 }
@@ -465,7 +476,7 @@ __attribute__((noinline)) void refresh(const Bank& b) {
     title.add(" / ");
     title.add(nav.page()->title);
     pg.add("M");
-    pg.number(nav.pos.page==4 && (nav.pos.slot==1 || nav.pos.slot==2)?4:1+(nav.pos.page&3));
+    pg.number(1 + nav.pageKey());
     if(nav.pos.page>=4) pg.add(nav.pos.page>=8?"++":"+");
     detail.text("title", title.str);
     detail.text("page", pg.str);
@@ -589,7 +600,7 @@ void frame() {
             heading.add("  /  ");
             heading.add(performer::portName(track_state().read(), nav.jack));
             heading.add("     M");
-            heading.number(nav.pos.page + 1);
+            heading.number(nav.pageKey() + 1);
             heading.add(" back");
         } else if (nav.mode == Navigation::Edit) {
             heading.add("    click knob 1 to open");
@@ -602,9 +613,7 @@ void frame() {
                           : nav.mapping ? "M1 cancel"
                           : nav.mode == Navigation::Choose
                               ? (nav.target() == 2 ? "select source" : "destination")
-                          : nav.mode == Navigation::Edit ? (order.module(current + 1) == 5 ? "2 swap   fixed"
-                                                           : order.module(current + 1) == 10 ? "2 swap   3 fx"
-                                                                                           : "2 swap   3 load")
+                          : nav.mode == Navigation::Edit ? "2 swap   fixed"
                           : nav.pos.slot ? "same key to exit"
                                          : "select module");
         screen::draw(&list.base);

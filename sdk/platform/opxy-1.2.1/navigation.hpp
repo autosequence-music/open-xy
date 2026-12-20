@@ -78,6 +78,17 @@ struct Navigation : performer::PanelState {
         return press(b, k);
     }
     unsigned momentary[4];
+    bool releaseButtons(performer::Bank* patch) {
+        bool changed = false;
+        for (auto& id : momentary) {
+            if (id && patch) {
+                patch->value[id] = 0;
+                changed = true;
+            }
+            id = 0;
+        }
+        return changed;
+    }
     bool swallowed[50];
     void leave() {
         performer::PanelState::leave();
@@ -161,7 +172,8 @@ struct Navigation : performer::PanelState {
             select(performer::activeSlot(b->value, order.module(number)));
             chosen = shift;
         } else if (!shift && mapping && key >= 6 && key <= 9 &&
-                   (!pos.slot || pos.page == key - 6)) {
+                   (!pos.slot || (pageKey() == key - 6 && pos.slot != 3 && pos.slot != 10 &&
+                                  !((pos.slot == 1 || pos.slot == 2) && pageKey() == 3)))) {
             leave();
         } else if (!shift && !pos.slot && !mapping && key >= 10 && key <= 13) {
             mapping = key - 9;
