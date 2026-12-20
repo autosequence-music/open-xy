@@ -4,13 +4,8 @@
 namespace west_ui {
 struct Navigation : performer::PanelState {
     bool chosen, armed;
-    unsigned loading;
-    unsigned preset, cursor, highlight, mapping;
-    unsigned moving, replacing, confirm;
-    void dismiss() {
-        loading = replacing = confirm = 0;
-        message = nullptr;
-    }
+    unsigned preset,cursor,highlight,mapping,moving;
+    void dismiss() {message=nullptr;}
     unsigned selection(const modular::SlotOrder& order = {}) const {
         return highlight ? highlight : pos.slot ? order.key(performer::baseSlot(pos.slot)) : 1;
     }
@@ -30,33 +25,9 @@ struct Navigation : performer::PanelState {
         leave();
         return true;
     }
-    unsigned selector() const { return pos.slot ? page()->cell[0][0] : 0; }
-    modular::ModelList options() const {
-        if (replacing) return {performer::generators, performer::ModelCount};
-        return performer::choices(selector());
-    }
-    // One-based row so zero still means the picker is closed.
-    unsigned rows() const { return options().count + (replacing ? 1 : 0); }
-    unsigned currentChoice(const performer::Bank& b) const {
-        if (replacing && pos.slot < performer::FirstExtra) return options().count;
-        unsigned id = replacing ? performer::generatorParam(pos.slot) : selector();
-        return id == performer::Effect ? unsigned(performer::effect(b.value[id])) : unsigned(performer::model(b.value[id]));
-    }
-    void browse(const performer::Bank& b) {
-        confirm = 0;
-        loading = replacing && pos.slot < performer::FirstExtra ? 1 : currentChoice(b) + 1;
-        message = nullptr;
-    }
     bool overview() const { return pos.slot == 10 && pos.page == 3 && mode == Edit; }
     bool factory() const { return pos.slot == 10 && pos.page == 2 && mode == Edit; }
     bool turn(performer::Bank& b, unsigned k, int d) {
-        if (loading) {
-            if (!k && d) {
-                confirm = 0;
-                loading = modular::clamp(int(loading) + d, 1, rows());
-            }
-            return false;
-        }
         if (mapping || audition) return false;
         if (overview()) {
             if (!k && d && b.count)
@@ -79,31 +50,6 @@ struct Navigation : performer::PanelState {
                 pos = locate(k ? c.to : c.from);
             }
             return false;
-        }
-        if (loading) {
-            if (k) return false;
-            unsigned choice = loading - 1;
-            auto list = options();
-            if (replacing) {
-                bool restore = choice == list.count;
-                if (!restore && choice >= list.count) return false;
-                if (restore != (pos.slot < performer::FirstExtra) && confirm != choice + 1) {
-                    confirm = choice + 1;
-                    return false;
-                }
-                unsigned base = replacing;
-                bool changed = performer::replace(b, base, restore, restore ? 0 : list.items[choice].value);
-                dismiss();
-                unsigned next = performer::activeSlot(b.value, base);
-                pos = {next, 0, focus(performer::West::page(next, 0))};
-                message = changed ? "loaded" : nullptr;
-                return changed;
-            }
-            if (choice >= list.count) return false;
-            loading = 0;
-            performer::West::set(b, selector(), list.items[choice].value);
-            message = "loaded";
-            return true;
         }
         if (factory()) {
             if (k) {
@@ -129,14 +75,9 @@ struct Navigation : performer::PanelState {
             }
             return false;
         }
-        if (mode == Edit && !k && options().count
-            && !page()->cell[pos.row][k]) {
-            browse(b);
-            return false;
-        }
         return press(b, k);
     }
-    unsigned momentary;
+    unsigned momentary[4];
     bool swallowed[50];
     void leave() {
         performer::PanelState::leave();
@@ -148,8 +89,8 @@ struct Navigation : performer::PanelState {
     bool menu(bool shift) const { return mappingList() || mode == Choose || (shift && !chosen); }
 
     static unsigned locateControl(unsigned id) {
-        for (unsigned s = 1; s <= performer::LastExtra; ++s)
-            for (unsigned p = 0; p < 5; ++p) {
+        for (unsigned s = 1; s <= performer::West::slots; ++s)
+            for (unsigned p = 0; p < 9; ++p) {
                 auto pg = performer::West::page(s, p);
                 if (!pg) break;
                 for (unsigned k = 0; k < 4; ++k)
@@ -175,12 +116,12 @@ struct Navigation : performer::PanelState {
         if (key < 50 && swallowed[key]) {
             if (!down) {
                 swallowed[key] = false;
-                if (key==12 && momentary) {
+                if (key>=10 && key<=13 && momentary[key-10]) {
                     if (b) {
-                        b->value[momentary]=0;
+                        b->value[momentary[key-10]]=0;
                         dirty=true;
                     }
-                    momentary=0;
+                    momentary[key-10]=0;
                 }
             }
             return true;
@@ -229,16 +170,14 @@ struct Navigation : performer::PanelState {
             message = "use knob 1";
         } else if (pos.slot && !shift && key >= 6 && key <= 9) {
             armed = false;
-            if (loading) {
-                dismiss();
-            } else
-                mkey(key - 6);
+            mkey(key-6);
             if (overview()) cursor = 0;
             if (factory()) preset = performer::soundIndex(b->value[performer::Factory]);
         } else if (pos.slot && !shift && key >= 10 && key <= 13) {
-            if (key==12 && mode==Edit && !mapping && pos.slot==1 && (pos.page==1 || pos.page==3)) {
-                momentary=pos.page==1?performer::Loop:performer::Hold;
-                b->value[momentary]=100;
+            unsigned id=page()->cell[0][key-10];
+            if (mode==Edit && !mapping && id>=performer::Loop) {
+                momentary[key-10]=id;
+                b->value[id]=100;
                 dirty=true;
             } else dirty = click(*b, key - 10);
         } else

@@ -90,7 +90,7 @@ void turn(u32 knob, const i32* event) {
             // instrument controls. Lists and switches still use plain detents.
             bool cell = false, amount = false;
             bool hadMessage = nav.message != nullptr;
-            if (nav.mode == Navigation::Edit && !nav.loading && !nav.factory() && !nav.overview()) {
+            if (nav.mode == Navigation::Edit && !nav.factory() && !nav.overview()) {
                 unsigned id = nav.page()->cell[0][knob];
                 cell = performer::continuous(id);
                 if (cell) d = motion(edit.value[id], event, 100);
@@ -197,25 +197,8 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
     Label value = {};
     unsigned count = 0, peer = 0;
     if (id && !r) {
-        name = id == performer::GlideSeq && nav.pos.slot == 3 ? "glide" : performer::caption(b, id);
-        unsigned displayId = !nav.pos.page && performer::stepped(b, nav.pos.slot) ? performer::Step1 + k : id;
-        if (id == performer::FxRate && performer::effect(b.value[performer::Effect]) != performer::Bypass) {
-            int rate = b.value[id];
-            if (performer::effect(b.value[performer::Effect]) == performer::Echo) {
-                value.number(((3 + rate * 5 / 4) * 640 + 220) / 441);
-                value.add(" ms");
-            } else {
-                int tenths = 5 + rate * rate;
-                if (tenths >= 1000) {
-                    value.number((tenths + 5) / 10);
-                } else {
-                    value.number(tenths / 10);
-                    value.add(".");
-                    value.number(tenths % 10);
-                }
-                value.add(" Hz");
-            }
-        } else West::format(value, displayId, id == performer::Factory ? performer::sounds[nav.preset].value : b.value[id]);
+        name=performer::caption(b,id);
+        West::format(value,id,id==performer::Factory?performer::sounds[nav.preset].value:b.value[id]);
     } else if (id) {
         name = performer::portName(b, id);
         for (unsigned i = 0; i < b.count; ++i) {
@@ -269,9 +252,6 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
         };
         unsigned v = b.value[id];
         if (id == performer::Factory) v = nav.preset * 100 / (performer::SoundCount - 1);
-        if (id == performer::Length || id == performer::Rotate) v = modular::clamp(v, 0, 7) * 100 / 7;
-        if (id == performer::SeqOrder) v = v <= 2 ? v * 50 : 0;
-        if (performer::role(id) == performer::TypeB || id == performer::TypeD) v = performer::model(v) * 100 / (performer::ModelCount - 1);
         unsigned step = (v + 1) >> 1;
         bool slider = nav.pos.slot == 1 && !nav.pos.page;
         if (!turned) {
@@ -439,9 +419,9 @@ __attribute__((noinline)) void animate(bool force) {
     else if (quiet < 9)
         ++quiet;
     if (!force && !changed && quiet != 8) return;
-    bool active = serial && quiet < 8 && !nav.mapping && !nav.loading && nav.mode == Navigation::Edit;
+    bool active = serial && quiet < 8 && !nav.mapping && nav.mode == Navigation::Edit;
     auto cv = [&](unsigned id) {
-        return active && id ? modular::clamp(int(values[id]) - 100, -100, 100) : 0;
+        return active && id && id<performer::ScopeStart ? modular::clamp(int(values[id]) - 100, -100, 100) : 0;
     };
     for (unsigned k = 0; k < 4; ++k) {
         char id[] = "motion0";
@@ -483,13 +463,10 @@ __attribute__((noinline)) void refresh(const Bank& b) {
     title.add("  ");
     title.add(performer::module(b, nav.pos.slot));
     title.add(" / ");
-    if (!nav.pos.page && performer::stepped(b, nav.pos.slot)) {
-        auto type = performer::model(b.value[performer::generatorParam(nav.pos.slot)]);
-        title.add(type == performer::Gates ? "widths" : "voltages");
-    } else title.add(nav.page()->title);
+    title.add(nav.page()->title);
     pg.add("M");
-    pg.number(nav.pos.page == 4 ? 4 : 1 + nav.pos.page);
-    if (nav.pos.page == 4) pg.add("+");
+    pg.number(nav.pos.page==4 && (nav.pos.slot==1 || nav.pos.slot==2)?4:1+(nav.pos.page&3));
+    if(nav.pos.page>=4) pg.add(nav.pos.page>=8?"++":"+");
     detail.text("title", title.str);
     detail.text("page", pg.str);
     Label pick = {};
@@ -513,27 +490,19 @@ __attribute__((noinline)) void refresh(const Bank& b) {
 }
 // Both pickers reuse the cable overview's five full-width rows.
 __attribute__((noinline)) void rows(const Bank& b, bool show) {
-    const bool loading = show && nav.loading;
-    unsigned count = loading ? nav.rows() : b.count;
-    unsigned focus = loading ? nav.loading - 1 : count ? modular::clamp(nav.cursor, 0, count - 1) : 0;
-    unsigned first = loading ? modular::clamp(int(focus) - 2, 0, count > 5 ? count - 5 : 0)
-                             : focus > 4 ? focus - 4 : 0;
+    unsigned count=b.count;
+    unsigned focus=count?modular::clamp(nav.cursor,0,count-1):0;
+    unsigned first=focus>4?focus-4:0;
     list.move("rowbar", show && count ? 6 : 600, 47 + 33 * (focus - first));
     if (show) {
         list.move("selected", 600, 0);
         Label title = {};
-        if (loading) {
-            title.add("load ");
-            title.number(track_state().order.key(performer::baseSlot(nav.pos.slot)) % 10);
-            title.add("   /   ");
-            title.add(nav.selector() == performer::Effect && !nav.replacing ? "effects" : performer::module(b, nav.pos.slot));
-            title.add("    ");
-        } else title.add("M4   cables     ");
+        title.add("M4   cables     ");
         title.number(count ? focus + 1 : 0);
         title.add(" / ");
         title.number(count);
         list.text("heading", title.str);
-        list.text("hint", !loading ? "1 source   2 dest" : nav.confirm ? "click to unplug" : "turn + click 1");
+        list.text("hint","1 source   2 dest");
         for (unsigned i = 0; i < 10; ++i) {
             char id[] = "item0";
             id[4] += i;
@@ -544,12 +513,7 @@ __attribute__((noinline)) void rows(const Bank& b, bool show) {
         Label a = {}, d = {}, amount = {};
         unsigned index = first + j;
         bool visible = show && index < count;
-        if (visible && loading) {
-            auto options = nav.options();
-            bool restore = index == options.count;
-            a.add(restore ? performer::West::name(nav.replacing) : options.items[index].name);
-            if (index == nav.currentChoice(b)) amount.add("now");
-        } else if (visible) {
+        if (visible) {
             const auto& c = b.cables[first + j];
             a.number(track_state().order.key(performer::baseSlot(nav.locate(c.from).slot)) % 10);
             a.add("   ");
@@ -570,7 +534,7 @@ __attribute__((noinline)) void rows(const Bank& b, bool show) {
         cell("from", a.str);
         cell("to", d.str);
         cell("depth", amount.str);
-        cell("arrow", visible && !loading ? "->" : "");
+        cell("arrow", visible ? "->" : "");
     }
 }
 } // namespace
@@ -582,7 +546,7 @@ void frame() {
     static u32 prior = 0xffffffffu;
     static modular::SlotOrder priorOrder;
     static bool showing;
-    if (!nav.mapping && (nav.loading || nav.overview()) && !nav.menu(shift)) {
+    if (!nav.mapping && nav.overview() && !nav.menu(shift)) {
         if (!list.load("westlist.svg")) return;
         if (redraw || !showing) rows(track_state().read(), true);
         showing = true;

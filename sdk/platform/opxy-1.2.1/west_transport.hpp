@@ -42,40 +42,6 @@ inline void advance_clock(u32 now) {
     if (!bpm) bpm = 1200;
     songTick = 1 + anchor + (age * bpm * 96 + 300000) / 600000;
 }
-inline void send_clock(const Project& project) {
-    using namespace opxy::platform;
-    static u32 last, serial;
-    static unsigned stops;
-    bool active = false;
-    if (byte(kPlaying) || byte(kPlaying + 1)) {
-        for (auto& track : project.tracks) {
-            const auto* p = track.read().value;
-            if (p[performer::Expansion]) {
-                for (unsigned i = 0; i < performer::ExtraCount; ++i)
-                    if ((p[performer::Expansion] & (1u << i)) && p[performer::Extra + i * 8 + 7] >= 50) active = true;
-                if (active) break;
-            }
-            if (p[performer::PhaseB] >= 50 || p[performer::PhaseD] >= 50 ||
-                p[performer::PhaseSeq] >= 50 || p[performer::PhaseEnv] >= 50) {
-                active = true;
-                break;
-            }
-        }
-    }
-    if (!active && !stops) return;
-    u32 now = wire::xy_now_ms();
-    if (now - last < 16) return;
-    u32 data = active ? 1 + word(kTicks96) : 0;
-    if (!++serial) ++serial;
-    wire::Header h = {wire::Kind::Snapshot, wire::Mode::Persistent, {engine(), 0, 1},
-                      serial, clockTag, 1, 0, 1};
-    wire::Packet packet;
-    wire::XYQueue queue;
-    if (wire::encode(h, &data, packet) && wire::try_send(queue, packet)) {
-        last = now;
-        stops = active ? 3 : stops - 1;
-    }
-}
 // Lossy visual telemetry. The audio callback only publishes bytes. The
 // background service sends at most one frame per 30 ms, after patch traffic.
 const u32 meterTag = 0x57565343;
@@ -191,6 +157,5 @@ void sync() {
         next = (t + 1) & 7;
         return;
     }
-    send_clock(project);
 }
 } // namespace west_store
