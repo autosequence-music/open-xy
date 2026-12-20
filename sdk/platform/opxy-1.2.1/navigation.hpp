@@ -148,7 +148,7 @@ struct Navigation : performer::PanelState {
 
     static unsigned locateControl(unsigned id) {
         for (unsigned s = 1; s <= performer::LastExtra; ++s)
-            for (unsigned p = 0; p < 4; ++p) {
+            for (unsigned p = 0; p < 5; ++p) {
                 auto pg = performer::West::page(s, p);
                 if (!pg) break;
                 for (unsigned k = 0; k < 4; ++k)
@@ -189,20 +189,8 @@ struct Navigation : performer::PanelState {
             return true;
         }
         if (shift && !chosen && !moving && !mapping && mode == Edit && key == 12) {
-            unsigned base = order.module(selection(order));
-            unsigned current = performer::activeSlot(b->value, base);
             dismiss();
-            if (base == 5) {
-                message = "fixed oscillator";
-            } else {
-                replacing = performer::instance(base) ? base : 0;
-                unsigned pg = replacing ? 0 : 1;
-                pos = {current, pg, focus(performer::West::page(current, pg))};
-                highlight = 0;
-                armed = false;
-                browse(*b);
-                chosen = true;
-            }
+            message = "fixed modules";
             swallowed[key] = true;
             return true;
         }

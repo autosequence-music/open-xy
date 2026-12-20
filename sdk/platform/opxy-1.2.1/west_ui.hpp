@@ -488,7 +488,8 @@ __attribute__((noinline)) void refresh(const Bank& b) {
         title.add(type == performer::Gates ? "widths" : "voltages");
     } else title.add(nav.page()->title);
     pg.add("M");
-    pg.number(1 + nav.pos.page);
+    pg.number(nav.pos.page == 4 ? 4 : 1 + nav.pos.page);
+    if (nav.pos.page == 4) pg.add("+");
     detail.text("title", title.str);
     detail.text("page", pg.str);
     Label pick = {};
@@ -593,16 +594,8 @@ void frame() {
         if (showing || prior == 0xffffffffu) rows(track_state().read(), false);
         showing = false;
         const Bank& currentBank = track_state().read();
-        u32 types = currentBank.value[performer::TypeB] * 256 + currentBank.value[performer::TypeD];
         const auto& order = track_state().order;
-        static performer::Byte previous[performer::ExtraCount];
-        types |= u32(currentBank.value[performer::Expansion]) << 16;
-        bool changed = prior != types;
-        for (unsigned i = 0; i < performer::ExtraCount; ++i) {
-            auto type = currentBank.value[performer::Extra + 8 * i + 4];
-            if (previous[i] != type) changed = true;
-            previous[i] = type;
-        }
+        bool changed = prior != 0;
         for (unsigned i = 1; i <= 10; ++i)
             if (order.module(i) != priorOrder.module(i)) changed = true;
         if (changed) {
@@ -615,10 +608,9 @@ void frame() {
                 label.add(".  ");
                 unsigned slot = performer::activeSlot(currentBank.value, order.module(i + 1));
                 label.add(performer::module(currentBank, slot));
-                if (slot == 2 || slot == 4) label.add(slot == 2 ? " B" : " D");
                 list.text(id, label.str);
             }
-            prior = types;
+            prior = 0;
         }
         Label heading = {};
         heading.add("performer");
