@@ -294,9 +294,9 @@ __attribute__((noinline)) void tile(const Bank& b, unsigned r, unsigned k) {
 }
 void graph(const Bank& b) {
     using namespace performer;
-    bool large = nav.pos.page == 2;
+    bool large = nav.pos.page == 4;
     int x = 14, y = large ? 147 : 212, h = large ? 90 : 33, width = large ? 450 : 325;
-    int length[] = {12 + b.value[Delay] * 3, 12 + b.value[Attack] * 2, 12 + b.value[Hold] * 3,
+    int length[] = {12 + b.value[Delay] * 3, 12 + b.value[Attack] * 2, 12,
                     20 + b.value[Decay] * 8};
     int tail = 40 + b.value[Release] * 8;
     int total = length[0] + length[1] + length[2] + length[3] + tail;
@@ -312,7 +312,7 @@ void graph(const Bank& b) {
         id.add("line");
         id.number(j);
         bool show =
-            nav.pos.slot == 1 && (nav.pos.page == 1 || nav.pos.page == 2) && nav.mode != Navigation::Routes;
+            nav.pos.slot == 1 && large && nav.mode != Navigation::Routes;
         int nx = px, ny = py;
         if (j < 3) {
             nx += width * length[j] / total;
@@ -463,7 +463,7 @@ __attribute__((noinline)) void animate(bool force) {
         }
         char pos[] = "phase0";
         pos[5] += k;
-        detail.move(pos, nav.pos.slot == 1 && nav.pos.page == 2 && cv(Stage1 + k) ? x + 4 : 600, 166);
+        detail.move(pos, nav.pos.slot == 1 && nav.pos.page == 4 && cv(Stage1 + k) ? x + 4 : 600, 166);
     }
     bool scope =
         active && ((nav.pos.slot == 5 && nav.pos.page >= 2) || (nav.pos.slot == 10 && nav.pos.page != 1));

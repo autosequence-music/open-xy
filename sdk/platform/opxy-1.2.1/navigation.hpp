@@ -136,6 +136,7 @@ struct Navigation : performer::PanelState {
         }
         return press(b, k);
     }
+    unsigned momentary;
     bool swallowed[50];
     void leave() {
         performer::PanelState::leave();
@@ -172,7 +173,16 @@ struct Navigation : performer::PanelState {
             if (audition) cancelOverlay();
         }
         if (key < 50 && swallowed[key]) {
-            if (!down) swallowed[key] = false;
+            if (!down) {
+                swallowed[key] = false;
+                if (key==12 && momentary) {
+                    if (b) {
+                        b->value[momentary]=0;
+                        dirty=true;
+                    }
+                    momentary=0;
+                }
+            }
             return true;
         }
         if (!b || !down) return false;
@@ -226,7 +236,11 @@ struct Navigation : performer::PanelState {
             if (overview()) cursor = 0;
             if (factory()) preset = performer::soundIndex(b->value[performer::Factory]);
         } else if (pos.slot && !shift && key >= 10 && key <= 13) {
-            dirty = click(*b, key - 10);
+            if (key==12 && mode==Edit && !mapping && pos.slot==1 && (pos.page==1 || pos.page==3)) {
+                momentary=pos.page==1?performer::Loop:performer::Hold;
+                b->value[momentary]=100;
+                dirty=true;
+            } else dirty = click(*b, key - 10);
         } else
             return false;
         swallowed[key] = true;
