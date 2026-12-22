@@ -215,7 +215,14 @@ def generate_voice(directory, m, sweep=False, idle=False, memory=STANDARD):
                               values.get('VOICE_OF_HELD', 'slot->voice')))
     if m.kind == 'synth' and m.definition.get('id') == 'performer':
         values['AUDIO_INCLUDE'] += '#include "audio_telemetry.hpp"\n#include "west_store.hpp"\n'
-        values['AUDIO_ARGUMENT'] += ', west_store::audio(opxy::platform::synth_audio_track(parameters), shared.initial), opxy::platform::audio_bpm_x10(), west_store::meters(opxy::platform::synth_audio_track(parameters)), west_store::songTick - 1u, west_store::songTick != 0'
+        values['AUDIO_ARGUMENT'] += ', west_store::audio(opxy::platform::synth_audio_track(parameters), shared.initial), opxy::platform::audio_bpm_x10(), west_store::meters(opxy::platform::synth_audio_track(parameters)), west_store::songTick - 1u, west_store::songTick != 0, opxy::platform::synth_audio_track(parameters)'
+        # A superseded mono note must stop occupying a shared voice slot.
+        values['AUDIO_END'] += """        if (slot->voice.retired && !slot->next) {
+            handle->slot = 0;
+            release(*slot, now);
+            return 0;
+        }
+"""
     path = expand('drum_voice.cpp.in' if m.kind == 'drum' else 'voice.cpp.in', values, Path(directory) / 'voice.cpp')
     return append_callback(path, m) if m.kind == 'drum' else path
 

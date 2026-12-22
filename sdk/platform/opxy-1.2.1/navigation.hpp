@@ -63,7 +63,9 @@ struct Navigation : performer::PanelState {
                 return false;
             }
             armed = false;
+            const auto voices = b.value[performer::PlayMode];
             performer::load_sound(b, preset);
+            b.value[performer::PlayMode] = voices;
             message = "loaded";
             return true;
         }
@@ -187,7 +189,7 @@ struct Navigation : performer::PanelState {
             if (factory()) preset = performer::soundIndex(b->value[performer::Factory]);
         } else if (pos.slot && !shift && key >= 10 && key <= 13) {
             unsigned id=page()->cell[0][key-10];
-            if (mode==Edit && !mapping && id>=performer::Loop &&
+            if (mode==Edit && !mapping && performer::momentaryControl(id) &&
                 (pos.row==modular::Controls || !page()->cell[pos.row][key-10])) {
                 momentary[key-10]=id;
                 b->value[id]=100;

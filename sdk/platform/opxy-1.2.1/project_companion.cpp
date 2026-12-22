@@ -433,7 +433,7 @@ u32 write_companion(void* project, u32 bytes, u32 crc, bool partable, u32 how) {
     const char digits[]="0123456789abcdef";
     for (const auto& track:rack.tracks) {
         auto bank=track.read();
-        for (unsigned j=performer::Loop;j<performer::Params;++j) bank.value[j]=0;
+        for (unsigned j=performer::Loop;performer::momentaryControl(j);++j) bank.value[j]=0;
         for (u32 i=0;i<performer::Bank::bytes;++i) {
             unsigned v=bank.encode(i);
             w.byte(digits[v>>4]); w.byte(digits[v&15]);
