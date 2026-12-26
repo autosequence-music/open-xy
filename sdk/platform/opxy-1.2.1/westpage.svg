@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
-<rect width="480" height="220" fill="#000000"/><rect x="431" y="4" width="43" height="24" fill="#cdcfcf"/>
+<rect width="480" height="220" fill="#000000"/><rect x="411" y="4" width="63" height="24" fill="#cdcfcf"/>
 <text id="title" transform="matrix(1 0 0 1 9 22)" fill="#eeeeee" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<text id="mode" transform="matrix(1 0 0 1 315 22)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="15px">.</text>
-<text id="page" transform="matrix(1 0 0 1 440 22)" fill="#111111" font-family="UniversNextPro-Light" font-size="17px">.</text>
-<rect x="403" y="8" width="19" height="3" fill="#454545"/>
-<rect x="403" y="15" width="19" height="3" fill="#454545"/>
-<rect x="403" y="22" width="19" height="3" fill="#454545"/>
+<text id="mode" transform="matrix(1 0 0 1 300 22)" fill="#cccccc" font-family="UniversNextPro-Light" font-size="14px">.</text>
+<text id="page" transform="matrix(1 0 0 1 418 22)" fill="#111111" font-family="UniversNextPro-Light" font-size="16px">.</text>
+<rect x="383" y="8" width="19" height="3" fill="#454545"/>
+<rect x="383" y="15" width="19" height="3" fill="#454545"/>
+<rect x="383" y="22" width="19" height="3" fill="#454545"/>
 <path id="row" d="M0 0 H19 V3 H0 Z" fill="#eeeeee"/>
 <path id="ink0" d="M600 0h1v1h-1Z" fill="#cccccc"/>
 <path id="ink1" d="M600 0h1v1h-1Z" fill="#121313"/>

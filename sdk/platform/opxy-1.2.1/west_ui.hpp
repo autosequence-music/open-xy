@@ -475,9 +475,7 @@ __attribute__((noinline)) void refresh(const Bank& b) {
     title.add(performer::module(b, nav.pos.slot));
     title.add(" / ");
     title.add(nav.page()->title);
-    pg.add("M");
-    pg.number(1 + nav.pageKey());
-    if(nav.pos.page>=4) pg.add(nav.pos.page>=8?"++":"+");
+    nav.pageBadge(pg);
     detail.text("title", title.str);
     detail.text("page", pg.str);
     Label pick = {};
@@ -490,7 +488,7 @@ __attribute__((noinline)) void refresh(const Bank& b) {
                         : nav.pos.row == 1               ? "inputs"
                         : nav.pos.row == 2               ? "outputs"
                                                          : "controls");
-    detail.move("row", 403, 8 + 7 * (nav.mapping ? 0 : nav.pos.row));
+    detail.move("row", 383, 8 + 7 * (nav.mapping ? 0 : nav.pos.row));
     for (char wave[] = "wave0"; wave[4] <= '8'; ++wave[4]) detail.move(wave, 600, 0);
     graph(b);
     for (unsigned r = 0; r < 3; ++r)

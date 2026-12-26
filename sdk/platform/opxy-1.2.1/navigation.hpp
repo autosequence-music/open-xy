@@ -5,6 +5,25 @@ namespace west_ui {
 struct Navigation : performer::PanelState {
     bool chosen, armed;
     unsigned preset,cursor,highlight,mapping,moving;
+    // Count panel pages assigned to this key. Changing jack rows stays
+    // within one page, and some modules put their fifth page on M4.
+    template<class Text> void pageBadge(Text& out) const {
+        const unsigned key = pageKey();
+        unsigned current = 0, total = 0;
+        for (unsigned i = 0; i < 9; ++i) {
+            if (pageKey(i) != key || !performer::West::page(pos.slot, i)) continue;
+            ++total;
+            if (i == pos.page) current = total;
+        }
+        out.add("M");
+        out.number(key + 1);
+        if (total > 1) {
+            out.add(" ");
+            out.number(current);
+            out.add("/");
+            out.number(total);
+        }
+    }
     void dismiss() {message=nullptr;}
     unsigned selection(const modular::SlotOrder& order = {}) const {
         return highlight ? highlight : pos.slot ? order.key(performer::baseSlot(pos.slot)) : 1;
